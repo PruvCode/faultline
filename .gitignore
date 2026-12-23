@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.faultline/
+dist/
+node_modules/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+web/dist/
+web/test-results/
+web/playwright-report/
+.DS_Store
+*.egg-info/
+.env
+.env.*

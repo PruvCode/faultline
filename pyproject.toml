@@ -1,0 +1,81 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "faultline-ai"
+version = "0.1.0"
+description = "Find where your AI agent went wrong: record, replay, compare and regression-test agent executions, locally."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["ai-agents", "evaluation", "regression-testing", "replay", "debugging", "observability"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Testing",
+  "Typing :: Typed",
+]
+dependencies = [
+  "pydantic>=2.9",
+  "sqlalchemy>=2.0.36",
+  "alembic>=1.14",
+  "fastapi>=0.115",
+  "uvicorn>=0.32",
+  "typer>=0.15",
+  "rich>=13.9",
+  "pyyaml>=6.0.2",
+  "jsonschema>=4.23",
+]
+
+[project.optional-dependencies]
+otel = ["opentelemetry-sdk>=1.30"]
+postgres = ["psycopg[binary]>=3.2"]
+openai = ["openai>=2"]
+anthropic = ["anthropic>=1"]
+langgraph = ["langgraph>=1"]
+pydantic-ai = ["pydantic-ai-slim>=2"]
+openai-agents = ["openai-agents>=0.20"]
+mcp = ["mcp>=2"]
+
+[project.scripts]
+faultline = "faultline.cli.main:main"
+
+[project.entry-points.pytest11]
+faultline = "faultline.integrations.pytest_plugin"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.25", "hypothesis>=6.120", "pytest-xdist>=3.6", "ruff>=0.9", "mypy>=1.14", "httpx>=0.28", "types-PyYAML", "types-jsonschema"]
+integrations = ["openai", "anthropic", "langgraph", "pydantic-ai-slim", "openai-agents", "mcp", "opentelemetry-sdk"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/faultline"]
+artifacts = ["src/faultline/api/static/**"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = ["performance: slower measurements", "browser: needs a built dashboard"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "S"]
+ignore = ["S101", "B008", "E501", "UP046", "UP047"]
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B"]
+"benchmarks/**" = ["S"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/faultline"]
+check_untyped_defs = true
+warn_unused_ignores = true
+[[tool.mypy.overrides]]
+module = ["openai.*", "anthropic.*", "langgraph.*", "langchain_core.*", "pydantic_ai.*", "agents.*", "mcp.*", "opentelemetry.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
