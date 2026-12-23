@@ -18,7 +18,7 @@ HEX_RE = re.compile(r"(?:[A-Za-z]{1,12}[_-])?(?=[0-9a-f]*[a-f])(?=[0-9a-f]*[0-9]
 _ID_FULL = re.compile(rf"(?:[A-Za-z]{{1,12}}[_-])?{UUID_RE.pattern}|{HEX_RE.pattern}")
 
 DEFAULT_VOLATILE: tuple[str, ...] = (
-    "timestamp", "ts", "created_at", "updated_at", "created", "request_id", "requestid", "response_id",
+    "timestamp", "ts", "created_at", "updated_at", "created", "fetched_at", "generated_at", "retrieved_at", "logged_at", "received_at", "cached_at", "request_id", "requestid", "response_id",
     "trace_id", "span_id", "run_id", "event_id", "call_id", "tool_call_id", "toolu_id", "message_id",
     "idempotency_key", "nonce", "etag", "latency_ms", "duration_ms", "elapsed_ms", "elapsed",
     "x-request-id", "system_fingerprint",

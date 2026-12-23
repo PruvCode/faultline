@@ -89,6 +89,9 @@ class Divergence(Model):
     confidence: Confidence
     baseline_span: str | None = None
     candidate_span: str | None = None
+    baseline_decision: str | None = None
+    """Model request that led to this step, when its answer also changed."""
+    candidate_decision: str | None = None
     diffs: list[FieldDiff] = Field(default_factory=list)
     evidence: list[Evidence] = Field(default_factory=list)
     score: float = 0.0

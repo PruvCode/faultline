@@ -361,6 +361,7 @@ class _Spec:
         self.fn, self.kind = fn, kind
         self.name: str = name or getattr(fn, "__name__", None) or type(fn).__name__
         self.side_effect: bool = bool(o.pop("side_effect", False))
+        self.local: bool = bool(o.pop("local", False))
         self.retries: int = o.pop("retries", 0)
         self.retry_on: tuple[type[BaseException], ...] = o.pop("retry_on", (Exception,))
         self.backoff: float = o.pop("backoff", 0.0)
@@ -429,7 +430,7 @@ class _Call:
         self.boundary = None
         if self.chain:
             self.boundary = BoundaryCall(spec.kind, spec.name, self.handle.inputs, self.handle.span_id,
-                                         spec.side_effect, attempt, model, scope_var.get())  # fmt: skip
+                                         spec.side_effect, attempt, model, scope_var.get(), spec.local, spec.retry_on)  # fmt: skip
         self.ran: list[Any] = []
         self._tokens: list[Any] = []
 
@@ -461,7 +462,7 @@ class _Call:
 
     def filtered(self, result: Any) -> Any:
         for i in reversed(self.ran):
-            result = i.after(self.boundary, result)  # type: ignore[arg-type]
+            result = i.after(self.boundary, result)
         return result
 
     def finish(self, result: Any) -> Any:
@@ -738,7 +739,7 @@ def agent(fn: Any = None, /, *, name: str | None = None, **options: Any) -> Any:
 def tool(fn: F, /) -> F: ...
 @overload
 def tool(
-    *, name: str | None = None, side_effect: bool = False, retries: int = 0,
+    *, name: str | None = None, side_effect: bool = False, local: bool = False, retries: int = 0,
     retry_on: tuple[type[BaseException], ...] = ..., backoff: float = 0.0,
     attributes: dict[str, Any] | None = None, rebuild: Callable[[Any], Any] | None = None,
 ) -> Callable[[F], F]: ...  # fmt: skip
@@ -747,6 +748,10 @@ def tool(fn: Any = None, /, *, name: str | None = None, **options: Any) -> Any:
 
     ``side_effect=True`` marks calls that change the outside world. Replay never
     runs those for real unless live mode allows the tool by name.
+
+    ``local=True`` declares that calling the function costs nothing and touches
+    nothing outside the process, so a counterfactual replay may run it when the
+    recording has no answer for a new request. FAULTLINE cannot check this.
     """
     return _decorator(SpanKind.TOOL, fn, name, options)
 
@@ -767,7 +772,7 @@ def llm(fn: F, /) -> F: ...
 @overload
 def llm(
     *, name: str | None = None, provider: str | None = None, model: str | None = None,
-    prompt_version: str | None = None, retries: int = 0, retry_on: tuple[type[BaseException], ...] = ...,
+    prompt_version: str | None = None, local: bool = False, retries: int = 0, retry_on: tuple[type[BaseException], ...] = ...,
     backoff: float = 0.0, rebuild: Callable[[Any], Any] | None = None,
 ) -> Callable[[F], F]: ...  # fmt: skip
 def llm(fn: Any = None, /, *, name: str | None = None, **options: Any) -> Any:
@@ -813,6 +818,21 @@ def handoff(source: str, target: str, payload: Any = None) -> None:
         pass
 
 
+def outcome(success: bool | None, detail: str | None = None) -> None:
+    """Record whether the task succeeded, on whichever trace is active."""
+    active = trace_var.get()
+    if active is not None:
+        o = active.outcome
+        o.status = (
+            OutcomeStatus.UNKNOWN
+            if success is None
+            else OutcomeStatus.SUCCESS
+            if success
+            else OutcomeStatus.FAILURE
+        )
+        o.detail, o.source = detail, "asserted"
+
+
 def record_state(name: str, value: Any) -> None:
     """Record a snapshot of application state, for state assertions and diffs."""
     with span(SpanKind.STATE, name) as s:
@@ -854,6 +874,6 @@ def in_context(fn: Callable[..., Any]) -> Callable[..., Any]:
 
 __all__ = [
     "SpanHandle", "agent", "artifact", "call", "categorize", "current_span", "environment", "handoff", "in_context",
-    "llm", "memory_read", "memory_write", "prompt_version", "record_state", "retrieval", "span", "task", "tool",
+    "llm", "memory_read", "memory_write", "outcome", "prompt_version", "record_state", "retrieval", "span", "task", "tool",
     "trace", "worst",
 ]  # fmt: skip

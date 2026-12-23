@@ -16,6 +16,7 @@ from .sdk.api import (
     llm,
     memory_read,
     memory_write,
+    outcome,
     prompt_version,
     record_state,
     retrieval,
@@ -53,6 +54,6 @@ def __getattr__(name: str) -> Any:
 
 __all__ = [
     "CapturePolicy", "agent", "artifact", "call", "compare", "configure", "current_span", "evaluate", "flush",
-    "handoff", "in_context", "llm", "memory_read", "memory_write", "prompt_version", "record_state", "replay",
+    "handoff", "in_context", "llm", "memory_read", "memory_write", "outcome", "prompt_version", "record_state", "replay",
     "retrieval", "rules", "span", "task", "tool", "trace",
 ]  # fmt: skip

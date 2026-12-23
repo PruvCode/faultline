@@ -49,6 +49,10 @@ class BoundaryCall:
     attempt: int = 1
     model: dict[str, Any] | None = None
     scope: tuple[str, ...] = ()
+    local: bool = False
+    """Declared safe to run during a counterfactual replay."""
+    exceptions: tuple[type[BaseException], ...] = ()
+    """Exception classes the caller handles; used to rebuild recorded errors."""
 
 
 @dataclass
