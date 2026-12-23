@@ -554,7 +554,7 @@ def _import(reference: str) -> Callable[..., Any]:
         ) from None
     if not callable(target):
         raise ConfigError(f"Rule 'python': {reference!r} is not callable")
-    return target  # type: ignore[no-any-return]
+    return target
 
 
 __all__ = [

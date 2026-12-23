@@ -44,9 +44,6 @@ mcp = ["mcp>=2"]
 [project.scripts]
 faultline = "faultline.cli.main:main"
 
-[project.entry-points.pytest11]
-faultline = "faultline.integrations.pytest_plugin"
-
 [dependency-groups]
 dev = ["pytest>=8", "pytest-asyncio>=0.25", "hypothesis>=6.120", "pytest-xdist>=3.6", "ruff>=0.9", "mypy>=1.14", "httpx>=0.28", "types-PyYAML", "types-jsonschema"]
 integrations = ["openai", "anthropic", "langgraph", "pydantic-ai-slim", "openai-agents", "mcp", "opentelemetry-sdk"]

@@ -1,0 +1,245 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/commit-mono/400.css";
+@import "@fontsource/commit-mono/700.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --chrome: #f5f5f5;
+  --raised: #ebebeb;
+  --line: #dedede;
+  --line-strong: #8a8a8a;
+  --ink: #141414;
+  --ink-2: #4d4d4d;
+  --ink-3: #656565;
+  /* The accent belongs to the fault: it marks where runs part, plus focus and selection. Nothing else. */
+  --fault: #1f3fd6;
+  --fault-fill: #1f3fd6;
+  --fault-wash: #eef1fe;
+  --fault-line: #aab8f7;
+  --good: #0b7038;
+  --bad: #bd2222;
+  --bad-wash: #fdf0ef;
+  --warn: #7d5200;
+  --mark-good: #8f8f8f;
+  --mark-bad: #c62828;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a1a1a;
+  --chrome: #141414;
+  --raised: #282828;
+  --line: #323232;
+  --line-strong: #757575;
+  --ink: #f0f0f0;
+  --ink-2: #b8b8b8;
+  --ink-3: #9a9a9a;
+  --fault: #9fb2ff;
+  --fault-fill: #4562ea;
+  --fault-wash: #20253d;
+  --fault-line: #4a5cae;
+  --good: #55c98b;
+  --bad: #ff877e;
+  --bad-wash: #351f1e;
+  --warn: #e3b04b;
+  --mark-good: #5c5c5c;
+  --mark-bad: #f0655c;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-chrome: var(--chrome);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-fault: var(--fault);
+  --color-fault-fill: var(--fault-fill);
+  --color-fault-wash: var(--fault-wash);
+  --color-fault-line: var(--fault-line);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-bad-wash: var(--bad-wash);
+  --color-warn: var(--warn);
+  --color-white: #fff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-mono: "Commit Mono", ui-monospace, monospace;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.15;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    scrollbar-gutter: stable;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-stretch: 104%;
+    text-wrap: balance;
+  }
+  code, kbd, pre {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+  }
+  button, [role="button"], summary, select {
+    cursor: pointer;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--fault);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  main:focus-visible {
+    outline: none;
+  }
+  ::selection {
+    background: var(--fault-fill);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    font-variant-ligatures: none;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  .table th {
+    padding: 0.375rem 0.75rem 0.375rem 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink-3);
+    border-bottom: 1px solid var(--line-strong);
+    white-space: nowrap;
+  }
+  .table td {
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .table tbody tr:has([data-nav-item]):hover {
+    background: var(--chrome);
+  }
+  .table tr:has([data-nav-item]:focus-visible) {
+    background: var(--fault-wash);
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.skeleton {
+  background: var(--raised);
+  border-radius: 3px;
+  animation: breathe 1.6s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% { opacity: 0.45; }
+}
+
+/* One orchestrated moment: the fault opens once, when a comparison first lands. */
+.fault-crack {
+  animation: crack 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes crack {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.overlay { animation: fade 120ms ease-out; }
+@keyframes fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Graph */
+.react-flow {
+  --xy-background-color: var(--bg);
+  --xy-edge-stroke: var(--line-strong);
+  --xy-controls-button-background-color: var(--bg);
+  --xy-controls-button-background-color-hover: var(--raised);
+  --xy-controls-button-color: var(--ink);
+  --xy-controls-button-color-hover: var(--ink);
+  --xy-controls-button-border-color: var(--line);
+  --xy-attribution-background-color: transparent;
+}
+
+/* Comparison grid. Mobile: spine on the left, the two sides interleaved. Desktop: spine between the sides. */
+.cmp-row {
+  display: grid;
+  column-gap: 0.5rem;
+  padding-block: 0.375rem;
+  align-items: start;
+  grid-template: "spine step" auto "spine base" auto "spine cand" auto / 2rem minmax(0, 1fr);
+}
+.cmp-row > * { margin-block: 0; }
+.cmp-step { grid-area: step; }
+.cmp-base { grid-area: base; }
+.cmp-spine { grid-area: spine; margin-block: -0.375rem !important; }
+.cmp-cand { grid-area: cand; }
+.cmp-same { grid-template: "spine step base" auto / 2rem 2.5rem minmax(0, 1fr); }
+.cmp-run { grid-template: "spine base" auto / 2rem minmax(0, 1fr); }
+.cmp-run > .cmp-step { display: none; }
+.cmp-fault-body { grid-template: "spine base" auto "spine cand" auto / 2rem minmax(0, 1fr); padding-top: 1.75rem; }
+.cmp-fault-body > .cmp-spine { margin-top: -0.75rem !important; }
+.cmp-head { display: grid; grid-template: "base cand" auto / 1fr 1fr; column-gap: 1rem; }
+.cmp-slip { display: flex; margin-left: -28px; }
+.cmp-slip-left { width: 0; }
+
+@media (min-width: 48rem) {
+  .cmp-row, .cmp-same, .cmp-run, .cmp-fault-body, .cmp-head {
+    grid-template: "step base spine cand" auto / 2.25rem minmax(0, 1fr) 5.5rem minmax(0, 1fr);
+    column-gap: 0;
+  }
+  .cmp-run > .cmp-step { display: block; }
+  .cmp-slip { margin-left: 0; }
+  .cmp-slip-left { width: calc(2.25rem + (100% - 7.75rem) / 2); }
+}

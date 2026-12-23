@@ -135,7 +135,8 @@ def unmet_prerequisites(
             unidentified = min(s.end_seq, unidentified or s.end_seq)
         else:
             finished[key] = min(s.end_seq, finished.get(key, s.end_seq))
-    violations, undecidable = [], []
+    violations: list[Span] = []
+    undecidable: list[Span] = []
     for s in then:
         key = _argument_values(s, same_args)
         if key is None:

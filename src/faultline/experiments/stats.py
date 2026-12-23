@@ -84,7 +84,7 @@ def sign_flip_test(differences: Sequence[float], *, permutations: int = 10_000, 
     if not d:
         return 1.0
     observed = abs(sum(d))
-    threshold = observed - 1e-9 * max(1.0, sum(map(abs, d)))  # sums may round differently
+    threshold = observed - 1e-9 * sum(map(abs, d))  # sums may round differently
     if len(d) <= EXACT_LIMIT:
         # Flipping every sign mirrors the sum, so half of the patterns suffice.
         sums = [d[0]]
@@ -139,3 +139,7 @@ def smallest_p(informative_pairs: int) -> float:
     """The lowest two-sided p-value that McNemar or a sign-flip test can reach
     when this many pairs differ. Five pairs cannot get below 0.0625."""
     return float(min(1.0, 2.0 ** (1 - informative_pairs)))
+
+
+#: Fewest differing pairs with which a two-sided test can reach p <= 0.05.
+MIN_PAIRS = next(n for n in range(1, 64) if smallest_p(n) <= 0.05)
