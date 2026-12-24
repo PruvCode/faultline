@@ -34,7 +34,22 @@ def _int(m: Any, *keys: str) -> int | None:
     return None
 
 
+def _stream_usage(chunks: list[Any]) -> dict[str, Any]:
+    """Streams report usage in their last chunk, or (Anthropic) input counts first
+    and output counts at the end. Later counts replace earlier ones."""
+    out: dict[str, Any] = {}
+    for c in chunks:
+        if isinstance(c, Mapping):
+            for holder in (c.get("message"), c.get("response"), c):
+                u = holder.get("usage") if isinstance(holder, Mapping) else None
+                if isinstance(u, Mapping):
+                    out.update({k: v for k, v in u.items() if v is not None})
+    return out
+
+
 def extract_usage(output: Any) -> Usage | None:
+    if isinstance(output, list):
+        output = {"usage": _stream_usage(output)}
     u = output.get("usage") if isinstance(output, Mapping) else None
     if not isinstance(u, Mapping):
         return None

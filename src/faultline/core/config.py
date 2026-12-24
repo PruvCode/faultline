@@ -129,10 +129,7 @@ def load_config(path: Path | str | None = None) -> FaultlineConfig:
         case.baseline = _absolute(cfg.root, case.baseline)
     for pattern in cfg.test_files:
         for f in sorted(cfg.root.glob(pattern)):
-            if _valid(RegressionCase, f):
-                case = RegressionCase.model_validate(_read(f))
-                case.baseline = _absolute(f.parent, case.baseline)
-                cfg.tests.append(case)
+            cfg.tests.append(load_case(f))
     for case in cfg.tests:
         if case.name in names:
             raise ConfigError(f"Two regression tests are named {case.name!r}.")
@@ -140,6 +137,13 @@ def load_config(path: Path | str | None = None) -> FaultlineConfig:
         if case.mode != "run" and not case.baseline:
             raise ConfigError(f"Test {case.name!r}: mode {case.mode!r} needs a baseline.")
     return cfg
+
+
+def load_case(path: Path) -> RegressionCase:
+    _valid(RegressionCase, path)
+    case = RegressionCase.model_validate(_read(path))
+    case.baseline = _absolute(path.parent, case.baseline)
+    return case
 
 
 def _absolute(root: Path, p: str | None) -> str | None:
