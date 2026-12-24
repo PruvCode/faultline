@@ -22,7 +22,7 @@ export default function FailurePage() {
   const spans = useSpans(id, false);
   const byId = new Map(spans.data?.pages.flatMap((p) => p.items).map((s) => [s.span_id, s]));
   // The run is only the suspect in comparisons where it is the candidate.
-  const comparison = diagnosis.data?.comparisons.find((c) => c.candidate_id === id);
+  const comparison = diagnosis.data?.comparisons.find((c) => c.candidate_id === diagnosis.data.trace_id);
   const report = useReport(comparison?.id);
 
   if (trace.error && !trace.data) return <Page title="Failure"><ErrorState error={trace.error} retry={() => void trace.refetch()} /></Page>;
@@ -30,7 +30,7 @@ export default function FailurePage() {
   const t = trace.data.trace;
   return (
     <Page title={t.name}
-      lede={<span className="flex flex-wrap items-center gap-x-4 gap-y-1"><TraceState t={trace.data.row} />{t.outcome.detail && <span className="[overflow-wrap:anywhere]">{t.outcome.detail}</span>}<span className="mono text-sm text-ink-3">{shortId(id)}</span></span>}
+      lede={<span className="flex flex-wrap items-center gap-x-4 gap-y-1"><TraceState t={trace.data.row} />{t.outcome.detail && <span className="[overflow-wrap:anywhere]">{t.outcome.detail}</span>}<span className="mono text-sm text-ink-3">{shortId(t.trace_id)}</span></span>}
       actions={
         <>
           <Link className={buttonClass()} to={`/traces/${id}`}>Timeline</Link>

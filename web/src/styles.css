@@ -212,6 +212,8 @@
   --xy-attribution-background-color: transparent;
 }
 
+.react-flow__attribution a { color: var(--ink-2); }
+
 /* Comparison grid. Mobile: spine on the left, the two sides interleaved. Desktop: spine between the sides. */
 .cmp-row {
   display: grid;

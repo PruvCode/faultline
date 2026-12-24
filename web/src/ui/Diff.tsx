@@ -3,7 +3,7 @@ import type { FieldDiff, Json } from "../lib/types";
 import { cx } from "./primitives";
 
 const LIMIT = 280;
-const asText = (v: Json): string => (v === undefined ? "" : typeof v === "string" ? v : JSON.stringify(v) ?? String(v));
+const asText = (v: Json): string => (v === undefined ? "" : typeof v === "string" ? v : JSON.stringify(v));
 
 /** Shared head and tail of two strings, so only the part that differs is emphasised. */
 function split(a: string, b: string): [number, number] {

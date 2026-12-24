@@ -7,7 +7,6 @@ import contextlib
 import json
 import os
 import random
-import socket
 import time
 from collections.abc import Callable, Iterable, Iterator, Sequence
 from pathlib import Path
@@ -36,6 +35,7 @@ from ..core.models import (
     compute_totals,
     new_span_id,
 )  # fmt: skip
+from ..core.values import host_id
 from . import schema as t
 from .artifacts import ArtifactInfo, ArtifactStore, Compression
 
@@ -594,7 +594,7 @@ class Store:
                 tc.status == "running", tc.project == self.project
             )
             open_rows = c.execute(q).all()
-        host, done = socket.gethostname(), []
+        host, done = host_id(), []
         for tid, whost, pid in open_rows:
             if not force and (whost != host or pid is None or _alive(pid)):
                 continue

@@ -94,9 +94,12 @@ def test_sqlite_rule_reads_only(tmp_path):
     with sqlite3.connect(db) as c:
         c.execute("CREATE TABLE t (x)"), c.execute("INSERT INTO t VALUES (7)")
     b = bundle(good)
-    q = lambda sql, want: evaluate(
-        bundle=b, rules=[{"sqlite_query": {"db_path": str(db), "query": sql, "expected": want}}]
-    )  # noqa: E731
+
+    def q(sql, want):
+        return evaluate(
+            bundle=b, rules=[{"sqlite_query": {"db_path": str(db), "query": sql, "expected": want}}]
+        )  # noqa: E731
+
     assert q("SELECT x FROM t", 7).passed or q("SELECT x FROM t", [[7]]).passed
     for sql in ("DELETE FROM t", "SELECT 1; DELETE FROM t", "PRAGMA writable_schema=1"):
         try:
@@ -112,9 +115,10 @@ def test_file_rules_stay_inside_their_root(tmp_path):
     (tmp_path / "root/a.txt").write_text("hello")
     (tmp_path / "secret").write_text("x")
     b = bundle(good)
-    check = lambda p: (
-        evaluate(bundle=b, rules=[{"file_exists": {"path": p, "root": str(tmp_path / "root")}}]).passed
-    )  # noqa: E731
+
+    def check(p):
+        return evaluate(bundle=b, rules=[{"file_exists": {"path": p, "root": str(tmp_path / "root")}}]).passed  # noqa: E731
+
     assert check("a.txt") and not check("../secret")
 
 

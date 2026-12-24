@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import { useDeferredValue, useState } from "react";
+import { useDeferredValue, useId, useState } from "react";
 import { Link } from "react-router";
 import { useTrace, useTraces } from "../lib/api";
 import { ago, count, duration, shortId, sumTokens, tokens, usd, whenFull } from "../lib/format";
@@ -38,7 +38,7 @@ export function TraceTable({ items, compact, to = (t) => `/traces/${t.trace_id}`
                 <span className="mono">{shortId(t.trace_id)}</span>
                 {t.label && <span className="min-w-0 truncate">{t.label}</span>}
                 {t.replay_of && <Chip>replay</Chip>}
-                {!compact && t.tags.slice(0, 2).map((x) => <span key={x} className="hidden sm:inline"><Chip>{x}</Chip></span>)}
+                {!compact && t.tags.filter((x) => x !== "replay" || !t.replay_of).slice(0, 2).map((x) => <span key={x} className="hidden sm:inline"><Chip>{x}</Chip></span>)}
                 {t.dropped_events > 0 && <span className="text-warn">{count(t.dropped_events)} events lost</span>}
               </span>
             </td>
@@ -64,6 +64,7 @@ export function TracePicker({ label, value, onChange, outcome, exclude }: {
   label: string; value: string; onChange: (id: string) => void; outcome?: OutcomeStatus; exclude?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const id = useId();
   const [text, setText] = useState("");
   const search = useDeferredValue(text.trim());
   const chosen = useTrace(value || undefined);
@@ -72,8 +73,8 @@ export function TracePicker({ label, value, onChange, outcome, exclude }: {
   const row = chosen.data?.row;
   return (
     <div className="min-w-0">
-      <span className="mb-1 block text-sm text-ink-2">{label}</span>
-      <button type="button" aria-label={`${label}: ${row ? row.name : "choose a trace"}`} aria-haspopup="dialog" onClick={() => setOpen(true)}
+      <span id={`${id}-label`} className="mb-1 block text-sm text-ink-2">{label}</span>
+      <button type="button" id={id} aria-labelledby={`${id}-label ${id}`} aria-haspopup="dialog" onClick={() => setOpen(true)}
         className="flex min-h-14 w-full items-center gap-3 rounded-md border border-line-strong bg-bg px-3 py-2 text-left hover:bg-raised">
         {row ? (
           <span className="min-w-0 flex-1">

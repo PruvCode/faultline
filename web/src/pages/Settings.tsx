@@ -65,7 +65,7 @@ function Retention({ policy }: { policy: unknown }) {
   return (
     <Section title="Retention">
       <p className="mb-3 max-w-[72ch] text-sm text-ink-2">
-        {policy && typeof policy === "object" && Object.values(policy).some((v) => v !== null) ? <>Configured rule: <span className="mono">{preview(policy)}</span>.</> : "No automatic rule is configured, so traces are kept until you delete them."}
+        {policy && typeof policy === "object" && Object.values(policy).some((v) => v !== null) ? <>Configured rule: <span className="mono">{preview(Object.fromEntries(Object.entries(policy).filter(([, v]) => v !== null)))}</span>.</> : "No automatic rule is configured, so traces are kept until you delete them."}
       </p>
       <form className="flex flex-wrap items-end gap-3" onSubmit={(e) => { e.preventDefault(); if (valid) dry.mutate(); }}>
         <label className="text-sm text-ink-2">Older than, days<input inputMode="numeric" value={days} onChange={edit(setDays)} className={field} /></label>

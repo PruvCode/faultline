@@ -63,8 +63,8 @@ export default function OverviewPage() {
                       <p className="text-sm text-ink-3">No saved comparison yet. {all("/compare", "Compare two runs")}</p>
                     )}
                   </Section>
-                  <Section title="Why runs fail" aside="findings">
-                    {o.failure_categories.length ? <CategoryBars items={o.failure_categories.slice(0, 5)} unit="finding" /> : <p className="text-sm text-ink-3">No failures in this window.</p>}
+                  <Section title="Errors in steps" aside="by type">
+                    {o.failure_categories.length ? <CategoryBars items={o.failure_categories.slice(0, 5)} unit="error" /> : <p className="text-sm text-ink-3">No step raised an error in this window.</p>}
                   </Section>
                 </div>
               </div>

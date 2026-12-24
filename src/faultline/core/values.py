@@ -15,8 +15,11 @@ import dataclasses
 import datetime as dt
 import decimal
 import enum
+import functools
+import hashlib
 import math
 import pathlib
+import socket
 import uuid
 from collections.abc import Mapping
 from typing import Any, Literal, get_type_hints
@@ -150,3 +153,9 @@ def return_annotation(fn: Any) -> Any:
     except Exception:
         return None
     return None if hint in (None, Any) else hint
+
+
+@functools.cache
+def host_id() -> str:
+    """Tells machines apart without recording the host name, which often contains a person's name."""
+    return hashlib.sha256(f"faultline:{socket.gethostname()}".encode()).hexdigest()[:12]

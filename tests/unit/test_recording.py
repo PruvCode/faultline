@@ -285,3 +285,64 @@ def test_drop_mode_counts_what_it_lost(store):
     stats = runtime.recorder.stats
     assert stats.dropped == b.trace.dropped_events
     assert stats.dropped > 0, "a queue of one cannot keep up with this loop"
+
+
+def _plain_runtime(monkeypatch):
+    from faultline.sdk.runtime import runtime
+
+    monkeypatch.delenv("FAULTLINE_HOME", raising=False)
+    runtime.reset()
+    return runtime
+
+
+def test_the_sdk_follows_the_configuration_file(tmp_path, monkeypatch):
+    (tmp_path / "faultline.yaml").write_text(
+        "project: shop\nhome: data\ncapture: {capture_inputs: false}\npricing: {m: {input: 1, output: 2}}\n"
+    )
+    rt = _plain_runtime(monkeypatch)
+    with trace("t", input="private words"):
+        pass
+    flush()
+    row = rt.store.list_traces().items[0]
+    assert rt.store.project == "shop" and rt.store.home == tmp_path / "data" and rt.pricing["m"].output == 2
+    assert "private words" not in str(rt.store.load(row.trace_id).trace.input)
+
+
+def test_code_and_environment_beat_the_configuration_file(tmp_path, monkeypatch):
+    (tmp_path / "faultline.yaml").write_text("project: shop\n")
+    monkeypatch.setenv("FAULTLINE_PROJECT", "env")
+    assert _plain_runtime(monkeypatch).project == "env"
+    rt = _plain_runtime(monkeypatch)
+    rt.configure(project="code")
+    assert rt.project == "code"
+
+
+def test_an_invalid_configuration_file_records_nothing(tmp_path, monkeypatch):
+    (tmp_path / "faultline.yaml").write_text("capture: {inptus: false}\n")
+    _plain_runtime(monkeypatch)
+    with trace("t", input="private words"):
+        ran = True
+    assert ran and not (tmp_path / ".faultline").exists()
+
+
+def test_the_host_name_is_not_recorded():
+    import socket
+
+    from faultline.sdk.api import environment
+
+    assert socket.gethostname() not in str(environment())
+
+
+def test_capture_switches_cover_the_whole_trace():
+    policy = CapturePolicy(capture_inputs=False, capture_outputs=False, capture_exceptions=False)
+    sink = MemorySink(policy)
+
+    @tool
+    def f(x):
+        return "secret-out"
+
+    with pytest.raises(ValueError), trace("t", input="secret-in", sink=sink) as t:
+        t.output = f("secret-in")
+        raise ValueError("secret-error")
+    text = " ".join(e.model_dump_json() for e in sink.events)
+    assert "secret" not in text and "ValueError" in text

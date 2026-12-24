@@ -105,6 +105,16 @@ def find_config(start: Path | None = None) -> Path | None:
     return None
 
 
+def load_settings() -> FaultlineConfig | None:
+    """The nearest configuration file without its regression tests, for the SDK."""
+    p = find_config()
+    if p is None or not _valid(FaultlineConfig, p):
+        return None
+    cfg = FaultlineConfig.model_validate(_read(p))
+    cfg._root = p.resolve().parent
+    return cfg
+
+
 def load_config(path: Path | str | None = None) -> FaultlineConfig:
     """Read a configuration file. Without one, defaults apply."""
     p = Path(path) if path else find_config()

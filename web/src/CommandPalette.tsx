@@ -12,8 +12,9 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
   const [at, setAt] = useState(0);
   const search = useDeferredValue(text.trim());
   const traces = useTraces({ search }, 8);
-  const pages = NAV.filter((n) => n.label.toLowerCase().includes(search.toLowerCase()));
-  const found = traces.data?.pages[0]?.items ?? [];
+  // Enter can arrive before the deferred search does, so never offer results for older text.
+  const pages = NAV.filter((n) => n.label.toLowerCase().includes(text.trim().toLowerCase()));
+  const found = search === text.trim() && !traces.isPlaceholderData ? (traces.data?.pages[0]?.items ?? []) : [];
   const items = [
     ...pages.map((p) => ({ id: p.to, to: p.to, page: p, trace: null })),
     ...found.map((t) => ({ id: t.trace_id, to: `/traces/${t.trace_id}`, page: null, trace: t })),

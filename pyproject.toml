@@ -65,6 +65,7 @@ target-version = "py312"
 select = ["E", "F", "I", "UP", "B", "ASYNC", "S"]
 ignore = ["S101", "B008", "E501", "UP046", "UP047"]
 [tool.ruff.lint.per-file-ignores]
+"web/tests/*" = ["S603", "S606"]
 "tests/**" = ["S", "B"]
 "benchmarks/**" = ["S"]
 

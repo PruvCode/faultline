@@ -48,8 +48,10 @@ class State:
     def cfg(self) -> FaultlineConfig:
         if self._cfg is None:
             self._cfg = load_config(self.config_path)
-            home = self.home or (self._cfg.root / self._cfg.home if self._cfg.home else None)
+            env = os.environ.get("FAULTLINE_HOME")
+            home = self.home or (self._cfg.root / self._cfg.home if self._cfg.home and not env else None)
             self.home = home
+            runtime.use_file = False  # this command may have been given another file
             runtime.configure(
                 home=home, project=self.project or os.environ.get("FAULTLINE_PROJECT") or self._cfg.project,
                 policy=self._cfg.capture, pricing=self._cfg.pricing,

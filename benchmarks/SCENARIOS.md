@@ -31,5 +31,5 @@ checks that.
 
 An edit to a scenario changes the hash of its split. Hashes of the published version (SHA-256, see `content_hash`):
 
-- dev `16e7935131b174cecdd3012653d4661c22bdc07bf8b343a01051ddc15297602a`
+- dev `9482213ad761ef8c018b74e46c52fea51a2c300547419114d34719045f51a8ea`
 - heldout `79e84ea08074097ad24156d9cbe360d2ffc6ac2b7e056c11e59a06d138c09333`

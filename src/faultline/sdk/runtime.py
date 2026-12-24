@@ -35,13 +35,16 @@ class Runtime:
 
     def reset(self) -> None:
         self.close()
+        self._given: set[str] = set()
+        self.use_file = True
+        """Read the nearest faultline.yaml for settings that code and environment leave open."""
         self.enabled = _flag("FAULTLINE_ENABLED", True)
         self.strict = _flag("FAULTLINE_STRICT")
         self.auto_trace = _flag("FAULTLINE_AUTO_TRACE")
-        self.project = os.environ.get("FAULTLINE_PROJECT", DEFAULT_PROJECT)
-        self.home: Path | None = None
-        self.policy = CapturePolicy()
-        self.pricing: dict[str, Price] = {}
+        self._project = os.environ.get("FAULTLINE_PROJECT", DEFAULT_PROJECT)
+        self._home: Path | None = None
+        self._policy = CapturePolicy()
+        self._pricing: dict[str, Price] = {}
         self.recorder_options: dict[str, Any] = {}
 
     def configure(
@@ -53,9 +56,11 @@ class Runtime:
         with self._lock:
             self.close()
             if home is not None:
-                self.home = Path(home)
+                self._home = Path(home)
+                self._given.add("home")
             if project is not None:
-                self.project = project
+                self._project = project
+                self._given.add("project")
             if enabled is not None:
                 self.enabled = enabled
             if strict is not None:
@@ -63,10 +68,53 @@ class Runtime:
             if auto_trace is not None:
                 self.auto_trace = auto_trace
             if policy is not None:
-                self.policy = policy
+                self._policy = policy
+                self._given.add("policy")
             if pricing is not None:
-                self.pricing = {k: Price.model_validate(v) for k, v in pricing.items()}
+                self._given.add("pricing")
+                self._pricing = {k: Price.model_validate(v) for k, v in pricing.items()}
             self.recorder_options.update(recorder_options)
+
+    def _settle(self) -> None:
+        """Apply the configuration file once. An invalid file raises, which leaves
+        recording off: guessing could record what the file says to leave out."""
+        if not self.use_file:
+            return
+        with self._lock:
+            if not self.use_file:
+                return
+            from ..core.config import load_settings
+
+            if cfg := load_settings():
+                if "home" not in self._given and cfg.home and "FAULTLINE_HOME" not in os.environ:
+                    self._home = cfg.root / cfg.home
+                if "project" not in self._given and "FAULTLINE_PROJECT" not in os.environ:
+                    self._project = cfg.project
+                if "policy" not in self._given:
+                    self._policy = cfg.capture
+                if "pricing" not in self._given:
+                    self._pricing = {k: Price.model_validate(v) for k, v in cfg.pricing.items()}
+            self.use_file = False
+
+    @property
+    def home(self) -> Path | None:
+        self._settle()
+        return self._home
+
+    @property
+    def project(self) -> str:
+        self._settle()
+        return self._project
+
+    @property
+    def policy(self) -> CapturePolicy:
+        self._settle()
+        return self._policy
+
+    @property
+    def pricing(self) -> dict[str, Price]:
+        self._settle()
+        return self._pricing
 
     @property
     def recorder(self) -> Recorder:

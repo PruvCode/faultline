@@ -17,7 +17,6 @@ import functools
 import inspect
 import os
 import platform
-import socket
 import sys
 import time
 from collections.abc import AsyncIterator, Callable, Iterator, Mapping
@@ -28,7 +27,7 @@ from pydantic import TypeAdapter
 
 from ..core.errors import FaultlineError, FixtureFidelityError
 from ..core.models import ErrorCategory, EventType, OutcomeStatus, SpanKind, Usage, new_span_id
-from ..core.values import restore, return_annotation, snapshot, worst
+from ..core.values import host_id, restore, return_annotation, snapshot, worst
 from ..recorder.recorder import MemorySink, Sink
 from ..storage.artifacts import _SHA
 from .context import (
@@ -45,6 +44,7 @@ from .runtime import runtime
 from .usage import estimate_cost, extract_usage, model_config_of
 
 F = TypeVar("F", bound=Callable[..., Any])
+NOT_CAPTURED = {"$repr": "<not captured by policy>"}
 _BOUNDARY = frozenset(
     {SpanKind.TOOL, SpanKind.LLM, SpanKind.RETRIEVAL, SpanKind.MEMORY_READ, SpanKind.MEMORY_WRITE}
 )
@@ -120,6 +120,8 @@ class trace:  # noqa: N801 - reads as a keyword: ``with trace("name"):``
         d = self._start
         for field in ("input", "metadata"):
             d[field] = snapshot(d[field])[0]
+        if d["input"] is not None and not sink.policy.capture_inputs:
+            d["input"] = dict(NOT_CAPTURED)
         d["name"] = self.name
         d["project"] = d["project"] or runtime.project
         d["environment"] = environment()
@@ -144,9 +146,11 @@ class trace:  # noqa: N801 - reads as a keyword: ``with trace("name"):``
         out = active.outcome
         if exc is not None and out.source == "none":
             out.status, out.source = OutcomeStatus.FAILURE, "exception"
-            out.detail = f"{type(exc).__name__}: {exc}"
+            shown = active.sink.policy.capture_exceptions
+            out.detail = f"{type(exc).__name__}: {exc}" if shown else type(exc).__name__
+        keep = active.output is None or active.sink.policy.capture_outputs
         active.emit(EventType.TRACE_END, {
-            "status": "error" if exc is not None else "ok", "output": snapshot(active.output)[0],
+            "status": "error" if exc is not None else "ok", "output": snapshot(active.output)[0] if keep else dict(NOT_CAPTURED),
             "outcome": out.model_dump(mode="json"), "dropped_events": active.sink.dropped(active.trace_id),
             "metadata": snapshot(active.metadata)[0],
         })  # fmt: skip
@@ -163,7 +167,7 @@ def _static_environment() -> dict[str, Any]:
     from .. import __version__
 
     return {
-        "host": socket.gethostname(), "python": platform.python_version(), "platform": sys.platform,
+        "host": host_id(), "python": platform.python_version(), "platform": sys.platform,
         "machine": platform.machine(), "faultline": __version__,
     }  # fmt: skip
 
@@ -188,7 +192,7 @@ class SpanHandle:
         self.side_effect, self.attempt, self.model = side_effect, attempt, model
         policy = active.sink.policy
         capture = policy.capture_inputs and name not in policy.skip_names
-        self.inputs = snapshot(inputs)[0] if capture else {"$repr": "<not captured by policy>"}
+        self.inputs = snapshot(inputs)[0] if capture else dict(NOT_CAPTURED)
         self.output: Any = None
         self.fidelity = "exact"
         self.streamed = False
@@ -220,7 +224,7 @@ class SpanHandle:
         if policy.capture_outputs and self.name not in policy.skip_names:
             self.output, self.fidelity = snapshot(value)
         else:
-            self.output, self.fidelity = {"$repr": "<not captured by policy>"}, "lossy"
+            self.output, self.fidelity = dict(NOT_CAPTURED), "lossy"
 
     def set_usage(self, usage: Usage | None = None, **counts: int | None) -> None:
         self.usage = usage or Usage(**counts)

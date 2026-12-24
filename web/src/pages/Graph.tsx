@@ -117,7 +117,7 @@ function Canvas({ g, id }: { g: GraphData; id: string }) {
         ))}
       </div>
       <div className="h-[max(440px,calc(100vh-230px))] border border-line" data-testid="graph">
-        <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} colorMode={theme} fitView fitViewOptions={{ maxZoom: 1, minZoom: 0.45, padding: 0.08 }} minZoom={0.1}
+        <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} forceColorMode={theme} fitView fitViewOptions={{ maxZoom: 1, minZoom: 0.45, padding: 0.08 }} minZoom={0.1}
           onlyRenderVisibleElements nodesDraggable={false} nodesConnectable={false} edgesFocusable={false} preventScrolling={false}
           onNodeClick={(_, n) => void navigate(`/traces/${id}?span=${n.id}`)}
           onKeyDown={(e) => {

@@ -95,6 +95,8 @@ export function ComparisonView({ report, actions, embedded }: { report: Divergen
     if (opened.current || !linked || !top) return;
     opened.current = true;
     const row = Number(linked) - 1;
+    // The rows only exist once the report has loaded, so the link cannot be applied during render.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (Number.isInteger(row)) goToRow(row);
   }, [linked, top, goToRow]);
 

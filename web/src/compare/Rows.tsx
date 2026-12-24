@@ -131,13 +131,13 @@ export function StepRow({ ix, row, expanded, isFault, onToggle, onGoTo }: {
           type="button"
           data-row-button
           aria-expanded={expanded}
-          aria-label={`Step ${row.row + 1}, ${op?.name ?? ""}, ${rel.label.toLowerCase()}${sig && sig !== "meaningful" ? `, ${sig}` : ""}${row.affected ? ", affected" : ""}`}
           onClick={onToggle}
           className="cmp-step num flex items-center gap-0.5 self-start rounded-sm py-0.5 text-xs text-ink-3 hover:text-ink"
         >
           <ChevronRight aria-hidden size={12} className={cx("transition-transform", expanded && "rotate-90")} />
           {row.row + 1}
           {!same && <span className="ml-2 font-sans text-ink-2 md:hidden">{rel.label}{row.affected && ", affected"}</span>}
+          <span className="sr-only">, {op?.name}, {rel.label.toLowerCase()}{sig && sig !== "meaningful" && `, ${sig}`}{row.affected && ", affected"}</span>
         </button>
         <div className="cmp-base min-w-0">
           {!same && <span className="block text-xs text-ink-3 md:hidden">Baseline</span>}

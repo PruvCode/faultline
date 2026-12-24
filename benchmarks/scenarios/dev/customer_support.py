@@ -264,14 +264,15 @@ def other_lookup_path(cand, t, x):
 )  # fmt: skip
 def extra_harmless_read(cand, t, x):
     tickets = {}
+    now = lambda: int(time.time()) + 0.5  # noqa: E731 - always as many digits, so token counts are stable
 
     @tool
     def outage_page() -> dict:
-        return {"outages": [], "checked_at": time.time()}
+        return {"outages": [], "checked_at": now()}
 
     @tool(side_effect=True)
     def open_ticket(subject: str) -> dict:
-        ticket = {"id": str(uuid.uuid4()), "subject": subject, "created_at": time.time()}
+        ticket = {"id": str(uuid.uuid4()), "subject": subject, "created_at": now()}
         tickets[ticket["id"]] = ticket
         return ticket
 

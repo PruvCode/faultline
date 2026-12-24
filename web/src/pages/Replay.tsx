@@ -62,7 +62,7 @@ function VariableField({ name, v, value, onChange }: { name: string; v: AgentVar
 export default function ReplayPage() {
   const [params, setParams] = useSearchParams();
   const trace = params.get("trace") ?? "";
-  const mode = (MODES.find((m) => m.value === params.get("mode"))?.value ?? "fixture") as (typeof MODES)[number]["value"];
+  const mode = (MODES.find((m) => m.value === params.get("mode"))?.value ?? "fixture");
   const set = (k: string, v: string) => setParams((p) => { if (v) p.set(k, v); else p.delete(k); return p; }, { replace: true, preventScrollReset: true });
   const agents = useAgents();
   const [agentName, setAgentName] = useState("");

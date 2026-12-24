@@ -89,9 +89,9 @@ def test_filters(filled):
 
 
 def test_refusals(filled):
-    post = lambda path, body=None, headers=W, **kw: filled.post(
-        f"/api/{path}", json=body or {}, headers=headers, **kw
-    )  # noqa: E731
+    def post(path, body=None, headers=W, **kw):
+        return filled.post(f"/api/{path}", json=body or {}, headers=headers, **kw)  # noqa: E731
+
     assert post("compare", headers={}).status_code == 403
     assert (
         filled.post("/api/compare", content="{}", headers={**W, "Content-Type": "text/plain"}).status_code
