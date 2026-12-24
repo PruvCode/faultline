@@ -346,3 +346,41 @@ def test_capture_switches_cover_the_whole_trace():
         raise ValueError("secret-error")
     text = " ".join(e.model_dump_json() for e in sink.events)
     assert "secret" not in text and "ValueError" in text
+
+
+def test_events_are_ordered_by_sequence_not_by_clock_or_arrival():
+    from faultline.core.fold import fold
+
+    sink = MemorySink(runtime.policy)
+
+    @tool
+    def step(n):
+        return n
+
+    with trace("t", sink=sink):
+        for n in range(5):
+            step(n)
+    events = [e.model_copy(update={"ts": 1.0, "mono_ns": 1}) for e in sink.events]
+    shuffled = fold([*reversed(events), events[2]])
+    assert [s.output for s in shuffled.spans] == [0, 1, 2, 3, 4]
+    assert any("duplicate event" in p for p in shuffled.problems)
+
+
+def test_a_value_that_contains_itself_is_recorded():
+    @tool
+    def loop(x):
+        return x
+
+    value = {"name": "a"}
+    value["self"] = value
+    b = record(lambda: loop(value) is value)
+    assert b.trace.output is True
+    assert b.spans[0].status is Status.OK
+    assert b.spans[0].input["x"]["name"] == "a"
+
+
+def test_functions_without_a_name_are_recorded():
+    import functools
+
+    assert record(tool(lambda x: x + 1), 1).spans[0].output == 2
+    assert record(tool(functools.partial(pow, 2)), 3).spans[0].output == 8

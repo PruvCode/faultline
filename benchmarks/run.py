@@ -29,8 +29,9 @@ from benchmarks.scenarios.base import (
     load_scenarios,
 )
 from benchmarks.scoring import Row, as_dict, faultline_prediction, faultline_report, score, summarize
-from faultline import __version__, configure
+from faultline import __version__, compare, configure, replay, trace
 from faultline.experiments.stats import holm, mcnemar_exact
+from faultline.sdk.runner import run_agent
 
 HERE = Path(__file__).parent
 METHODS = ("faultline", *BASELINES)
@@ -54,6 +55,33 @@ def evaluate_split(split: str) -> tuple[list[Row], list[dict[str, Any]]]:
             "top1": mine.top1, "rules": bool(s.rules), "asserts_outcome": s.asserts_outcome, "why": s.truth.why,
         })  # fmt: skip
     return rows, details
+
+
+def replay_compatibility(split: str) -> dict[str, Any]:
+    """Re-run every scenario's own code, both variants, on nothing but its recorded answers."""
+    n = completed = same = 0
+    failures = []
+    for s in load_scenarios(split):
+        for variant in ("baseline", "candidate"):
+
+            def agent(_: Any, __: Any, s: Scenario = s, variant: str = variant) -> Any:
+                with trace(s.id) as t:  # joins the trace that the runner opened
+                    s.run(variant, t)
+                    return t.output
+
+            first = run_agent(agent, s.input_for(variant), name=s.id)
+            r = replay(first.bundle, agent, mode="fixture")
+            n += 1
+            completed += r.run.status == "completed"
+            same += r.bundle is not None and compare(first.bundle, r.bundle).verdict in (
+                "identical",
+                "equivalent",
+            )
+            if r.run.status != "completed":
+                failures.append(
+                    {"scenario": s.id, "variant": variant, "why": (r.run.reasons or [r.run.error])[0]}
+                )
+    return {"runs": n, "completed": completed, "same_result": same, "failures": failures}
 
 
 def _table(rows: Iterable[Row], keep: Callable[[str], bool] = lambda _: True) -> dict[str, Any]:
@@ -93,6 +121,7 @@ def analyse(split: str) -> tuple[dict[str, Any], list[Row]]:
         "by_domain": {d: _table(rows, lambda i, d=d: meta[i].domain == d)["faultline"] for d in DOMAINS},  # type: ignore[misc]
         "category_accuracy": {"k": sum(d["category_ok"] for d in faulty), "n": len(faulty)},
         "paired": _paired(rows),
+        "replay": replay_compatibility(split),
         "details": details,
     }, rows
 
@@ -120,6 +149,9 @@ def main() -> None:
             v = lambda k, x=x: x[k]["value"] or 0  # noqa: E731
             print(f"  {m:<16} precision {v('precision'):.2f}  recall {v('recall'):.2f}  F1 {x['f1']:.2f}  "
                   f"false alarms {v('false_positive_rate'):.2f}  top-1 {v('localization_top1'):.2f}  top-3 {v('localization_top3'):.2f}")  # fmt: skip
+        print(
+            f"  replayed from fixtures: {results['splits'][split]['replay']['completed']} of {results['splits'][split]['replay']['runs']}"
+        )
     if not args.write:
         return
     results |= {

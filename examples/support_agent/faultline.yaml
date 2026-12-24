@@ -1,0 +1,8 @@
+version: 1
+project: support
+agents:
+  support:
+    target: agent:support_agent
+    description: Refunds within policy
+    variables:
+      prompt: {default: v1, choices: [v1, v2]}

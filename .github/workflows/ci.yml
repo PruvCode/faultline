@@ -1,0 +1,47 @@
+name: CI
+on:
+  push: {branches: [main]}
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  python:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    env: {UV_PYTHON: "${{ matrix.python }}"}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --frozen --group integrations
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run python scripts/gen_docs.py --check
+      - run: uv run pytest -n 4
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      - uses: actions/setup-node@v6
+        with: {node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json}
+      - run: scripts/build_web.sh
+      - run: npm run typecheck && npm run lint
+        working-directory: web
+      - run: npx playwright install --with-deps chromium && npm test
+        working-directory: web
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      - run: scripts/check_wheel.sh
+      - run: docker build -t faultline .
+      - run: docker run --rm faultline faultline demo --quick

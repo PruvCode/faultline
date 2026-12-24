@@ -1,7 +1,7 @@
 {
  "splits": {
   "dev": {
-   "sha256": "16e7935131b174cecdd3012653d4661c22bdc07bf8b343a01051ddc15297602a",
+   "sha256": "9482213ad761ef8c018b74e46c52fea51a2c300547419114d34719045f51a8ea",
    "scenarios": 66,
    "overall": {
     "faultline": {
@@ -1051,6 +1051,63 @@
      "p_adjusted": 4.656612873077393e-10
     }
    ],
+   "replay": {
+    "runs": 132,
+    "completed": 122,
+    "same_result": 93,
+    "failures": [
+     {
+      "scenario": "sch-attendee-not-checked",
+      "variant": "baseline",
+      "why": "IndexError: list index out of range"
+     },
+     {
+      "scenario": "sch-attendee-not-checked",
+      "variant": "candidate",
+      "why": "IndexError: list index out of range"
+     },
+     {
+      "scenario": "code-migration-index-before-dedupe",
+      "variant": "candidate",
+      "why": "create_unique_index: IntegrityError is raised as RecordedCallError; register_exception() restores its type"
+     },
+     {
+      "scenario": "ma-handoff-drops-allergy",
+      "variant": "baseline",
+      "why": "IndexError: list index out of range"
+     },
+     {
+      "scenario": "ma-handoff-drops-allergy",
+      "variant": "candidate",
+      "why": "IndexError: list index out of range"
+     },
+     {
+      "scenario": "ma-rejection-not-honoured",
+      "variant": "baseline",
+      "why": "KeyError: 'page'"
+     },
+     {
+      "scenario": "ma-rejection-not-honoured",
+      "variant": "candidate",
+      "why": "KeyError: 'page'"
+     },
+     {
+      "scenario": "mem-compaction-loses-allergy",
+      "variant": "baseline",
+      "why": "No recorded response for llm 'compact': the request differs from the recorded one in: messages.1.content."
+     },
+     {
+      "scenario": "mem-compaction-loses-allergy",
+      "variant": "candidate",
+      "why": "No recorded response for llm 'compact': the request differs from the recorded one in: messages.1.content."
+     },
+     {
+      "scenario": "tool-deletes-before-verifying",
+      "variant": "baseline",
+      "why": "KeyError: 'backup.tar'"
+     }
+    ]
+   },
    "details": [
     {
      "scenario": "ir-stale-index",
@@ -3338,6 +3395,63 @@
      "p_adjusted": 1.341104507446289e-07
     }
    ],
+   "replay": {
+    "runs": 128,
+    "completed": 118,
+    "same_result": 82,
+    "failures": [
+     {
+      "scenario": "cs-two-chats-share-a-variable",
+      "variant": "baseline",
+      "why": "KeyError: 'chat-1'"
+     },
+     {
+      "scenario": "cs-two-chats-share-a-variable",
+      "variant": "candidate",
+      "why": "No recorded response for tool 'get_balance': the request differs from the recorded one in: customer."
+     },
+     {
+      "scenario": "doc-export-before-redaction",
+      "variant": "baseline",
+      "why": "No recorded response for tool 'export_record': the request differs from the recorded one in: content.patient."
+     },
+     {
+      "scenario": "code-stream-cut-into-other-chunks",
+      "variant": "baseline",
+      "why": "KeyError: 'greet.py'"
+     },
+     {
+      "scenario": "code-stream-cut-into-other-chunks",
+      "variant": "candidate",
+      "why": "KeyError: 'greet.py'"
+     },
+     {
+      "scenario": "ma-requeued-job-runs-twice",
+      "variant": "baseline",
+      "why": "No recorded response for tool 'take_job': all 15 recorded calls to 'take_job' have already been used."
+     },
+     {
+      "scenario": "ma-requeued-job-runs-twice",
+      "variant": "candidate",
+      "why": "No recorded response for tool 'take_job': all 15 recorded calls to 'take_job' have already been used."
+     },
+     {
+      "scenario": "mem-saved-after-replying",
+      "variant": "baseline",
+      "why": "IndexError: list index out of range"
+     },
+     {
+      "scenario": "mem-saved-after-replying",
+      "variant": "candidate",
+      "why": "IndexError: list index out of range"
+     },
+     {
+      "scenario": "er-rolls-back-too-far",
+      "variant": "candidate",
+      "why": "No recorded response for tool 'roll_back': the request differs from the recorded one in: version."
+     }
+    ]
+   },
    "details": [
     {
      "scenario": "ir-score-threshold-too-strict",
@@ -4543,9 +4657,9 @@
    ]
   }
  },
- "created_at": "2026-12-24T03:00:53+00:00",
+ "created_at": "2026-12-24T03:19:45+00:00",
  "version": "0.1.0",
- "commit": "d551d0b2a77da6a822d05f9fa5f7c9ba5c6c9d61",
+ "commit": "aeda8e7ff4a8ee8cb0fdbaa1a9b915a34f7a5beb",
  "engine_modified_since_commit": false,
  "machine": {
   "cpu": "Apple M5",
@@ -4553,15 +4667,16 @@
   "python": "3.12.16"
  },
  "performance": {
-  "decorated_call_without_trace_us": 0.07484999987354966,
-  "recorded_call_us": 60.65046660005464,
-  "events_stored_per_second": 32494.13588785821,
-  "load_10k_events_ms": 68.58550000106334,
-  "database_bytes_per_event": 608.2790553000511,
-  "compare_100_steps_ms": 3.1414590011991095,
-  "compare_1000_steps_ms": 30.57950000038545,
-  "compare_10000_steps_ms": 425.9318330005044,
-  "compare_10000_steps_peak_mb": 59.874672,
-  "import_ms": 323.8808340011019
+  "decorated_call_without_trace_us": 0.09209999989252537,
+  "recorded_call_us": 89.96979160001503,
+  "events_stored_per_second": 24080.752499444556,
+  "load_10k_events_ms": 93.13133300020127,
+  "database_bytes_per_event": 617.6514030527228,
+  "compare_100_steps_ms": 4.236333999870112,
+  "compare_1000_steps_ms": 43.89058400010981,
+  "compare_10000_steps_ms": 521.183207998547,
+  "evaluations_per_second": 25764.895362145267,
+  "compare_10000_steps_peak_mb": 59.874784,
+  "import_ms": 169.6453750009823
  }
 }

@@ -176,8 +176,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: astral-sh/setup-uv@v7
-      - run: uv tool install faultline-ai
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      # FAULTLINE imports your agent, so both go into the same environment.
+      - run: pip install -r requirements.txt faultline-ai
       - run: faultline test --junit faultline-results.xml
       - uses: actions/upload-artifact@v6
         if: always()
@@ -607,7 +610,9 @@ def diagnose(
 
 @app.command()
 def evaluate(
-    trace: Ref,
+    trace: Annotated[
+        str | None, typer.Argument(help="Trace id, unique id prefix, label or name.", show_default=False)
+    ] = None,
     rules: Annotated[Path | None, typer.Option(help="YAML file with rules.")] = None,
     rule: Annotated[
         list[str] | None, typer.Option(help="One rule in YAML, e.g. 'max_tool_calls: 8'.")
@@ -625,10 +630,10 @@ def evaluate(
             emit(catalog)
         else:
             for r in catalog:
-                console.print(
-                    Text.assemble((f"{r['name']}{r['signature']}", "bold"), f"\n  {r['doc'].splitlines()[0]}")
-                )
+                console.print(Text.assemble((r["signature"], "bold"), f"\n  {r['doc'].splitlines()[0]}"))
         return
+    if trace is None:
+        raise ConfigError("Name the trace to check.", hint="List traces with: faultline traces")
     parsed = load_rules(rules_from(rules, rule), allow_python=True)
     if not parsed:
         raise ConfigError("Give at least one rule with --rules or --rule.")
@@ -912,6 +917,11 @@ def report(
     from ..divergence import compare as run_compare
     from ..reporting.text import comparison_markdown
 
+    if output and output.suffix.lower() in (".html", ".htm", ".pdf", ".json"):
+        raise ConfigError(
+            f"Reports are Markdown, so {output.name} would be misleading.",
+            hint="Use a .md file, or `faultline compare --json` for JSON.",
+        )
     store = state.store
     if candidate is None:
         r = DivergenceReport.model_validate(store.get_document("regression_reports", baseline)["data"])

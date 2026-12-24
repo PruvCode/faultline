@@ -70,7 +70,6 @@ def test_replay_and_simulate(project):
     assert "10 calls run for real" in cli(
         "replay", "candidate", "--agent", "demo-refund", "--set", "prompt=v3", cwd=project
     )
-    cli("replay", "candidate", "--agent", "demo-refund", "--live", cwd=project, code=2) if False else None
     assert "get_order failed" in cli("simulate", "--fault", "timeout:get_order", cwd=project)
     cli("simulate", "--fault", "melt:get_order", cwd=project, code=2)
 
@@ -85,6 +84,7 @@ def test_export_and_import(project, tmp_path, fmt):
 
 def test_report(project):
     text = cli("report", "baseline", "candidate", cwd=project)
+    assert "Markdown" in cli("report", "baseline", "candidate", "-o", "x.html", cwd=project, code=2)
     assert text.startswith("## ") and "| Outcome |" in text
 
 

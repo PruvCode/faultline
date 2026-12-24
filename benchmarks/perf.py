@@ -88,6 +88,16 @@ def measure() -> dict[str, Any]:
     for ops in (100, 1_000, 10_000):
         a, b = fold(_events(ops)), fold(_events(ops, ops // 2))
         results[f"compare_{ops}_steps_ms"] = _best(lambda a=a, b=b: compare(a, b), 3) * 1e3  # type: ignore[misc]
+    from faultline import evaluate, rules
+
+    checks = [
+        rules.max_tool_calls(2000),
+        rules.require_tool("step"),
+        rules.before("step", "pay"),
+        rules.no_duplicate_side_effects(),
+    ]
+    small = fold(_events(100))
+    results["evaluations_per_second"] = 1 / _best(lambda: evaluate(bundle=small, rules=checks), 20)
     tracemalloc.start()
     compare(a, b)
     results["compare_10000_steps_peak_mb"] = tracemalloc.get_traced_memory()[1] / 1e6

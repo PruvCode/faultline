@@ -1,0 +1,8 @@
+name: refund-stays-within-policy
+agent: support
+input: {order_id: A-1}
+config: {prompt: v1}
+rules:
+  - outcome_success
+  - before: {first: check_policy, then: issue_refund}
+  - output_number: {path: refunded, expected: 20}
