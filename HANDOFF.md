@@ -1,6 +1,6 @@
 # Handoff
 
-State: version 0.1.0 is complete locally on `main`. There is no remote. Status, evidence and open work are in
+State: version 0.1.0 is complete on `main`, in a private GitHub repository. CI passes. Status, evidence and open work are in
 [FINAL_REPORT.md](FINAL_REPORT.md) and [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md); test commands are in
 [CONTRIBUTING.md](CONTRIBUTING.md).
 

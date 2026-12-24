@@ -1,6 +1,6 @@
 # Final report, version 0.1.0
 
-2026-12-24. The evidence below comes from one Apple M5 Mac with Python 3.12. Nothing has been published or pushed.
+2026-12-24. Measurements come from one Apple M5 Mac with Python 3.12. The code is in a private GitHub repository; nothing is public.
 
 ## 1. Product
 
@@ -37,11 +37,11 @@ The dashboard is then at http://127.0.0.1:4400.
 
 | Check | Result |
 |---|---|
-| Python tests | 899 passed (657 of them are checks on the benchmark scenarios) |
+| Python tests | 902 passed (657 of them are checks on the benchmark scenarios) |
 | Browser tests, desktop and mobile, with accessibility checks | 45 passed, 1 skipped (a keyboard test on mobile) |
 | Types and lint, Python and TypeScript | clean |
 | Wheel in a new environment: demo, compare, dashboard | works |
-| GitHub Actions workflow, Docker image | **not run** |
+| GitHub Actions: Linux and macOS, Python 3.12 and 3.13, browser tests, wheel, Docker image with the demo | all pass |
 
 One test written by a helper agent was relaxed: it now checks that related scenarios stay on one side of the dev/held-out split.
 
@@ -93,6 +93,8 @@ A separate AI agent audited the installed package. It found, and these are fixed
 - Documented, not changed: `faultline test` runs tools for real, and concurrent steps that finish in another order show as benign
   differences.
 
+The first CI run found that a process could fail to record when several created a new database at once. This is fixed with a test.
+
 An earlier review found that traces held the computer's name, now a hash, and that capture settings missed trace-level content.
 There has been no review by a person and no penetration test. See [docs/threat-model.md](docs/threat-model.md).
 
@@ -103,10 +105,9 @@ against local stand-ins. MLX and TRACE Memory were not tested. See [docs/integra
 
 ## 10. Remaining work and next milestones
 
-1. Push to a private repository and get CI green on Linux and Python 3.13. Build the Docker image there.
-2. Have people review the benchmark labels, and add traces from real agents.
-3. Choose a name: `faultline` on PyPI is a competing project with the same module name.
-4. Try the hosted providers live.
+1. Have people review the benchmark labels, and add traces from real agents.
+2. Choose a name: `faultline` on PyPI is a competing project with the same module name.
+3. Try the hosted providers live.
 
 Limits are collected in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md). The optional research in the brief was not started.
 

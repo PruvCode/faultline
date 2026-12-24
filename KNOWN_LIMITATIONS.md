@@ -26,8 +26,8 @@
 
 ## Platform
 
-- Tested on one Mac (Apple M5, Python 3.12). Linux and Python 3.13 are in the CI workflow, which has not run yet. Windows is untested.
-- The Dockerfile has not been built: Docker was not available.
+- Tested on macOS and Linux with Python 3.12 and 3.13. Windows is untested.
+- The Docker image is built and runs the demo in CI. Serving the dashboard from it has not been tried.
 - PostgreSQL is not tested. SQLite is the supported store.
 - Hosted OpenAI and Anthropic, MLX and TRACE Memory have not been tried live. See [docs/integrations.md](docs/integrations.md).
 - The database is not encrypted, and the server has one shared token and no TLS.

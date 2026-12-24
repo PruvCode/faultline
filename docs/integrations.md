@@ -13,7 +13,7 @@ service was called. No paid API was used, so the hosted providers have **not** b
 | MCP clients | yes | yes | mcp 2.4, in-process server | no |
 | Memory stores (generic) | yes | yes | a test double | no |
 | OpenTelemetry | import, export, live exporter | after import | opentelemetry-sdk 1.46 | no |
-| pytest, GitHub Actions | | | pytest 9; workflow not yet run on GitHub | no |
+| pytest, GitHub Actions | | | pytest 9; the generated workflow has not run | no |
 | MLX, vLLM, LM Studio | as OpenAI-compatible | same | not tested | no |
 | TRACE Memory | through the generic wrapper | same | not tested | no |
 

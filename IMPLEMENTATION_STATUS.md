@@ -16,7 +16,7 @@ PASS: works and is tested here. PARTIAL: works with a stated gap. BLOCKED: could
 | 8 | Locate the divergence | PASS | Right step first in 81% of held-out faults, so not always |
 | 9 | Understand the evidence | PASS | Audit |
 | 10 | Create a regression test | PASS | `test_cli.py`. The audit found a gap; fixed since |
-| 11 | Run it in CI | PARTIAL | Exit codes and JUnit tested; no workflow has run on GitHub |
+| 11 | Run it in CI | PARTIAL | This project's own workflow passes. The one that `faultline init --ci` writes needs a published package, so it has not run |
 | 12 | See results in the dashboard | PASS | 45 browser tests |
 | 13 | Export and import | PASS | `test_storage.py`. The audit found a gap; fixed since |
 | 14 | Reproduce the benchmark | PASS | Repeated runs gave the same `results.csv` |
@@ -45,6 +45,6 @@ The audit was not repeated after the fixes. The fixes are covered by tests writt
 | Security and privacy | PASS | No review by a person |
 | Benchmark | PASS | Labels not reviewed by a person |
 | Docs, packaging | PASS | |
-| Docker | BLOCKED | Docker not installed; file never built |
+| Docker | PASS | Built in CI, where the demo runs in it. The dashboard was not opened from the container |
 | Publication to PyPI | NOT IMPLEMENTED | Deliberate |
 | Optional research (section 19) | NOT IMPLEMENTED | |
