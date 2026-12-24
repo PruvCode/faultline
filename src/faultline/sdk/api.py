@@ -12,6 +12,7 @@ Two rules shape this module.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import contextvars
 import functools
 import inspect
@@ -25,6 +26,7 @@ from typing import Any, TypeVar, overload
 
 from pydantic import TypeAdapter
 
+from ..core.canonical import dumps
 from ..core.errors import FaultlineError, FixtureFidelityError
 from ..core.models import ErrorCategory, EventType, OutcomeStatus, SpanKind, Usage, new_span_id
 from ..core.values import host_id, restore, return_annotation, snapshot, worst
@@ -57,18 +59,20 @@ class trace:  # noqa: N801 - reads as a keyword: ``with trace("name"):``
     """Record everything inside the block as one execution.
 
     Works with ``with`` and ``async with``. Yields itself; set ``output`` and
-    call ``outcome`` to say whether the task was achieved.
+    call ``outcome`` to say whether the task was achieved. ``config`` is what the
+    agent ran with; replays and regression tests start from it.
     """
 
     def __init__(
         self, name: str, *, input: Any = None, label: str | None = None, session_id: str | None = None,
         experiment_id: str | None = None, project: str | None = None, tags: list[str] | None = None,
-        metadata: Mapping[str, Any] | None = None, replay_of: str | None = None, sink: Sink | None = None,
+        metadata: Mapping[str, Any] | None = None, config: Mapping[str, Any] | None = None, replay_of: str | None = None, sink: Sink | None = None,
     ) -> None:  # fmt: skip
         self.name = name
         self._start = {
             "input": input, "label": label, "session_id": session_id, "experiment_id": experiment_id,
-            "project": project, "tags": tags or [], "metadata": dict(metadata or {}), "replay_of": replay_of,
+            "project": project, "tags": tags or [],
+            "metadata": {**({} if config is None else {"config": dict(config)}), **(metadata or {})}, "replay_of": replay_of,
         }  # fmt: skip
         self._sink = sink
         self._active: ActiveTrace | None = None
@@ -851,13 +855,25 @@ def memory_write(store: str, fn: Callable[..., Any], /, *args: Any, **kwargs: An
     return call(SpanKind.MEMORY_WRITE, store, fn, *args, _options={"side_effect": True}, **kwargs)
 
 
-def artifact(name: str, data: bytes | str, media_type: str | None = None) -> str | None:
-    """Store a file produced or consumed by the current step. Returns its id."""
+def artifact(name: str, data: Any, media_type: str | None = None) -> str | None:
+    """Store a file produced or consumed by the current step. Returns its id.
+
+    Text is redacted, also when given as UTF-8 bytes. Other bytes are stored as
+    they are. Any other value is stored as JSON."""
     active = trace_var.get()
     if active is None:
         return None
-    raw = active.sink.policy.text(data).encode() if isinstance(data, str) else data
-    media = media_type or ("text/plain" if isinstance(data, str) else "application/octet-stream")
+    media = media_type
+    if isinstance(data, bytes | bytearray | memoryview):
+        raw = bytes(data)
+        with contextlib.suppress(UnicodeDecodeError):
+            raw = active.sink.policy.text(raw.decode()).encode()
+        media = media or "application/octet-stream"
+    elif isinstance(data, str):
+        raw, media = active.sink.policy.text(data).encode(), media or "text/plain"
+    else:
+        raw = dumps(active.sink.policy.clean(snapshot(data)[0])).encode()
+        media = media or "application/json"
     if isinstance(active.sink, MemorySink):
         import hashlib
 
@@ -866,7 +882,17 @@ def artifact(name: str, data: bytes | str, media_type: str | None = None) -> str
         sha = active.sink.store.artifacts.put(raw, media).sha256  # type: ignore[attr-defined]
     assert _SHA.fullmatch(sha)
     with span(SpanKind.CUSTOM, f"artifact:{name}") as s:
-        s.event("artifact", {"$artifact": sha, "name": name, "size": len(raw), "media_type": media})
+        # Its own field, not part of the data: application values that look like
+        # references are escaped, so that nobody can forge one.
+        s.active.emit(
+            EventType.SPAN_EVENT,
+            {
+                "name": "artifact",
+                "data": {"sha256": sha, "name": name, "size": len(raw), "media_type": media},
+                "artifact": {"$artifact": sha, "media_type": media},
+            },
+            s.span_id,
+        )
     return sha
 
 

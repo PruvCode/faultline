@@ -324,7 +324,7 @@ def _execute(
     overrides: list[Override], match: MatchPolicy, permissions: Permissions | None, seed: int | None, label: str | None,
 ) -> ReplayResult:  # fmt: skip
     policy = runtime.policy
-    fixtures = FixtureSet(bundle, match, policy) if mode is not ReplayMode.LIVE else None
+    fixtures = FixtureSet(bundle, match, policy, [base, changes]) if mode is not ReplayMode.LIVE else None
     session = _Session(mode, fixtures, overrides, permissions)
     if contains_redaction(bundle.trace.input) or contains_redaction(base):
         session._reason("the recorded task input or configuration contains redacted values")
@@ -369,7 +369,9 @@ def _execute(
         and not unused
         and all(m.fixture_span_id for m in session.matches)
     ):
-        reasons.append("No request changed. The agent may not use " + ", ".join(changes) + ".")
+        reasons.append(
+            "No request changed in a way that matters. The agent may not use " + ", ".join(changes) + "."
+        )
     guarantee: Any = {
         ReplayMode.FIXTURE: "reproducible_orchestration",
         ReplayMode.COUNTERFACTUAL: "controlled",

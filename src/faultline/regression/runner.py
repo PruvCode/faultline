@@ -67,7 +67,7 @@ def _run(case: RegressionCase, cfg: FaultlineConfig, store: Store | None) -> Reg
         given = case.input if case.input is not None else baseline.trace.input if baseline else None
         recorded = baseline.trace.metadata.get("config") if baseline else None
         config = {**(recorded if isinstance(recorded, dict) else {}), **case.config}
-        with restrict_network():
+        with restrict_network(case.allow_hosts):
             run = run_agent(
                 agent, given, config, name=baseline.trace.name if baseline else case.name, tags=["test"]
             )
@@ -151,14 +151,19 @@ def promote(
     test fails until the regression is fixed."""
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,80}", name):
         raise ConfigError("Test names may contain letters, digits, '-' and '_'.")
-    directory.mkdir(parents=True, exist_ok=True)
     fixture, spec = directory / f"{name}.baseline.jsonl", directory / f"{name}.yaml"
     if not force and (fixture.exists() or spec.exists()):
         raise StorageError(f"{spec} already exists.", hint="Use --force to replace it.")
     under_test = config
     if under_test is None and candidate is not None:
         recorded = store.load(candidate).trace.metadata.get("config")
-        under_test = recorded if isinstance(recorded, dict) else {}
+        if not isinstance(recorded, dict):
+            raise ConfigError(
+                f"{candidate} does not record the configuration it ran with, so the test could not reproduce it.",
+                hint="Name it with --set name=value, or record with trace(..., config={...}).",
+            )
+        under_test = recorded
+    directory.mkdir(parents=True, exist_ok=True)
     with fixture.open("w", encoding="utf-8") as f:
         export_traces(store, [baseline], f, sanitize=runtime.policy)
     body = {

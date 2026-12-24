@@ -87,7 +87,11 @@ def _line(out: IO[str], obj: dict[str, Any]) -> None:
 
 
 def _without_content(d: dict[str, Any]) -> dict[str, Any]:
-    out = {k: v for k, v in d.items() if k not in ("input", "output", "data", "metadata", "attributes")}
+    out = {
+        k: v
+        for k, v in d.items()
+        if k not in ("input", "output", "data", "artifact", "metadata", "attributes")
+    }
     if isinstance(out.get("error"), dict):
         out["error"] = {**out["error"], "message": ""}
     if isinstance(out.get("outcome"), dict):

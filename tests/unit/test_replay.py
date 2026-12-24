@@ -271,3 +271,44 @@ def test_an_unstable_agent_proves_nothing():
 
 
 _ = (trace, UnmatchedCallError)
+
+
+UUIDS = [f"{n}f3a1c2e-7b6d-4e5f-8a9b-0c1d2e3f4a5b" for n in "1234"]
+
+
+def _payer(changes_of_input=None):
+    from faultline import tool
+    from faultline.sdk.runner import run_agent
+
+    @tool
+    def accounts():
+        return UUIDS[:2]
+
+    @tool
+    def balance(account, request=None):
+        return {UUIDS[0]: 100}.get(account, 5)
+
+    def agent(task, config):
+        listed = accounts()
+        return balance(config.get("account") or listed[config["pick"]], config.get("request"))
+
+    return agent, run_agent(agent, None, {"pick": 0}).bundle
+
+
+@pytest.mark.parametrize(
+    "change", [{"pick": 1}, {"account": UUIDS[2]}], ids=["from the recording", "from the configuration"]
+)
+def test_another_known_record_is_never_taken_for_a_renamed_id(change):
+    agent, recorded = _payer()
+    r = replay(recorded, agent, mode="counterfactual", changes=change)
+    assert r.run.status == "invalid" and "account" in r.run.reasons[0]
+
+
+def test_compare_sees_the_wrong_record():
+    from faultline import compare
+    from faultline.sdk.runner import run_agent
+
+    agent, recorded = _payer()
+    other = run_agent(agent, None, {"pick": 1}).bundle
+    d = compare(recorded, other)
+    assert d.verdict == "diverged" and "account" in d.get(d.first_meaningful).title

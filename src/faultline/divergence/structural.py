@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import math
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
 
 from ..core.canonical import _MISSING, HEX_RE, UUID_RE, Normalizer, dumps, parse_embedded_json
+from ..core.models import TraceBundle
 from ..core.reports import FieldDiff
 
 MAX_DIFFS = 100
@@ -25,16 +26,47 @@ class IdMap:
     ``4f…`` in the baseline and ``9c…`` in the candidate are the same thing only
     if they correspond everywhere. Masking all ids would hide an agent acting on
     the wrong record; a consistent renaming does not.
+
+    ``known_a`` and ``known_b`` hold every identifier each run contains. One that
+    exists in both runs names the same thing in both, so it is never a renaming.
     """
 
     fwd: dict[str, str] = field(default_factory=dict)
     rev: dict[str, str] = field(default_factory=dict)
+    known_a: frozenset[str] = frozenset()
+    known_b: frozenset[str] = frozenset()
 
     def same(self, a: str, b: str) -> bool:
+        if a != b and (b in self.known_a or a in self.known_b):
+            return False
         if a in self.fwd or b in self.rev:
             return self.fwd.get(a) == b and self.rev.get(b) == a
         self.fwd[a], self.rev[b] = b, a
         return True
+
+
+def ids_in(*values: Any) -> frozenset[str]:
+    """Every generated-looking identifier inside some JSON values."""
+
+    def strings(v: Any) -> Iterator[str]:
+        stack = [v]
+        while stack:
+            x = stack.pop()
+            if isinstance(x, str):
+                if len(x) >= 16:
+                    yield x
+            elif isinstance(x, dict):
+                stack += [*x, *x.values()]
+            elif isinstance(x, list | tuple):
+                stack += x
+
+    return frozenset(i for s in strings(list(values)) for i in _ID.findall(s))
+
+
+def bundle_ids(b: TraceBundle) -> frozenset[str]:
+    return ids_in(
+        b.trace.input, b.trace.output, b.trace.metadata.get("config"), [(s.input, s.output) for s in b.spans]
+    )
 
 
 def strings_match(a: str, b: str, ids: IdMap) -> bool:

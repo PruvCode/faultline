@@ -19,6 +19,7 @@ from typing import Annotated, Any
 import typer
 from pydantic import BaseModel
 from rich.text import Text
+from sqlalchemy.exc import SQLAlchemyError
 
 from .. import __version__
 from ..core.config import FaultlineConfig, agents_of, find_config, load_agent, load_config
@@ -104,6 +105,22 @@ def pairs(items: list[str] | None, what: str) -> dict[str, Any]:
     return out
 
 
+def settings(cfg: Any, agent: str, items: list[str] | None) -> dict[str, Any]:
+    """--set options, checked against the variables the agent declares, if any."""
+    out = pairs(items, "--set")
+    registered = agents_of(cfg).get(agent)
+    declared = registered.variables if registered else {}
+    for name, value in out.items() if declared else ():
+        if name not in declared:
+            raise ConfigError(
+                f"{agent!r} has no variable {name!r}.", hint=f"It declares: {', '.join(declared)}"
+            )
+        choices = declared[name].choices
+        if choices is not None and value not in choices:
+            raise ConfigError(f"{name} must be one of: {', '.join(map(str, choices))}.")
+    return out
+
+
 def rules_from(path: Path | None, inline: list[str] | None = None) -> list[Any]:
     import yaml
 
@@ -115,7 +132,10 @@ def rules_from(path: Path | None, inline: list[str] | None = None) -> list[Any]:
             raise ConfigError(f"Cannot read rules from {path}: {e}") from e
         rules += data.get("rules", []) if isinstance(data, dict) else data or []
     for r in inline or []:
-        rules.append(yaml.safe_load(r))
+        try:
+            rules.append(yaml.safe_load(r))
+        except yaml.YAMLError as e:
+            raise ConfigError(f"Cannot read the rule {r!r}: {e}") from e
     return rules
 
 
@@ -284,7 +304,7 @@ def demo(
 
 @app.command()
 def serve(
-    port: Annotated[int, typer.Option(help="Port.")] = 4400,
+    port: Annotated[int, typer.Option(help="Port.", min=1, max=65535)] = 4400,
     host: Annotated[str, typer.Option(help="Address to bind.")] = "127.0.0.1",
     allow_remote: Annotated[
         bool, typer.Option("--allow-remote", help="Permit a non-loopback address. Requires FAULTLINE_TOKEN.")
@@ -353,6 +373,12 @@ def traces(
     as_json: Json = False,
 ) -> None:
     """List recorded executions."""
+    for value, allowed, option in (
+        (status, ("ok", "error", "running", "interrupted"), "--status"),
+        (outcome, ("success", "failure", "unknown"), "--outcome"),
+    ):
+        if value is not None and value not in allowed:
+            raise ConfigError(f"{option} must be one of: {', '.join(allowed)}.")
     store = state.store
     if label is not None:
         if not search:
@@ -493,7 +519,10 @@ def replay(
     cfg, store = state.cfg, state.store
     if match not in ("strict", "canonical") or order not in ("any", "sequential"):
         raise ConfigError("--match is strict or canonical; --order is any or sequential.")
-    changes, answers = pairs(change, "--set"), pairs(override, "--respond")
+    changes, answers = settings(cfg, agent, change), pairs(override, "--respond")
+    for name, value in answers.items():
+        if isinstance(value, str) and value[:1] in ("{", "[", '"'):
+            raise ConfigError(f"--respond {name}: the value looks like JSON but is not valid.")
     permissions = None
     if live:
         if state.offline or cfg.offline:
@@ -713,7 +742,7 @@ def promote(
     load_agent(cfg, agent)
     spec, fixture = run_promote(
         state.store, name, baseline, agent, directory or cfg.root / "faultline_tests", candidate=candidate, mode=mode,
-        rules=rules_from(rules, rule), config=pairs(change, "--set") if change else None, force=force,
+        rules=rules_from(rules, rule), config=settings(cfg, agent, change) if change else None, force=force,
     )  # fmt: skip
     console.print(
         f"Wrote {spec}\nWrote {fixture}\nReview the fixture before committing it: it contains recorded inputs and outputs.\nRun it with: faultline test {name}",
@@ -809,7 +838,7 @@ def simulate(
 
         task = TASK
     clean, faulty, report, findings = simulate_faults(
-        load_agent(state.cfg, agent), task, pairs(change, "--set"), fault, seed, state.store
+        load_agent(state.cfg, agent), task, settings(state.cfg, agent, change), fault, seed, state.store
     )
     if as_json:
         emit(
@@ -997,6 +1026,12 @@ def main() -> None:
         # The reader (head, less) went away.
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
         sys.exit(0)
+    except (OSError, SQLAlchemyError) as e:
+        text = (
+            f"{e.strerror}: {e.filename}" if isinstance(e, OSError) and e.filename else str(e).splitlines()[0]
+        )
+        err_console.print(Text.assemble(("Error: ", "bold red"), safe(text, 2000)))
+        sys.exit(2)
     finally:
         runtime.close()
 

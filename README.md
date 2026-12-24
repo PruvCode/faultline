@@ -39,8 +39,8 @@ def issue_refund(order_id: str, amount: float) -> dict: ...
 def ask(model: str, messages: list) -> dict: ...
 
 
-with fl.trace("refund", input=task, label="baseline") as t:
-    t.output = my_agent(task)
+with fl.trace("refund", input=task, config=config, label="baseline") as t:
+    t.output = my_agent(task, config)
     t.outcome(success=ledger_is_correct())
 ```
 

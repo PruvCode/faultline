@@ -52,7 +52,7 @@ rules: [outcome_success]
 allow_divergence: uncertain   # none, uncertain or any
 ```
 
-- `run` executes the agent as it is, with the network blocked.
+- `run` executes the agent for real, side effects included. The network is blocked, loopback too, except for `allow_hosts: [127.0.0.1]`.
 - `fixture` serves every tool and model call from the baseline.
 - `counterfactual` applies `config` on top of the baseline's.
 

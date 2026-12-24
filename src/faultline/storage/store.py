@@ -207,7 +207,7 @@ class Store:
             if not isinstance(v, str | list | dict) or not v:
                 continue
             if isinstance(v, dict) and "$artifact" in v:
-                infos.extend(self._known_artifact(v["$artifact"]))
+                infos.extend(self._known_artifact(v))
                 continue
             if isinstance(v, str) and len(v) * 4 < self.inline_limit:
                 continue
@@ -220,14 +220,15 @@ class Store:
                 data = dict(e.data)
             data[key] = {"$artifact": info.sha256, "size": info.size, "media_type": info.media_type}
         if e.type is EventType.SPAN_EVENT and data.get("name") == "artifact":
-            ref = data.get("data")
+            ref = data.get("artifact")
             if isinstance(ref, dict) and "$artifact" in ref:
-                infos.extend(self._known_artifact(ref["$artifact"]))
+                infos.extend(self._known_artifact(ref))
         return data, infos
 
-    def _known_artifact(self, sha: str) -> list[ArtifactInfo]:
+    def _known_artifact(self, ref: dict[str, Any]) -> list[ArtifactInfo]:
+        media = str(ref.get("media_type") or "application/octet-stream")
         with contextlib.suppress(StorageError, NotFoundError):
-            return [self.artifacts.put(self.artifacts.get(sha))]
+            return [self.artifacts.put(self.artifacts.get(str(ref["$artifact"])), media)]
         return []
 
     def insert_events(self, c: Connection, events: Sequence[Event]) -> None:

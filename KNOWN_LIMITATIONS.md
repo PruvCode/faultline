@@ -18,6 +18,9 @@
   175 matched the original in every respect; the rest are explained in the [report](benchmarks/REPORT.md).
 - A call that was cancelled while recording raises a general error when replayed, not `CancelledError`.
 - Exceptions come back as their own type only for built-in types and those given to `register_exception()`.
+- An id that appears in only one of two runs is taken for a newly generated one, so acting on an unknown wrong id can be missed.
+- Tools that ran at the same time and finished in another order are listed as benign differences.
+- `faultline test` in `run` mode executes your tools for real, except for network access.
 - Agents that read the clock or random numbers may ask for something the recording lacks.
 - The network block covers Python sockets in this process, not subprocesses or native code. It is not a sandbox.
 

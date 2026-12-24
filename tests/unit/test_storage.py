@@ -316,3 +316,29 @@ def test_partial_import_is_marked(store):
     store.delete_trace(tid)
     import_traces(store, io.StringIO("".join(text.splitlines(keepends=True)[:4])), allow_partial=True)
     assert store.load(tid).trace.status is Status.INTERRUPTED
+
+
+def test_a_stored_file_is_masked_kept_and_exported(store, tmp_path):
+    import io
+
+    import faultline
+    from faultline.sdk.runtime import runtime
+
+    key = "sk-proj-" + "abcdEFGH1234" * 4
+    with faultline.trace("files") as t:
+        text = faultline.artifact("dump.txt", f"key {key}".encode())
+        data = faultline.artifact("dump.json", {"key": key})
+        raw = faultline.artifact("image", b"\xff\x00")
+    faultline.flush()
+    live = runtime.store
+    assert key.encode() not in live.read_artifact(text)[0] + live.read_artifact(data)[0]
+    assert live.collect_garbage(min_age_s=-1) == 0
+    out = io.StringIO()
+    export_traces(live, [t.trace_id], out, sanitize=runtime.policy)
+    other = Store(tmp_path / "other")
+    import_traces(other, io.StringIO(out.getvalue()))
+    for sha in (text, data, raw):
+        assert other.read_artifact(sha) == live.read_artifact(sha)
+    bare = io.StringIO()
+    export_traces(live, [t.trace_id], bare, content=False)
+    assert text not in bare.getvalue()

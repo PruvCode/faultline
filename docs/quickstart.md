@@ -24,16 +24,23 @@ def find_order(order_id: str) -> dict: ...
 def issue_refund(order_id: str, amount: float) -> dict: ...
 
 
-with fl.trace("refund", input=task, label="baseline") as t:
-    t.output = agent(task)
-    t.outcome(success=check(task))  # optional, and very useful
+def support_agent(task, config):
+    ...
+    fl.outcome(ledger_is_correct(task))   # optional, and very useful
+
+config = {"prompt": "v1"}
+with fl.trace("refund", input=task, config=config, label="baseline") as t:
+    t.output = support_agent(task, config)
 ```
+
+Record `input` and `config`, because replays and regression tests start from them. Report the outcome inside the agent, so that
+replays and tests report it too.
 
 Run your program as usual. `faultline traces` lists the result and `faultline inspect baseline` shows it.
 
 ## 3. Compare
 
-Record a second run with `label="candidate"`, then:
+Record a second run with `config = {"prompt": "v2"}` and `label="candidate"`, then:
 
 ```bash
 faultline compare baseline candidate
@@ -61,6 +68,10 @@ faultline replay candidate --agent support
 faultline compare baseline candidate --test-cause support
 ```
 
+A replay answers every tool and model call from the recording. `--test-cause` swaps in one answer from the good run, after which the
+agent may ask something new. Mark tools that are free and only touch local test data with `local=True`, and they will run for real.
+Otherwise the result can be "inconclusive".
+
 ## 5. Keep it fixed
 
 ```bash
@@ -71,6 +82,10 @@ faultline promote refund-policy --baseline baseline --candidate candidate --agen
 faultline test
 ```
 
-The test fails until the agent is fixed. `faultline init --ci` adds a GitHub Actions workflow that runs it.
+The test fails until the agent is fixed. It **runs your agent for real, side effects included**, so point its tools at test data. The
+network is blocked, except for hosts listed under `allow_hosts` in the test. If your agent calls a hosted model, promote with
+`--mode counterfactual` or `--mode fixture`, which use the recorded answers.
+
+ `faultline init --ci` adds a GitHub Actions workflow that runs it.
 
 A complete project is in [examples/support_agent](../examples/support_agent).

@@ -69,6 +69,8 @@ class RegressionCase(_Strict):
     allow_divergence: Literal["none", "uncertain", "any"] = "uncertain"
     """Largest difference from the baseline that still passes."""
     match: MatchSettings = MatchSettings()
+    allow_hosts: tuple[str, ...] = ()
+    """``run`` mode only: hosts the agent may contact, e.g. ``127.0.0.1``. Everything else is blocked."""
 
 
 class Retention(_Strict):

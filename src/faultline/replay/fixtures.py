@@ -10,7 +10,7 @@ from typing import Any, Literal
 from ..core.canonical import Normalizer, dumps
 from ..core.errors import RecordedCallError, UnmatchedCallError
 from ..core.models import BOUNDARY_KINDS, ErrorInfo, Span, Status, TraceBundle
-from ..divergence.structural import Differ, IdMap
+from ..divergence.structural import Differ, IdMap, bundle_ids, ids_in
 from ..sdk.context import BoundaryCall, Substitute
 from ..security.redaction import CapturePolicy, contains_redaction
 
@@ -61,10 +61,14 @@ class Match:
 class FixtureSet:
     """Recorded boundary calls of one execution. Each is served at most once."""
 
-    def __init__(self, bundle: TraceBundle, policy: MatchPolicy, capture: CapturePolicy) -> None:
+    def __init__(
+        self, bundle: TraceBundle, policy: MatchPolicy, capture: CapturePolicy, given: Any = None
+    ) -> None:
+        """``given`` is what the replayed agent receives. Its identifiers, like those
+        in the recording, are real ones that must not pass as renamed."""
         self.policy, self.capture = policy, capture
         self.norm = policy.normalizer()
-        self.ids = IdMap()
+        self.ids = IdMap(known_a=bundle_ids(bundle) | ids_in(given))
         self.lock = threading.RLock()
         self.consumed_effects: set[str] = set()
         self.items: list[Fixture] = []
@@ -118,7 +122,7 @@ class FixtureSet:
             return Match(chosen, how, note)  # type: ignore[arg-type]
 
     def _consistent(self, recorded: Any, live: Any) -> bool:
-        trial = IdMap(dict(self.ids.fwd), dict(self.ids.rev))
+        trial = IdMap(dict(self.ids.fwd), dict(self.ids.rev), self.ids.known_a)
         return not Differ(self.norm, trial).diff(recorded, live)
 
     def _is_next(self, f: Fixture) -> bool:
@@ -139,7 +143,9 @@ class FixtureSet:
             elif not left:
                 why = f"all {len(named)} recorded calls to {call.name!r} have already been used"
             else:
-                d = Differ(self.norm, IdMap()).diff(left[0].span.input, self.capture.clean(call.inputs))
+                d = Differ(self.norm, IdMap(known_a=self.ids.known_a)).diff(
+                    left[0].span.input, self.capture.clean(call.inputs)
+                )
                 fields = ", ".join(x.path for x in d[:4])
                 why = (
                     f"the request differs from the recorded one in: {fields}"

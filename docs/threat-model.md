@@ -4,7 +4,7 @@ FAULTLINE stores what your agent saw and did, which may include customer data an
 
 | Threat | What is done | What remains |
 |---|---|---|
-| Secrets written to disk | Known key formats and field names are masked before storage and again on export | Unknown formats, and secrets split over several fields. Add patterns, or `skip_names` |
+| Secrets written to disk | Known key formats and field names are masked before storage and again on export | Unknown formats, binary artifacts, and secrets split over several fields. Add patterns, or `skip_names` |
 | Private model reasoning | Known reasoning fields and blocks are dropped even with redaction off | Reasoning written into ordinary text |
 | A web page reading the local server | Loopback only, Host header check, no CORS, custom header for writes, strict CSP | Other programs running as you can read the server and the files |
 | Exposure on the network | A non-loopback address needs `--allow-remote` and `FAULTLINE_TOKEN` | No TLS and one shared token. Put a TLS proxy in front |

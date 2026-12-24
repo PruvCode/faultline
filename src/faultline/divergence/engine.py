@@ -26,7 +26,7 @@ from ..core.reports import (
 from .align import DEFAULT_BUDGET, Alignment, align
 from .operations import Execution, Op, extract
 from .significance import Assessment, Difference, assess
-from .structural import Differ, IdMap, SemanticFn, Window
+from .structural import Differ, IdMap, SemanticFn, Window, bundle_ids
 
 if TYPE_CHECKING:
     from ..evaluation import Rule
@@ -92,7 +92,8 @@ def compare(
     left, right = extract(a, norm), extract(b, norm)
     alignment = align(left.ops, right.ops, opts.budget)
     rows = _rows(left, right, alignment)
-    differ = Differ(norm, IdMap(), clocks(a, b))
+    ids = IdMap(known_a=bundle_ids(a), known_b=bundle_ids(b))
+    differ = Differ(norm, ids, clocks(a, b))
     trace_input = differ.diff(a.trace.input, b.trace.input)
     for r in rows:
         other = rows[r.moved_to] if r.moved_to is not None else None

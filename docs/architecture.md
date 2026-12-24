@@ -62,7 +62,8 @@ as a control.
 | live | runs | real, within permissions | varies |
 
 A request with no recorded answer makes the replay `invalid`, even if the agent catches the error. Matching is `canonical`
-(volatile fields ignored, ids renamed consistently) or `strict`. Outgoing connections are blocked during replay; this
+(fields such as `timestamp`, `created_at` and `nonce` are ignored; newly generated ids may differ, but an id that the recording
+or the configuration already contains is never taken for a renamed one) or `strict`. Outgoing connections are blocked during replay; this
 guards against accidents and is not a sandbox.
 
 The HTTP API is described in [api.md](api.md), and the evidence behind these choices in

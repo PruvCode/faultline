@@ -5,7 +5,7 @@ your code, except in strict mode and during replay or fault injection, where car
 
 ## Traces
 
-`trace(name, input=, label=, tags=, metadata=, session_id=)` works with `with` and `async with`. Set `t.output`, and call
+`trace(name, input=, config=, label=, tags=, metadata=, session_id=)` works with `with` and `async with`. Set `t.output`, and call
 `t.outcome(success, detail)` with your own judgement of the result. An exception that escapes marks the run as failed.
 A process that is killed leaves an `interrupted` trace with everything written up to then.
 
@@ -26,12 +26,12 @@ All work on sync and async functions and generators. Options:
 - `rebuild=`: a function that turns recorded JSON back into your type. Results annotated with Pydantic models, dataclasses or
   standard types are rebuilt without it.
 
-`call(kind, name, fn, *args)` records a function you do not own.
+Inside an agent, `outcome(success, detail)` judges the current run. `call(kind, name, fn, *args)` records a function you do not own.
 
 ## Other calls
 
 `record_state(name, value)` stores a snapshot, for example the final contents of a table, that rules can check.
-`handoff(a, b, payload)`, `memory_read`, `memory_write`, `artifact(name, data)` and `prompt_version("v3")` add detail.
+`handoff(a, b, payload)`, `memory_read`, `memory_write`, `artifact(name, data)` (text is redacted, binary is not) and `prompt_version("v3")` add detail.
 Threads need `in_context(fn)` to stay in the trace; asyncio tasks do not.
 
 ## Settings

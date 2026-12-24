@@ -131,3 +131,37 @@ def test_help_names_every_command(tmp_path):
     for c in "init doctor demo serve record traces inspect playback replay compare diagnose evaluate test benchmark simulate export import report clean".split():
         assert re.search(rf"^\s+{c}\s", out, re.M), c
         cli(c, "--help", cwd=tmp_path)
+
+
+def test_wrong_input_gives_a_message_not_a_traceback(project, tmp_path):
+    for args in (
+        ["compare", "baseline", "candidate", "--rule", "before: [a"],
+        ["export", "baseline", "-o", str(tmp_path / "missing/x.jsonl")],
+        ["serve", "--port", "99999"],
+        ["--home", "/dev/null", "traces"],
+        ["traces", "--status", "zz"],
+        ["replay", "candidate", "--agent", "demo-refund", "--set", "nope=1"],
+        ["replay", "candidate", "--agent", "demo-refund", "--set", "prompt=zzz"],
+        ["replay", "candidate", "--agent", "demo-refund", "--respond", "get_order={bad"],
+    ):
+        assert "Traceback" not in cli(*args, cwd=project, code=2), args
+
+
+def test_promote_needs_the_configuration_of_the_failing_run(project):
+    script = (
+        "import faultline as fl\nfl.configure(home='.faultline')\nwith fl.trace('t', label='bare'): pass\n"
+    )
+    subprocess.run([sys.executable, "-c", script], cwd=project, check=True)
+    text = cli(
+        "promote",
+        "bare-test",
+        "--baseline",
+        "baseline",
+        "--candidate",
+        "bare",
+        "--agent",
+        "demo-refund",
+        cwd=project,
+        code=2,
+    )
+    assert "configuration" in text and not (project / "faultline_tests/bare-test.yaml").exists()
