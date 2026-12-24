@@ -48,7 +48,8 @@ with fl.trace("refund", input=task, label="baseline") as t:
 faultline compare baseline candidate
 ```
 
-Next: [quickstart](docs/quickstart.md), [SDK](docs/sdk.md), [integrations](docs/integrations.md) for OpenAI-compatible
+Next: [quickstart](docs/quickstart.md), [SDK](docs/sdk.md), [faults, experiments and judges](docs/robustness.md), and
+[integrations](docs/integrations.md) for OpenAI-compatible
 servers, Anthropic, LangGraph, Pydantic AI, OpenAI Agents, MCP and pytest.
 
 ## What it does

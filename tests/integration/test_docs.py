@@ -44,6 +44,10 @@ def test_examples(tmp_path):
         [sys.executable, ROOT / "examples/quickstart.py"], cwd=tmp_path, capture_output=True, text=True
     )
     assert "check_policy was not called" in p.stdout, p.stderr
+    p = subprocess.run(
+        [sys.executable, ROOT / "examples/robustness.py"], cwd=tmp_path, capture_output=True, text=True
+    )
+    assert "success: True, faults injected: 1" in p.stdout, p.stderr
     for prompt, code in (("v1", 0), ("v2", 1)):
         d = tmp_path / prompt
         (d / "faultline_tests").mkdir(parents=True)
