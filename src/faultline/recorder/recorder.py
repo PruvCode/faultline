@@ -20,15 +20,17 @@ import weakref
 from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Literal, Protocol
-
-from sqlalchemy.engine import Connection
+from typing import TYPE_CHECKING, Literal, Protocol
 
 from ..core.errors import RecordingError
 from ..core.fold import fold
 from ..core.models import Event, EventType, Span, Totals, TraceBundle, compute_totals
 from ..security.redaction import CapturePolicy
-from ..storage.store import Store
+
+if TYPE_CHECKING:
+    from sqlalchemy.engine import Connection
+
+    from ..storage.store import Store
 
 log = logging.getLogger("faultline")
 

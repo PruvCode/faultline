@@ -7,12 +7,16 @@ import os
 import threading
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..recorder.recorder import Recorder
 from ..security.redaction import CapturePolicy
-from ..storage.store import DEFAULT_PROJECT, Store
 from .usage import Price
+
+if TYPE_CHECKING:
+    from ..storage.store import Store
+
+DEFAULT_PROJECT = "default"
 
 log = logging.getLogger("faultline")
 
@@ -69,6 +73,9 @@ class Runtime:
         if self._recorder is None:
             with self._lock:
                 if self._recorder is None:
+                    # SQLAlchemy is slow to import, so only pay for it when recording.
+                    from ..storage.store import Store
+
                     store = Store(
                         self.home, project=self.project, inline_limit=self.policy.inline_limit_bytes
                     )

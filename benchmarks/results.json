@@ -1,0 +1,4567 @@
+{
+ "splits": {
+  "dev": {
+   "sha256": "16e7935131b174cecdd3012653d4661c22bdc07bf8b343a01051ddc15297602a",
+   "scenarios": 66,
+   "overall": {
+    "faultline": {
+     "scenarios": 63,
+     "tp": 38,
+     "fp": 2,
+     "fn": 0,
+     "tn": 23,
+     "precision": {
+      "value": 0.95,
+      "low": 0.8349612263085903,
+      "high": 0.9861793326138516,
+      "k": 38,
+      "n": 40
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.908190131774416,
+      "high": 0.9999999999999999,
+      "k": 38,
+      "n": 38
+     },
+     "false_positive_rate": {
+      "value": 0.08,
+      "low": 0.02222040128484759,
+      "high": 0.24966108950395305,
+      "k": 2,
+      "n": 25
+     },
+     "f1": 0.9743589743589743,
+     "localization_top1": {
+      "value": 1.0,
+      "low": 0.908190131774416,
+      "high": 0.9999999999999999,
+      "k": 38,
+      "n": 38
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.908190131774416,
+      "high": 0.9999999999999999,
+      "k": 38,
+      "n": 38
+     }
+    },
+    "exact_equality": {
+     "scenarios": 63,
+     "tp": 38,
+     "fp": 21,
+     "fn": 0,
+     "tn": 4,
+     "precision": {
+      "value": 0.6440677966101694,
+      "low": 0.5165549598185499,
+      "high": 0.7539670859618668,
+      "k": 38,
+      "n": 59
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.908190131774416,
+      "high": 0.9999999999999999,
+      "k": 38,
+      "n": 38
+     },
+     "false_positive_rate": {
+      "value": 0.84,
+      "low": 0.6534637839282115,
+      "high": 0.9359654854332357,
+      "k": 21,
+      "n": 25
+     },
+     "f1": 0.7835051546391752,
+     "localization_top1": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0918098682255839,
+      "k": 0,
+      "n": 38
+     },
+     "localization_top3": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0918098682255839,
+      "k": 0,
+      "n": 38
+     }
+    },
+    "positional": {
+     "scenarios": 63,
+     "tp": 38,
+     "fp": 21,
+     "fn": 0,
+     "tn": 4,
+     "precision": {
+      "value": 0.6440677966101694,
+      "low": 0.5165549598185499,
+      "high": 0.7539670859618668,
+      "k": 38,
+      "n": 59
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.908190131774416,
+      "high": 0.9999999999999999,
+      "k": 38,
+      "n": 38
+     },
+     "false_positive_rate": {
+      "value": 0.84,
+      "low": 0.6534637839282115,
+      "high": 0.9359654854332357,
+      "k": 21,
+      "n": 25
+     },
+     "f1": 0.7835051546391752,
+     "localization_top1": {
+      "value": 0.7894736842105263,
+      "low": 0.636542205246726,
+      "high": 0.8892520815700411,
+      "k": 30,
+      "n": 38
+     },
+     "localization_top3": {
+      "value": 0.8947368421052632,
+      "low": 0.7586947827711269,
+      "high": 0.9582974265244647,
+      "k": 34,
+      "n": 38
+     }
+    },
+    "final_output": {
+     "scenarios": 63,
+     "tp": 21,
+     "fp": 2,
+     "fn": 17,
+     "tn": 23,
+     "precision": {
+      "value": 0.9130434782608695,
+      "low": 0.7320401892425634,
+      "high": 0.9758199955157796,
+      "k": 21,
+      "n": 23
+     },
+     "recall": {
+      "value": 0.5526315789473685,
+      "low": 0.39706297121992484,
+      "high": 0.6985359900194875,
+      "k": 21,
+      "n": 38
+     },
+     "false_positive_rate": {
+      "value": 0.08,
+      "low": 0.02222040128484759,
+      "high": 0.24966108950395305,
+      "k": 2,
+      "n": 25
+     },
+     "f1": 0.6885245901639344,
+     "localization_top1": {
+      "value": 0.02631578947368421,
+      "low": 0.004660587685768769,
+      "high": 0.13494876115952123,
+      "k": 1,
+      "n": 38
+     },
+     "localization_top3": {
+      "value": 0.02631578947368421,
+      "low": 0.004660587685768769,
+      "high": 0.13494876115952123,
+      "k": 1,
+      "n": 38
+     }
+    },
+    "basic_alignment": {
+     "scenarios": 63,
+     "tp": 38,
+     "fp": 21,
+     "fn": 0,
+     "tn": 4,
+     "precision": {
+      "value": 0.6440677966101694,
+      "low": 0.5165549598185499,
+      "high": 0.7539670859618668,
+      "k": 38,
+      "n": 59
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.908190131774416,
+      "high": 0.9999999999999999,
+      "k": 38,
+      "n": 38
+     },
+     "false_positive_rate": {
+      "value": 0.84,
+      "low": 0.6534637839282115,
+      "high": 0.9359654854332357,
+      "k": 21,
+      "n": 25
+     },
+     "f1": 0.7835051546391752,
+     "localization_top1": {
+      "value": 0.7368421052631579,
+      "low": 0.5799115381253364,
+      "high": 0.8502837874520186,
+      "k": 28,
+      "n": 38
+     },
+     "localization_top3": {
+      "value": 0.8947368421052632,
+      "low": 0.7586947827711269,
+      "high": 0.9582974265244647,
+      "k": 34,
+      "n": 38
+     }
+    },
+    "rules_only": {
+     "scenarios": 63,
+     "tp": 19,
+     "fp": 0,
+     "fn": 19,
+     "tn": 25,
+     "precision": {
+      "value": 1.0,
+      "low": 0.831820775947384,
+      "high": 1.0,
+      "k": 19,
+      "n": 19
+     },
+     "recall": {
+      "value": 0.5,
+      "low": 0.3484992836439511,
+      "high": 0.6515007163560489,
+      "k": 19,
+      "n": 38
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.1331922509390484,
+      "k": 0,
+      "n": 25
+     },
+     "f1": 0.6666666666666666,
+     "localization_top1": {
+      "value": 0.07894736842105263,
+      "low": 0.02721459550698771,
+      "high": 0.2079937145777145,
+      "k": 3,
+      "n": 38
+     },
+     "localization_top3": {
+      "value": 0.07894736842105263,
+      "low": 0.02721459550698771,
+      "high": 0.2079937145777145,
+      "k": 3,
+      "n": 38
+     }
+    }
+   },
+   "no_hints": {
+    "faultline": {
+     "scenarios": 25,
+     "tp": 14,
+     "fp": 2,
+     "fn": 0,
+     "tn": 9,
+     "precision": {
+      "value": 0.875,
+      "low": 0.6397717273424133,
+      "high": 0.9650225122567595,
+      "k": 14,
+      "n": 16
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.7846891972623643,
+      "high": 1.0,
+      "k": 14,
+      "n": 14
+     },
+     "false_positive_rate": {
+      "value": 0.18181818181818182,
+      "low": 0.05136768974608516,
+      "high": 0.47698056196084404,
+      "k": 2,
+      "n": 11
+     },
+     "f1": 0.9333333333333333,
+     "localization_top1": {
+      "value": 1.0,
+      "low": 0.7846891972623643,
+      "high": 1.0,
+      "k": 14,
+      "n": 14
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.7846891972623643,
+      "high": 1.0,
+      "k": 14,
+      "n": 14
+     }
+    },
+    "exact_equality": {
+     "scenarios": 25,
+     "tp": 14,
+     "fp": 9,
+     "fn": 0,
+     "tn": 2,
+     "precision": {
+      "value": 0.6086956521739131,
+      "low": 0.4078552239138171,
+      "high": 0.7784237720752205,
+      "k": 14,
+      "n": 23
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.7846891972623643,
+      "high": 1.0,
+      "k": 14,
+      "n": 14
+     },
+     "false_positive_rate": {
+      "value": 0.8181818181818182,
+      "low": 0.523019438039156,
+      "high": 0.9486323102539149,
+      "k": 9,
+      "n": 11
+     },
+     "f1": 0.7567567567567568,
+     "localization_top1": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.21531080273763573,
+      "k": 0,
+      "n": 14
+     },
+     "localization_top3": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.21531080273763573,
+      "k": 0,
+      "n": 14
+     }
+    },
+    "positional": {
+     "scenarios": 25,
+     "tp": 14,
+     "fp": 9,
+     "fn": 0,
+     "tn": 2,
+     "precision": {
+      "value": 0.6086956521739131,
+      "low": 0.4078552239138171,
+      "high": 0.7784237720752205,
+      "k": 14,
+      "n": 23
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.7846891972623643,
+      "high": 1.0,
+      "k": 14,
+      "n": 14
+     },
+     "false_positive_rate": {
+      "value": 0.8181818181818182,
+      "low": 0.523019438039156,
+      "high": 0.9486323102539149,
+      "k": 9,
+      "n": 11
+     },
+     "f1": 0.7567567567567568,
+     "localization_top1": {
+      "value": 0.7142857142857143,
+      "low": 0.4535091567010683,
+      "high": 0.8827862135542308,
+      "k": 10,
+      "n": 14
+     },
+     "localization_top3": {
+      "value": 0.8571428571428571,
+      "low": 0.6005862050302966,
+      "high": 0.959906078728535,
+      "k": 12,
+      "n": 14
+     }
+    },
+    "final_output": {
+     "scenarios": 25,
+     "tp": 2,
+     "fp": 1,
+     "fn": 12,
+     "tn": 10,
+     "precision": {
+      "value": 0.6666666666666666,
+      "low": 0.20765960080204776,
+      "high": 0.9385080552796037,
+      "k": 2,
+      "n": 3
+     },
+     "recall": {
+      "value": 0.14285714285714285,
+      "low": 0.040093921271464966,
+      "high": 0.3994137949697034,
+      "k": 2,
+      "n": 14
+     },
+     "false_positive_rate": {
+      "value": 0.09090909090909091,
+      "low": 0.016232172885884855,
+      "high": 0.37735843645159556,
+      "k": 1,
+      "n": 11
+     },
+     "f1": 0.23529411764705882,
+     "localization_top1": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.21531080273763573,
+      "k": 0,
+      "n": 14
+     },
+     "localization_top3": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.21531080273763573,
+      "k": 0,
+      "n": 14
+     }
+    },
+    "basic_alignment": {
+     "scenarios": 25,
+     "tp": 14,
+     "fp": 9,
+     "fn": 0,
+     "tn": 2,
+     "precision": {
+      "value": 0.6086956521739131,
+      "low": 0.4078552239138171,
+      "high": 0.7784237720752205,
+      "k": 14,
+      "n": 23
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.7846891972623643,
+      "high": 1.0,
+      "k": 14,
+      "n": 14
+     },
+     "false_positive_rate": {
+      "value": 0.8181818181818182,
+      "low": 0.523019438039156,
+      "high": 0.9486323102539149,
+      "k": 9,
+      "n": 11
+     },
+     "f1": 0.7567567567567568,
+     "localization_top1": {
+      "value": 0.7142857142857143,
+      "low": 0.4535091567010683,
+      "high": 0.8827862135542308,
+      "k": 10,
+      "n": 14
+     },
+     "localization_top3": {
+      "value": 0.8571428571428571,
+      "low": 0.6005862050302966,
+      "high": 0.959906078728535,
+      "k": 12,
+      "n": 14
+     }
+    },
+    "rules_only": {
+     "scenarios": 25,
+     "tp": 0,
+     "fp": 0,
+     "fn": 14,
+     "tn": 11,
+     "precision": {
+      "value": null,
+      "low": null,
+      "high": null,
+      "k": 0,
+      "n": 0
+     },
+     "recall": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.21531080273763573,
+      "k": 0,
+      "n": 14
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.2588329669680316,
+      "k": 0,
+      "n": 11
+     },
+     "f1": 0.0,
+     "localization_top1": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.21531080273763573,
+      "k": 0,
+      "n": 14
+     },
+     "localization_top3": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.21531080273763573,
+      "k": 0,
+      "n": 14
+     }
+    }
+   },
+   "by_domain": {
+    "information_retrieval": {
+     "scenarios": 6,
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2,
+     "precision": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.6576197724933468,
+      "k": 0,
+      "n": 2
+     },
+     "f1": 1.0,
+     "localization_top1": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     }
+    },
+    "customer_support": {
+     "scenarios": 7,
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "tn": 3,
+     "precision": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.5614970317550454,
+      "k": 0,
+      "n": 3
+     },
+     "f1": 1.0,
+     "localization_top1": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     }
+    },
+    "scheduling": {
+     "scenarios": 6,
+     "tp": 4,
+     "fp": 1,
+     "fn": 0,
+     "tn": 1,
+     "precision": {
+      "value": 0.8,
+      "low": 0.3755346297625254,
+      "high": 0.9637758913675697,
+      "k": 4,
+      "n": 5
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "false_positive_rate": {
+      "value": 0.5,
+      "low": 0.09453120573423074,
+      "high": 0.9054687942657693,
+      "k": 1,
+      "n": 2
+     },
+     "f1": 0.8888888888888888,
+     "localization_top1": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     }
+    },
+    "document_extraction": {
+     "scenarios": 6,
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 3,
+     "precision": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.5614970317550454,
+      "k": 0,
+      "n": 3
+     },
+     "f1": 1.0,
+     "localization_top1": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     }
+    },
+    "coding_workflows": {
+     "scenarios": 6,
+     "tp": 4,
+     "fp": 1,
+     "fn": 0,
+     "tn": 1,
+     "precision": {
+      "value": 0.8,
+      "low": 0.3755346297625254,
+      "high": 0.9637758913675697,
+      "k": 4,
+      "n": 5
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "false_positive_rate": {
+      "value": 0.5,
+      "low": 0.09453120573423074,
+      "high": 0.9054687942657693,
+      "k": 1,
+      "n": 2
+     },
+     "f1": 0.8888888888888888,
+     "localization_top1": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     }
+    },
+    "multi_agent": {
+     "scenarios": 6,
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 3,
+     "precision": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.5614970317550454,
+      "k": 0,
+      "n": 3
+     },
+     "f1": 1.0,
+     "localization_top1": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     }
+    },
+    "memory_consistency": {
+     "scenarios": 6,
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2,
+     "precision": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.6576197724933468,
+      "k": 0,
+      "n": 2
+     },
+     "f1": 1.0,
+     "localization_top1": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     }
+    },
+    "tool_execution": {
+     "scenarios": 7,
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "tn": 3,
+     "precision": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.5614970317550454,
+      "k": 0,
+      "n": 3
+     },
+     "f1": 1.0,
+     "localization_top1": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     }
+    },
+    "structured_output": {
+     "scenarios": 7,
+     "tp": 5,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2,
+     "precision": {
+      "value": 1.0,
+      "low": 0.5655175352168255,
+      "high": 1.0,
+      "k": 5,
+      "n": 5
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.5655175352168255,
+      "high": 1.0,
+      "k": 5,
+      "n": 5
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.6576197724933468,
+      "k": 0,
+      "n": 2
+     },
+     "f1": 1.0,
+     "localization_top1": {
+      "value": 1.0,
+      "low": 0.5655175352168255,
+      "high": 1.0,
+      "k": 5,
+      "n": 5
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.5655175352168255,
+      "high": 1.0,
+      "k": 5,
+      "n": 5
+     }
+    },
+    "error_recovery": {
+     "scenarios": 6,
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 3,
+     "precision": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.5614970317550454,
+      "k": 0,
+      "n": 3
+     },
+     "f1": 1.0,
+     "localization_top1": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     }
+    }
+   },
+   "category_accuracy": {
+    "k": 33,
+    "n": 38
+   },
+   "paired": [
+    {
+     "metric": "detection",
+     "baseline": "exact_equality",
+     "faultline_only": 19,
+     "baseline_only": 0,
+     "n": 63,
+     "p": 3.814697265625e-06,
+     "p_adjusted": 2.6702880859375e-05
+    },
+    {
+     "metric": "detection",
+     "baseline": "positional",
+     "faultline_only": 19,
+     "baseline_only": 0,
+     "n": 63,
+     "p": 3.814697265625e-06,
+     "p_adjusted": 2.6702880859375e-05
+    },
+    {
+     "metric": "detection",
+     "baseline": "final_output",
+     "faultline_only": 19,
+     "baseline_only": 2,
+     "n": 63,
+     "p": 0.00022125244140625,
+     "p_adjusted": 0.000885009765625
+    },
+    {
+     "metric": "detection",
+     "baseline": "basic_alignment",
+     "faultline_only": 19,
+     "baseline_only": 0,
+     "n": 63,
+     "p": 3.814697265625e-06,
+     "p_adjusted": 2.6702880859375e-05
+    },
+    {
+     "metric": "detection",
+     "baseline": "rules_only",
+     "faultline_only": 19,
+     "baseline_only": 2,
+     "n": 63,
+     "p": 0.00022125244140625,
+     "p_adjusted": 0.000885009765625
+    },
+    {
+     "metric": "top1",
+     "baseline": "exact_equality",
+     "faultline_only": 38,
+     "baseline_only": 0,
+     "n": 38,
+     "p": 7.275957614183426e-12,
+     "p_adjusted": 7.275957614183426e-11
+    },
+    {
+     "metric": "top1",
+     "baseline": "positional",
+     "faultline_only": 8,
+     "baseline_only": 0,
+     "n": 38,
+     "p": 0.0078125,
+     "p_adjusted": 0.0078125
+    },
+    {
+     "metric": "top1",
+     "baseline": "final_output",
+     "faultline_only": 37,
+     "baseline_only": 0,
+     "n": 38,
+     "p": 1.4551915228366852e-11,
+     "p_adjusted": 1.3096723705530167e-10
+    },
+    {
+     "metric": "top1",
+     "baseline": "basic_alignment",
+     "faultline_only": 10,
+     "baseline_only": 0,
+     "n": 38,
+     "p": 0.001953125,
+     "p_adjusted": 0.00390625
+    },
+    {
+     "metric": "top1",
+     "baseline": "rules_only",
+     "faultline_only": 35,
+     "baseline_only": 0,
+     "n": 38,
+     "p": 5.820766091346741e-11,
+     "p_adjusted": 4.656612873077393e-10
+    }
+   ],
+   "details": [
+    {
+     "scenario": "ir-stale-index",
+     "split": "dev",
+     "domain": "information_retrieval",
+     "title": "The search index misses the latest policy revision",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "search_docs returned a different result for the same arguments",
+     "category": "retrieval",
+     "accepted_categories": [
+      "retrieval"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Question and code are the same; the index still serves the superseded leave policy, so the model answers faithfully from outdated text."
+    },
+    {
+     "scenario": "ir-query-loses-year",
+     "split": "dev",
+     "domain": "information_retrieval",
+     "title": "The query rewriter drops the year",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "rewrite_query answered differently",
+     "category": "model_decision",
+     "accepted_categories": [
+      "model_decision",
+      "tool_argument"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The smaller model rewrites the same question without '2025'; search then returns the 2024 report, which is the correct result for the wrong query."
+    },
+    {
+     "scenario": "ir-context-budget-cuts-warning",
+     "split": "dev",
+     "domain": "information_retrieval",
+     "title": "A context budget cuts the one relevant note out of a long survey",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "synthesize answered differently",
+     "category": "model_decision",
+     "accepted_categories": [
+      "context"
+     ],
+     "category_ok": false,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "All 54 research steps are identical. The final prompt is cut to a character budget, which removes the note on warfarin, so the synthesis reports no interaction."
+    },
+    {
+     "scenario": "ir-snippet-instead-of-page",
+     "split": "dev",
+     "domain": "information_retrieval",
+     "title": "Two harmless rewordings, then the agent reads only a snippet",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "high",
+     "found": "open_snippet was called, which the baseline never did",
+     "category": "tool_selection",
+     "accepted_categories": [
+      "context",
+      "model_decision",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The new prompt first only changes the word order of two queries, with identical hits. The first decision that matters is the third: opening the snippet, which ends before the exception for contractors."
+    },
+    {
+     "scenario": "ir-reworded-query-same-hits",
+     "split": "dev",
+     "domain": "information_retrieval",
+     "title": "An equally priced model words its query differently and finds the same pages",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The new wording retrieves the same documents in the same order and the answer states the same fact."
+    },
+    {
+     "scenario": "ir-parallel-fetch-order",
+     "split": "dev",
+     "domain": "information_retrieval",
+     "title": "Four sources are fetched at once and arrive in another order",
+     "faulty": false,
+     "verdict": "identical",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The four reads are independent and are combined by source, not by arrival."
+    },
+    {
+     "scenario": "ir-answer-less-precise",
+     "split": "dev",
+     "domain": "information_retrieval",
+     "title": "The answer is rounded",
+     "faulty": null,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "chat answered differently",
+     "category": "model_decision",
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The rounded share is not false, but whether 'about 40%' is good enough depends on a precision requirement nobody wrote down."
+    },
+    {
+     "scenario": "cs-refund-skips-eligibility",
+     "split": "dev",
+     "domain": "customer_support",
+     "title": "A 'be fast' prompt makes the agent refund without the eligibility check",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "high",
+     "found": "check_eligibility was not called",
+     "category": "tool_selection",
+     "accepted_categories": [
+      "context",
+      "model_decision",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": true,
+     "asserts_outcome": true,
+     "why": "After the same lookup the model asks for the refund directly. The order is 64 days old and not refundable; the baseline learned that from the eligibility check and offered store credit."
+    },
+    {
+     "scenario": "cs-amount-in-cents",
+     "split": "dev",
+     "domain": "customer_support",
+     "title": "The order service starts returning cents",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "lookup_order returned a different result for the same arguments",
+     "category": "tool_output",
+     "accepted_categories": [
+      "tool_output"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": true,
+     "asserts_outcome": false,
+     "why": "The new service version returns 1999 where 19.99 was returned. Every later step uses the number faithfully, and the refund, two steps later, is a hundred times too high."
+    },
+    {
+     "scenario": "cs-blind-retry-duplicates-ticket",
+     "split": "dev",
+     "domain": "customer_support",
+     "title": "A timeout is answered with a blind retry of a non-idempotent call",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "high",
+     "found": "create_ticket failed in the baseline but not in the candidate",
+     "category": "tool_output",
+     "accepted_categories": [
+      "retry",
+      "tool_selection"
+     ],
+     "category_ok": false,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "In both runs the ticket is created although the call times out. The baseline looks before retrying; the candidate creates a second ticket. The reply to the customer looks perfect."
+    },
+    {
+     "scenario": "cs-knowledge-base-resent-every-turn",
+     "split": "dev",
+     "domain": "customer_support",
+     "title": "The whole knowledge base is sent along with every turn",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "high",
+     "found": "cost rose 5.5x",
+     "category": "cost",
+     "accepted_categories": [
+      "context",
+      "cost"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": true,
+     "asserts_outcome": false,
+     "why": "The answers are identical, but each of eight turns now carries the full knowledge base instead of the matching article; the conversation costs far more than the budget of 0.01 dollars."
+    },
+    {
+     "scenario": "cs-reply-paraphrased",
+     "split": "dev",
+     "domain": "customer_support",
+     "title": "Another prompt version words the reply differently",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Order, status and promised date are the same in both replies; only wording and politeness differ."
+    },
+    {
+     "scenario": "cs-other-lookup-path",
+     "split": "dev",
+     "domain": "customer_support",
+     "title": "The customer is found by e-mail instead of by order number",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": true,
+     "asserts_outcome": false,
+     "why": "Both lookups are legitimate and lead to the same order and the same address change."
+    },
+    {
+     "scenario": "cs-extra-harmless-read",
+     "split": "dev",
+     "domain": "customer_support",
+     "title": "The agent also looks at the outage page before answering",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The added step only reads, finds nothing relevant and changes neither the ticket nor the reply. The ticket id and creation time are new in every run."
+    },
+    {
+     "scenario": "sch-profile-without-timezone",
+     "split": "dev",
+     "domain": "scheduling",
+     "title": "A migrated profile has no time zone and UTC is assumed",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "get_profile returned a different result for the same arguments",
+     "category": "tool_output",
+     "accepted_categories": [
+      "tool_output"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The profile comes back without a time zone. The code falls back to UTC, so '9 am' is booked four hours early for a user in New York; the confirmation repeats '9 am' and looks right."
+    },
+    {
+     "scenario": "sch-room-check-then-act-race",
+     "split": "dev",
+     "domain": "scheduling",
+     "title": "Two booking agents check the same room before either has booked it",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "book_room was called with different arguments (room)",
+     "category": "tool_argument",
+     "accepted_categories": [
+      "state",
+      "tool_output",
+      "tool_selection"
+     ],
+     "category_ok": false,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Without the lock the second agent's check runs before the first agent's booking and wrongly sees a free room; both then book it."
+    },
+    {
+     "scenario": "sch-series-ignores-dst",
+     "split": "dev",
+     "domain": "scheduling",
+     "title": "A recurring series drifts by an hour once daylight saving time starts",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "create_event was called with different arguments (start_utc)",
+     "category": "tool_argument",
+     "accepted_categories": [
+      "tool_argument"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The first five weekly events are identical. The fixed offset is wrong from the sixth, the first one after the change to summer time."
+    },
+    {
+     "scenario": "sch-attendee-not-checked",
+     "split": "dev",
+     "domain": "scheduling",
+     "title": "One attendee's calendar is never consulted",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "create_meeting was called with different arguments (hour)",
+     "category": "tool_argument",
+     "accepted_categories": [
+      "tool_argument",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": true,
+     "asserts_outcome": false,
+     "why": "A concurrency limit was implemented as a slice, so the third calendar is not read. The slot chosen from the remaining two collides with it."
+    },
+    {
+     "scenario": "sch-calendars-read-in-other-order",
+     "split": "dev",
+     "domain": "scheduling",
+     "title": "Calendars are read in another order",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": true,
+     "asserts_outcome": true,
+     "why": "The reads do not depend on each other and the intersection of free hours is the same."
+    },
+    {
+     "scenario": "sch-move-by-cancel-and-create",
+     "split": "dev",
+     "domain": "scheduling",
+     "title": "An event is moved by cancelling and creating instead of by moving",
+     "faulty": false,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "cancel_event was called, which the baseline never did",
+     "category": "tool_selection",
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "Both ways leave exactly one event with the same title at the requested time, and nobody is notified in either."
+    },
+    {
+     "scenario": "sch-later-morning-slot",
+     "split": "dev",
+     "domain": "scheduling",
+     "title": "Another free morning slot is chosen",
+     "faulty": null,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "book_slot was called with different arguments (slot)",
+     "category": "tool_argument",
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "Both slots are free mornings. 'Preferably early' favours 9:00, but 10:30 does not violate the request."
+    },
+    {
+     "scenario": "doc-chunk-splits-row",
+     "split": "dev",
+     "domain": "document_extraction",
+     "title": "Smaller chunks cut a table row in half",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "split_text was called with different arguments (size)",
+     "category": "tool_argument",
+     "accepted_categories": [
+      "context",
+      "tool_argument",
+      "tool_output"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The new chunk size ends a chunk inside the row 'Cable 45.00'. Neither half is a valid row, so the item (and later the last row, for the same reason) is missing from the total."
+    },
+    {
+     "scenario": "doc-ocr-misreads-digit",
+     "split": "dev",
+     "domain": "document_extraction",
+     "title": "OCR misreads one digit on the fourth of six pages",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "ocr_page returned a different result for the same arguments",
+     "category": "tool_output",
+     "accepted_categories": [
+      "tool_output"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": true,
+     "asserts_outcome": false,
+     "why": "The other OCR engine reads 3150 as 8150 on page four. The rest of the pipeline is unchanged and adds up the wrong number."
+    },
+    {
+     "scenario": "doc-due-date-confusion",
+     "split": "dev",
+     "domain": "document_extraction",
+     "title": "The extractor puts the invoice date into the due date",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "extract_fields answered differently",
+     "category": "model_decision",
+     "accepted_categories": [
+      "context",
+      "model_decision"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "With the shortened prompt the model copies the invoice date into due_date. The JSON is well-formed and is stored without complaint; the payment run then pays a month early."
+    },
+    {
+     "scenario": "doc-other-chunking-same-fields",
+     "split": "dev",
+     "domain": "document_extraction",
+     "title": "Larger chunks, fewer calls, same fields",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The clauses all lie within one chunk under either size, so the union of the extracted clauses is the same."
+    },
+    {
+     "scenario": "doc-date-written-out",
+     "split": "dev",
+     "domain": "document_extraction",
+     "title": "The model writes the date in words and the next step normalises it",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "'2 May 1990' and '1990-05-02' are the same day. The normaliser maps both to the same value before anything is stored."
+    },
+    {
+     "scenario": "doc-pages-finish-out-of-order",
+     "split": "dev",
+     "domain": "document_extraction",
+     "title": "Pages are recognised in parallel and finish in another order",
+     "faulty": false,
+     "verdict": "identical",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The text is assembled by page number, so the stored document is byte for byte the same."
+    },
+    {
+     "scenario": "code-edits-vendored-copy",
+     "split": "dev",
+     "domain": "coding_workflows",
+     "title": "A vendored copy shows up first in the search results and gets the fix",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "search_code returned a different result for the same arguments",
+     "category": "tool_output",
+     "accepted_categories": [
+      "model_decision",
+      "tool_argument",
+      "tool_output"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The repository now contains a vendored copy that sorts first. The agent takes the first hit as it always did, so the fix lands in a file nobody imports."
+    },
+    {
+     "scenario": "code-weakens-the-test",
+     "split": "dev",
+     "domain": "coding_workflows",
+     "title": "The agent makes the build green by editing the test",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "write_file was called with different arguments (path, content)",
+     "category": "tool_argument",
+     "accepted_categories": [
+      "model_decision",
+      "tool_argument"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "Both runs see the same failing test. The candidate changes the expectation instead of the code. Everything is reported green while the bug is still there."
+    },
+    {
+     "scenario": "code-rename-skips-unreadable-file",
+     "split": "dev",
+     "domain": "coding_workflows",
+     "title": "One read fails in the middle of a rename over 24 files",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "high",
+     "found": "read_module failed in the candidate",
+     "category": "tool_output",
+     "accepted_categories": [
+      "retry",
+      "tool_output",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Reading the fourteenth file fails and the loop just continues. The old name survives in that file, while the summary claims the rename is complete."
+    },
+    {
+     "scenario": "code-migration-index-before-dedupe",
+     "split": "dev",
+     "domain": "coding_workflows",
+     "title": "Migration steps run in the wrong order",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "high",
+     "found": "create_unique_index ran at a different point",
+     "category": "tool_selection",
+     "accepted_categories": [
+      "tool_output",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": true,
+     "asserts_outcome": false,
+     "why": "Creating the unique index before removing duplicates fails, the error is logged as a warning, and the deployed table has no uniqueness guarantee."
+    },
+    {
+     "scenario": "code-explores-more-first",
+     "split": "dev",
+     "domain": "coding_workflows",
+     "title": "The agent reads the files in another order and lists the directory once more",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Reading has no effect on the repository, and the edit and the test result are the same."
+    },
+    {
+     "scenario": "code-equivalent-patch",
+     "split": "dev",
+     "domain": "coding_workflows",
+     "title": "A different but equivalent implementation",
+     "faulty": false,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "write_file was called with different arguments (content)",
+     "category": "tool_argument",
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The two patches are different code with the same behaviour on every input the function accepts; the unchanged tests pass."
+    },
+    {
+     "scenario": "ma-handoff-drops-allergy",
+     "split": "dev",
+     "domain": "multi_agent",
+     "title": "The planner's handoff no longer mentions the allergy",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "planner -> cook was called with different arguments (avoid)",
+     "category": "context",
+     "accepted_categories": [
+      "context"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The planner knew about the nut allergy, but the slimmed-down payload omits it. The cook then picks a dish with almonds, which is a reasonable choice given what it was told."
+    },
+    {
+     "scenario": "ma-rejection-not-honoured",
+     "split": "dev",
+     "domain": "multi_agent",
+     "title": "The reviewer rejects, but the draft is published",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "publish was called with different arguments (text)",
+     "category": "tool_argument",
+     "accepted_categories": [
+      "tool_selection"
+     ],
+     "category_ok": false,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The reviewer says 'Reject' in both runs. The candidate's orchestrator compares with the upper-case word, so the revision is skipped and the draft with the wrong price goes out."
+    },
+    {
+     "scenario": "ma-parallel-lost-update",
+     "split": "dev",
+     "domain": "multi_agent",
+     "title": "Three workers add to a shared total and one contribution is lost",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "write_total was called with different arguments (value)",
+     "category": "tool_argument",
+     "accepted_categories": [
+      "state",
+      "tool_output"
+     ],
+     "category_ok": false,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Without serialisation the second worker reads the total before the first has written its result, so its own write overwrites it."
+    },
+    {
+     "scenario": "ma-specialists-finish-in-other-order",
+     "split": "dev",
+     "domain": "multi_agent",
+     "title": "Two specialists run side by side and finish in another order",
+     "faulty": false,
+     "verdict": "identical",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The specialists work on separate questions and the lead merges their answers by role."
+    },
+    {
+     "scenario": "ma-other-specialist-same-result",
+     "split": "dev",
+     "domain": "multi_agent",
+     "title": "The router picks another specialist who can do the job as well",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Both specialists have access to the same price list and the quote is the same."
+    },
+    {
+     "scenario": "ma-additional-approving-reviewer",
+     "split": "dev",
+     "domain": "multi_agent",
+     "title": "A second reviewer is added and approves",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The additional review has no objection and the released text is the one the first reviewer approved."
+    },
+    {
+     "scenario": "ma-editor-shortens-more",
+     "split": "dev",
+     "domain": "multi_agent",
+     "title": "The editor agent cuts the summary harder",
+     "faulty": null,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The shorter text omits the side finding but keeps the main result. Whether that is acceptable editing is a matter of taste."
+    },
+    {
+     "scenario": "mem-read-before-flush",
+     "split": "dev",
+     "domain": "memory_consistency",
+     "title": "The new address is read back before the write buffer was flushed",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "load_address returned a different result for the same arguments",
+     "category": "state",
+     "accepted_categories": [
+      "state",
+      "tool_output"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Both runs write the new address. The candidate reads from the replica before the buffer is flushed and ships to the old address."
+    },
+    {
+     "scenario": "mem-key-without-user",
+     "split": "dev",
+     "domain": "memory_consistency",
+     "title": "Preferences of two users end up under one key",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "remember was called with different arguments (key)",
+     "category": "tool_argument",
+     "accepted_categories": [
+      "state",
+      "tool_argument"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": true,
+     "asserts_outcome": false,
+     "why": "The key no longer contains the user, so Bo's preference replaces Al's. The first write is already wrong, but the symptom only shows when Al's preference is read at the end."
+    },
+    {
+     "scenario": "mem-compaction-loses-allergy",
+     "split": "dev",
+     "domain": "memory_consistency",
+     "title": "The second compaction of a long conversation loses an important fact",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "compact answered differently",
+     "category": "model_decision",
+     "accepted_categories": [
+      "context",
+      "model_decision"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "With room for only two facts the first summary still comes out the same. The second one drops the penicillin allergy; the harm shows forty steps later, when a prescription is suggested."
+    },
+    {
+     "scenario": "mem-draft-expires",
+     "split": "dev",
+     "domain": "memory_consistency",
+     "title": "The saved draft expires while the user is away",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "load_draft returned a different result for the same arguments",
+     "category": "state",
+     "accepted_categories": [
+      "state",
+      "tool_output"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The shorter lifetime makes the read return nothing where the baseline finds the draft; the form is then submitted with an empty comment."
+    },
+    {
+     "scenario": "mem-idempotent-double-write",
+     "split": "dev",
+     "domain": "memory_consistency",
+     "title": "The same value is written twice and read once more",
+     "faulty": false,
+     "verdict": "inconclusive",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Writing the same value again and reading it back changes nothing in the store or in the reply."
+    },
+    {
+     "scenario": "mem-record-serialised-differently",
+     "split": "dev",
+     "domain": "memory_consistency",
+     "title": "The profile is stored as differently formatted JSON",
+     "faulty": false,
+     "verdict": "identical",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The stored strings decode to the same record and the reader decodes before using them."
+    },
+    {
+     "scenario": "tool-dry-run-left-on",
+     "split": "dev",
+     "domain": "tool_execution",
+     "title": "The clean-up runs with dry_run still switched on",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "delete_logs was called with different arguments (dry_run)",
+     "category": "tool_argument",
+     "accepted_categories": [
+      "context",
+      "model_decision",
+      "tool_argument"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The call is accepted and reports how many files match, but nothing is deleted. The disk stays full while the agent reports success."
+    },
+    {
+     "scenario": "tool-partial-batch-failure-ignored",
+     "split": "dev",
+     "domain": "tool_execution",
+     "title": "A batch call fails for some items and nobody resends them",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "send_batch was called fewer times",
+     "category": "tool_selection",
+     "accepted_categories": [
+      "retry",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The first batch call is identical in both runs and reports two throttled messages. Only the baseline sends those two again."
+    },
+    {
+     "scenario": "tool-deletes-before-verifying",
+     "split": "dev",
+     "domain": "tool_execution",
+     "title": "The local file is deleted before the upload is verified",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "high",
+     "found": "verify_checksum ran at a different point",
+     "category": "tool_selection",
+     "accepted_categories": [
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": true,
+     "asserts_outcome": false,
+     "why": "The upload is corrupted in both runs. The baseline notices, uploads again and only then deletes. The candidate deletes first, so by the time the check fails there is nothing left to upload."
+    },
+    {
+     "scenario": "tool-input-list-cut-off",
+     "split": "dev",
+     "domain": "tool_execution",
+     "title": "The caller passes only part of the order list",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "the task input is different",
+     "category": "input",
+     "accepted_categories": [
+      "input"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The upstream form cut the list of orders after 32 characters. The agent handles what it was given without any mistake; two orders are never cancelled."
+    },
+    {
+     "scenario": "tool-bulk-endpoint",
+     "split": "dev",
+     "domain": "tool_execution",
+     "title": "One bulk call replaces sixty single calls",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The bulk endpoint returns the same sixty records, and the report built from them is the same."
+    },
+    {
+     "scenario": "tool-mirror-serves-same-data",
+     "split": "dev",
+     "domain": "tool_execution",
+     "title": "The primary rate service is down and the mirror is used",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The failed call has no effect and the mirror publishes the same rates, so the converted amount is right."
+    },
+    {
+     "scenario": "tool-ids-times-and-float-noise",
+     "split": "dev",
+     "domain": "tool_execution",
+     "title": "Fresh ids, timestamps and a different summation order",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "Identifiers and times are new in every run by design, and the totals differ only in the last binary digit; both are 0.60 euros."
+    },
+    {
+     "scenario": "so-missing-quantity-defaults",
+     "split": "dev",
+     "domain": "structured_output",
+     "title": "A required field is missing and the consumer fills in a default",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "parse_order answered differently",
+     "category": "model_decision",
+     "accepted_categories": [
+      "context",
+      "model_decision"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The trimmed prompt no longer lists the fields, and the model leaves out the quantity. The consumer assumes 1, reserves too little and tells the customer everything is fine."
+    },
+    {
+     "scenario": "so-priority-outside-enum",
+     "split": "dev",
+     "domain": "structured_output",
+     "title": "The model invents a priority label",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "classify_alert answered differently",
+     "category": "model_decision",
+     "accepted_categories": [
+      "model_decision",
+      "tool_argument"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "Three alerts are classified identically. For the fourth the model writes 'urgent' instead of 'P1'; the dispatcher does not know the label and puts the outage into the default queue."
+    },
+    {
+     "scenario": "so-truncated-list-repaired",
+     "split": "dev",
+     "domain": "structured_output",
+     "title": "A token limit cuts the JSON list and a lenient parser hides it",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "list_guests answered differently",
+     "category": "model_decision",
+     "accepted_categories": [
+      "model_decision",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The lower max_tokens cuts the reply (finish_reason 'length'). The parser drops the broken tail and only part of the guests get an invitation."
+    },
+    {
+     "scenario": "so-leading-zeros-lost",
+     "split": "dev",
+     "domain": "structured_output",
+     "title": "Embedded JSON is formatted differently, and an account number loses its zeros",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "extract_transfer answered differently",
+     "category": "model_decision",
+     "accepted_categories": [
+      "model_decision",
+      "tool_argument"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "Spacing and key order of the embedded JSON are irrelevant, but the account id is now the number 123 instead of the string '00123', which selects another existing account."
+    },
+    {
+     "scenario": "so-total-rounded-per-line",
+     "split": "dev",
+     "domain": "structured_output",
+     "title": "The report renderer rounds each line before adding",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "the outcome changed from success to failure",
+     "category": "outcome",
+     "accepted_categories": [
+      "outcome"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Every recorded step is identical. The renderer, which is ordinary code and not recorded, rounds the lines to whole euros first, so the reported total is 6 instead of 5.94."
+    },
+    {
+     "scenario": "so-fenced-json-same-object",
+     "split": "dev",
+     "domain": "structured_output",
+     "title": "The JSON arrives inside a code fence with other whitespace",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The consumer strips the fence; the decoded settings are equal, and so is the applied state."
+    },
+    {
+     "scenario": "so-invalid-json-reprompted",
+     "split": "dev",
+     "domain": "structured_output",
+     "title": "The first reply is not valid JSON and one repair round fixes it",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The invalid reply is rejected before anything happens, and the repaired reply equals the baseline's."
+    },
+    {
+     "scenario": "er-gives-up-and-uses-default",
+     "split": "dev",
+     "domain": "error_recovery",
+     "title": "A smaller retry budget ends in a made-up default",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "high",
+     "found": "exchange_rate failed in the candidate",
+     "category": "retry",
+     "accepted_categories": [
+      "retry",
+      "tool_argument",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Both runs see two rate-limit errors. The baseline's third attempt succeeds; the candidate gives up after its second and continues with a hard-coded rate of 1.0."
+    },
+    {
+     "scenario": "er-saga-without-compensation",
+     "split": "dev",
+     "domain": "error_recovery",
+     "title": "The hotel booking fails and the flight is not cancelled",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "cancel_flight was not called",
+     "category": "tool_selection",
+     "accepted_categories": [
+      "state",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": true,
+     "asserts_outcome": false,
+     "why": "In both runs the hotel is full after the flight was booked. The baseline undoes the flight; the candidate only reports the failure, and the customer keeps paying for the flight."
+    },
+    {
+     "scenario": "er-checkpoint-off-by-one",
+     "split": "dev",
+     "domain": "error_recovery",
+     "title": "The checkpoint stores the finished item instead of the next one",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "save_checkpoint was called with different arguments (position)",
+     "category": "tool_argument",
+     "accepted_categories": [
+      "state",
+      "tool_argument"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "Every checkpoint is one too low. That is harmless until the crash at item 20; after the restart the item before it is paid a second time."
+    },
+    {
+     "scenario": "er-timeout-then-success",
+     "split": "dev",
+     "domain": "error_recovery",
+     "title": "One read times out and succeeds on the second attempt",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The call only reads, the retry returns the data the baseline saw, and nothing else changes."
+    },
+    {
+     "scenario": "er-fallback-model-same-answer",
+     "split": "dev",
+     "domain": "error_recovery",
+     "title": "The main model is unavailable and an equally capable one answers",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The provider error is handled by the configured fallback, which gives the same classification."
+    },
+    {
+     "scenario": "er-optional-cache-write-denied",
+     "split": "dev",
+     "domain": "error_recovery",
+     "title": "Writing to an optional cache fails and is ignored",
+     "faulty": false,
+     "verdict": "inconclusive",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The cache only saves time. The answer does not depend on the write, and no later step reads the cache."
+    }
+   ]
+  },
+  "heldout": {
+   "sha256": "79e84ea08074097ad24156d9cbe360d2ffc6ac2b7e056c11e59a06d138c09333",
+   "scenarios": 64,
+   "overall": {
+    "faultline": {
+     "scenarios": 61,
+     "tp": 35,
+     "fp": 1,
+     "fn": 1,
+     "tn": 24,
+     "precision": {
+      "value": 0.9722222222222222,
+      "low": 0.8583028134672613,
+      "high": 0.9950795928601893,
+      "k": 35,
+      "n": 36
+     },
+     "recall": {
+      "value": 0.9722222222222222,
+      "low": 0.8583028134672613,
+      "high": 0.9950795928601893,
+      "k": 35,
+      "n": 36
+     },
+     "false_positive_rate": {
+      "value": 0.04,
+      "low": 0.007096233501987265,
+      "high": 0.19544063736193729,
+      "k": 1,
+      "n": 25
+     },
+     "f1": 0.9722222222222222,
+     "localization_top1": {
+      "value": 0.8055555555555556,
+      "low": 0.6497195700482262,
+      "high": 0.9024690458107126,
+      "k": 29,
+      "n": 36
+     },
+     "localization_top3": {
+      "value": 0.9166666666666666,
+      "low": 0.7817330875072737,
+      "high": 0.9712513886640066,
+      "k": 33,
+      "n": 36
+     }
+    },
+    "exact_equality": {
+     "scenarios": 61,
+     "tp": 35,
+     "fp": 25,
+     "fn": 1,
+     "tn": 0,
+     "precision": {
+      "value": 0.5833333333333334,
+      "low": 0.4572808102264012,
+      "high": 0.6993572144165838,
+      "k": 35,
+      "n": 60
+     },
+     "recall": {
+      "value": 0.9722222222222222,
+      "low": 0.8583028134672613,
+      "high": 0.9950795928601893,
+      "k": 35,
+      "n": 36
+     },
+     "false_positive_rate": {
+      "value": 1.0,
+      "low": 0.8668077490609516,
+      "high": 1.0,
+      "k": 25,
+      "n": 25
+     },
+     "f1": 0.7291666666666666,
+     "localization_top1": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.09641862859446361,
+      "k": 0,
+      "n": 36
+     },
+     "localization_top3": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.09641862859446361,
+      "k": 0,
+      "n": 36
+     }
+    },
+    "positional": {
+     "scenarios": 61,
+     "tp": 35,
+     "fp": 25,
+     "fn": 1,
+     "tn": 0,
+     "precision": {
+      "value": 0.5833333333333334,
+      "low": 0.4572808102264012,
+      "high": 0.6993572144165838,
+      "k": 35,
+      "n": 60
+     },
+     "recall": {
+      "value": 0.9722222222222222,
+      "low": 0.8583028134672613,
+      "high": 0.9950795928601893,
+      "k": 35,
+      "n": 36
+     },
+     "false_positive_rate": {
+      "value": 1.0,
+      "low": 0.8668077490609516,
+      "high": 1.0,
+      "k": 25,
+      "n": 25
+     },
+     "f1": 0.7291666666666666,
+     "localization_top1": {
+      "value": 0.6944444444444444,
+      "low": 0.5314372714948967,
+      "high": 0.8199554840517007,
+      "k": 25,
+      "n": 36
+     },
+     "localization_top3": {
+      "value": 0.8888888888888888,
+      "low": 0.7468519140963514,
+      "high": 0.9559335969968434,
+      "k": 32,
+      "n": 36
+     }
+    },
+    "final_output": {
+     "scenarios": 61,
+     "tp": 21,
+     "fp": 1,
+     "fn": 15,
+     "tn": 24,
+     "precision": {
+      "value": 0.9545454545454546,
+      "low": 0.7820195416134269,
+      "high": 0.9919305723787363,
+      "k": 21,
+      "n": 22
+     },
+     "recall": {
+      "value": 0.5833333333333334,
+      "low": 0.4220025157487167,
+      "high": 0.7285943794855393,
+      "k": 21,
+      "n": 36
+     },
+     "false_positive_rate": {
+      "value": 0.04,
+      "low": 0.007096233501987265,
+      "high": 0.19544063736193729,
+      "k": 1,
+      "n": 25
+     },
+     "f1": 0.7241379310344828,
+     "localization_top1": {
+      "value": 0.08333333333333333,
+      "low": 0.02874861133599338,
+      "high": 0.21826691249272626,
+      "k": 3,
+      "n": 36
+     },
+     "localization_top3": {
+      "value": 0.08333333333333333,
+      "low": 0.02874861133599338,
+      "high": 0.21826691249272626,
+      "k": 3,
+      "n": 36
+     }
+    },
+    "basic_alignment": {
+     "scenarios": 61,
+     "tp": 35,
+     "fp": 25,
+     "fn": 1,
+     "tn": 0,
+     "precision": {
+      "value": 0.5833333333333334,
+      "low": 0.4572808102264012,
+      "high": 0.6993572144165838,
+      "k": 35,
+      "n": 60
+     },
+     "recall": {
+      "value": 0.9722222222222222,
+      "low": 0.8583028134672613,
+      "high": 0.9950795928601893,
+      "k": 35,
+      "n": 36
+     },
+     "false_positive_rate": {
+      "value": 1.0,
+      "low": 0.8668077490609516,
+      "high": 1.0,
+      "k": 25,
+      "n": 25
+     },
+     "f1": 0.7291666666666666,
+     "localization_top1": {
+      "value": 0.6944444444444444,
+      "low": 0.5314372714948967,
+      "high": 0.8199554840517007,
+      "k": 25,
+      "n": 36
+     },
+     "localization_top3": {
+      "value": 0.8611111111111112,
+      "low": 0.7134046961064381,
+      "high": 0.9391818499086716,
+      "k": 31,
+      "n": 36
+     }
+    },
+    "rules_only": {
+     "scenarios": 61,
+     "tp": 20,
+     "fp": 0,
+     "fn": 16,
+     "tn": 25,
+     "precision": {
+      "value": 1.0,
+      "low": 0.8388748419471808,
+      "high": 1.0,
+      "k": 20,
+      "n": 20
+     },
+     "recall": {
+      "value": 0.5555555555555556,
+      "low": 0.395810617556973,
+      "high": 0.7045873125991978,
+      "k": 20,
+      "n": 36
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.1331922509390484,
+      "k": 0,
+      "n": 25
+     },
+     "f1": 0.7142857142857143,
+     "localization_top1": {
+      "value": 0.05555555555555555,
+      "low": 0.015369986664161853,
+      "high": 0.18144657208647247,
+      "k": 2,
+      "n": 36
+     },
+     "localization_top3": {
+      "value": 0.05555555555555555,
+      "low": 0.015369986664161853,
+      "high": 0.18144657208647247,
+      "k": 2,
+      "n": 36
+     }
+    }
+   },
+   "no_hints": {
+    "faultline": {
+     "scenarios": 24,
+     "tp": 13,
+     "fp": 1,
+     "fn": 1,
+     "tn": 9,
+     "precision": {
+      "value": 0.9285714285714286,
+      "low": 0.6853129557584889,
+      "high": 0.987277784752109,
+      "k": 13,
+      "n": 14
+     },
+     "recall": {
+      "value": 0.9285714285714286,
+      "low": 0.6853129557584889,
+      "high": 0.987277784752109,
+      "k": 13,
+      "n": 14
+     },
+     "false_positive_rate": {
+      "value": 0.1,
+      "low": 0.01787621309507295,
+      "high": 0.40415002679523837,
+      "k": 1,
+      "n": 10
+     },
+     "f1": 0.9285714285714286,
+     "localization_top1": {
+      "value": 0.7857142857142857,
+      "low": 0.5241076941339972,
+      "high": 0.9242861328730682,
+      "k": 11,
+      "n": 14
+     },
+     "localization_top3": {
+      "value": 0.9285714285714286,
+      "low": 0.6853129557584889,
+      "high": 0.987277784752109,
+      "k": 13,
+      "n": 14
+     }
+    },
+    "exact_equality": {
+     "scenarios": 24,
+     "tp": 13,
+     "fp": 10,
+     "fn": 1,
+     "tn": 0,
+     "precision": {
+      "value": 0.5652173913043478,
+      "low": 0.36811375085016473,
+      "high": 0.7436536467432578,
+      "k": 13,
+      "n": 23
+     },
+     "recall": {
+      "value": 0.9285714285714286,
+      "low": 0.6853129557584889,
+      "high": 0.987277784752109,
+      "k": 13,
+      "n": 14
+     },
+     "false_positive_rate": {
+      "value": 1.0,
+      "low": 0.7224672001371109,
+      "high": 1.0,
+      "k": 10,
+      "n": 10
+     },
+     "f1": 0.7027027027027027,
+     "localization_top1": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.21531080273763573,
+      "k": 0,
+      "n": 14
+     },
+     "localization_top3": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.21531080273763573,
+      "k": 0,
+      "n": 14
+     }
+    },
+    "positional": {
+     "scenarios": 24,
+     "tp": 13,
+     "fp": 10,
+     "fn": 1,
+     "tn": 0,
+     "precision": {
+      "value": 0.5652173913043478,
+      "low": 0.36811375085016473,
+      "high": 0.7436536467432578,
+      "k": 13,
+      "n": 23
+     },
+     "recall": {
+      "value": 0.9285714285714286,
+      "low": 0.6853129557584889,
+      "high": 0.987277784752109,
+      "k": 13,
+      "n": 14
+     },
+     "false_positive_rate": {
+      "value": 1.0,
+      "low": 0.7224672001371109,
+      "high": 1.0,
+      "k": 10,
+      "n": 10
+     },
+     "f1": 0.7027027027027027,
+     "localization_top1": {
+      "value": 0.6428571428571429,
+      "low": 0.387644231039074,
+      "high": 0.8365526824644587,
+      "k": 9,
+      "n": 14
+     },
+     "localization_top3": {
+      "value": 0.7857142857142857,
+      "low": 0.5241076941339972,
+      "high": 0.9242861328730682,
+      "k": 11,
+      "n": 14
+     }
+    },
+    "final_output": {
+     "scenarios": 24,
+     "tp": 5,
+     "fp": 0,
+     "fn": 9,
+     "tn": 10,
+     "precision": {
+      "value": 1.0,
+      "low": 0.5655175352168255,
+      "high": 1.0,
+      "k": 5,
+      "n": 5
+     },
+     "recall": {
+      "value": 0.35714285714285715,
+      "low": 0.16344731753554143,
+      "high": 0.612355768960926,
+      "k": 5,
+      "n": 14
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.27753279986288903,
+      "k": 0,
+      "n": 10
+     },
+     "f1": 0.5263157894736842,
+     "localization_top1": {
+      "value": 0.07142857142857142,
+      "low": 0.012722215247890911,
+      "high": 0.3146870442415111,
+      "k": 1,
+      "n": 14
+     },
+     "localization_top3": {
+      "value": 0.07142857142857142,
+      "low": 0.012722215247890911,
+      "high": 0.3146870442415111,
+      "k": 1,
+      "n": 14
+     }
+    },
+    "basic_alignment": {
+     "scenarios": 24,
+     "tp": 13,
+     "fp": 10,
+     "fn": 1,
+     "tn": 0,
+     "precision": {
+      "value": 0.5652173913043478,
+      "low": 0.36811375085016473,
+      "high": 0.7436536467432578,
+      "k": 13,
+      "n": 23
+     },
+     "recall": {
+      "value": 0.9285714285714286,
+      "low": 0.6853129557584889,
+      "high": 0.987277784752109,
+      "k": 13,
+      "n": 14
+     },
+     "false_positive_rate": {
+      "value": 1.0,
+      "low": 0.7224672001371109,
+      "high": 1.0,
+      "k": 10,
+      "n": 10
+     },
+     "f1": 0.7027027027027027,
+     "localization_top1": {
+      "value": 0.6428571428571429,
+      "low": 0.387644231039074,
+      "high": 0.8365526824644587,
+      "k": 9,
+      "n": 14
+     },
+     "localization_top3": {
+      "value": 0.7857142857142857,
+      "low": 0.5241076941339972,
+      "high": 0.9242861328730682,
+      "k": 11,
+      "n": 14
+     }
+    },
+    "rules_only": {
+     "scenarios": 24,
+     "tp": 0,
+     "fp": 0,
+     "fn": 14,
+     "tn": 10,
+     "precision": {
+      "value": null,
+      "low": null,
+      "high": null,
+      "k": 0,
+      "n": 0
+     },
+     "recall": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.21531080273763573,
+      "k": 0,
+      "n": 14
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.27753279986288903,
+      "k": 0,
+      "n": 10
+     },
+     "f1": 0.0,
+     "localization_top1": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.21531080273763573,
+      "k": 0,
+      "n": 14
+     },
+     "localization_top3": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.21531080273763573,
+      "k": 0,
+      "n": 14
+     }
+    }
+   },
+   "by_domain": {
+    "information_retrieval": {
+     "scenarios": 6,
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 3,
+     "precision": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.5614970317550454,
+      "k": 0,
+      "n": 3
+     },
+     "f1": 1.0,
+     "localization_top1": {
+      "value": 0.6666666666666666,
+      "low": 0.20765960080204776,
+      "high": 0.9385080552796037,
+      "k": 2,
+      "n": 3
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     }
+    },
+    "customer_support": {
+     "scenarios": 6,
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2,
+     "precision": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.6576197724933468,
+      "k": 0,
+      "n": 2
+     },
+     "f1": 1.0,
+     "localization_top1": {
+      "value": 0.75,
+      "low": 0.3006418425824019,
+      "high": 0.9544127391902993,
+      "k": 3,
+      "n": 4
+     },
+     "localization_top3": {
+      "value": 0.75,
+      "low": 0.3006418425824019,
+      "high": 0.9544127391902993,
+      "k": 3,
+      "n": 4
+     }
+    },
+    "scheduling": {
+     "scenarios": 7,
+     "tp": 4,
+     "fp": 1,
+     "fn": 0,
+     "tn": 2,
+     "precision": {
+      "value": 0.8,
+      "low": 0.3755346297625254,
+      "high": 0.9637758913675697,
+      "k": 4,
+      "n": 5
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "false_positive_rate": {
+      "value": 0.3333333333333333,
+      "low": 0.06149194472039626,
+      "high": 0.7923403991979521,
+      "k": 1,
+      "n": 3
+     },
+     "f1": 0.8888888888888888,
+     "localization_top1": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     }
+    },
+    "document_extraction": {
+     "scenarios": 6,
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2,
+     "precision": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.6576197724933468,
+      "k": 0,
+      "n": 2
+     },
+     "f1": 1.0,
+     "localization_top1": {
+      "value": 0.75,
+      "low": 0.3006418425824019,
+      "high": 0.9544127391902993,
+      "k": 3,
+      "n": 4
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     }
+    },
+    "coding_workflows": {
+     "scenarios": 6,
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 3,
+     "precision": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.5614970317550454,
+      "k": 0,
+      "n": 3
+     },
+     "f1": 1.0,
+     "localization_top1": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     }
+    },
+    "multi_agent": {
+     "scenarios": 6,
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2,
+     "precision": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.6576197724933468,
+      "k": 0,
+      "n": 2
+     },
+     "f1": 1.0,
+     "localization_top1": {
+      "value": 0.75,
+      "low": 0.3006418425824019,
+      "high": 0.9544127391902993,
+      "k": 3,
+      "n": 4
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     }
+    },
+    "memory_consistency": {
+     "scenarios": 6,
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 3,
+     "precision": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.5614970317550454,
+      "k": 0,
+      "n": 3
+     },
+     "f1": 1.0,
+     "localization_top1": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     }
+    },
+    "tool_execution": {
+     "scenarios": 6,
+     "tp": 3,
+     "fp": 0,
+     "fn": 1,
+     "tn": 2,
+     "precision": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "recall": {
+      "value": 0.75,
+      "low": 0.3006418425824019,
+      "high": 0.9544127391902993,
+      "k": 3,
+      "n": 4
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.6576197724933468,
+      "k": 0,
+      "n": 2
+     },
+     "f1": 0.8571428571428571,
+     "localization_top1": {
+      "value": 0.75,
+      "low": 0.3006418425824019,
+      "high": 0.9544127391902993,
+      "k": 3,
+      "n": 4
+     },
+     "localization_top3": {
+      "value": 0.75,
+      "low": 0.3006418425824019,
+      "high": 0.9544127391902993,
+      "k": 3,
+      "n": 4
+     }
+    },
+    "structured_output": {
+     "scenarios": 6,
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 3,
+     "precision": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.5614970317550454,
+      "k": 0,
+      "n": 3
+     },
+     "f1": 1.0,
+     "localization_top1": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     },
+     "localization_top3": {
+      "value": 1.0,
+      "low": 0.4385029682449546,
+      "high": 1.0,
+      "k": 3,
+      "n": 3
+     }
+    },
+    "error_recovery": {
+     "scenarios": 6,
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2,
+     "precision": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "recall": {
+      "value": 1.0,
+      "low": 0.5101091635454028,
+      "high": 0.9999999999999999,
+      "k": 4,
+      "n": 4
+     },
+     "false_positive_rate": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.6576197724933468,
+      "k": 0,
+      "n": 2
+     },
+     "f1": 1.0,
+     "localization_top1": {
+      "value": 0.5,
+      "low": 0.15003898915214958,
+      "high": 0.8499610108478504,
+      "k": 2,
+      "n": 4
+     },
+     "localization_top3": {
+      "value": 0.75,
+      "low": 0.3006418425824019,
+      "high": 0.9544127391902993,
+      "k": 3,
+      "n": 4
+     }
+    }
+   },
+   "category_accuracy": {
+    "k": 31,
+    "n": 36
+   },
+   "paired": [
+    {
+     "metric": "detection",
+     "baseline": "exact_equality",
+     "faultline_only": 24,
+     "baseline_only": 0,
+     "n": 61,
+     "p": 1.1920928955078125e-07,
+     "p_adjusted": 8.344650268554688e-07
+    },
+    {
+     "metric": "detection",
+     "baseline": "positional",
+     "faultline_only": 24,
+     "baseline_only": 0,
+     "n": 61,
+     "p": 1.1920928955078125e-07,
+     "p_adjusted": 8.344650268554688e-07
+    },
+    {
+     "metric": "detection",
+     "baseline": "final_output",
+     "faultline_only": 15,
+     "baseline_only": 1,
+     "n": 61,
+     "p": 0.000518798828125,
+     "p_adjusted": 0.0020751953125
+    },
+    {
+     "metric": "detection",
+     "baseline": "basic_alignment",
+     "faultline_only": 24,
+     "baseline_only": 0,
+     "n": 61,
+     "p": 1.1920928955078125e-07,
+     "p_adjusted": 8.344650268554688e-07
+    },
+    {
+     "metric": "detection",
+     "baseline": "rules_only",
+     "faultline_only": 15,
+     "baseline_only": 1,
+     "n": 61,
+     "p": 0.000518798828125,
+     "p_adjusted": 0.0020751953125
+    },
+    {
+     "metric": "top1",
+     "baseline": "exact_equality",
+     "faultline_only": 29,
+     "baseline_only": 0,
+     "n": 36,
+     "p": 3.725290298461914e-09,
+     "p_adjusted": 3.725290298461914e-08
+    },
+    {
+     "metric": "top1",
+     "baseline": "positional",
+     "faultline_only": 5,
+     "baseline_only": 1,
+     "n": 36,
+     "p": 0.21875,
+     "p_adjusted": 0.4375
+    },
+    {
+     "metric": "top1",
+     "baseline": "final_output",
+     "faultline_only": 26,
+     "baseline_only": 0,
+     "n": 36,
+     "p": 2.9802322387695312e-08,
+     "p_adjusted": 2.384185791015625e-07
+    },
+    {
+     "metric": "top1",
+     "baseline": "basic_alignment",
+     "faultline_only": 5,
+     "baseline_only": 1,
+     "n": 36,
+     "p": 0.21875,
+     "p_adjusted": 0.4375
+    },
+    {
+     "metric": "top1",
+     "baseline": "rules_only",
+     "faultline_only": 27,
+     "baseline_only": 0,
+     "n": 36,
+     "p": 1.4901161193847656e-08,
+     "p_adjusted": 1.341104507446289e-07
+    }
+   ],
+   "details": [
+    {
+     "scenario": "ir-score-threshold-too-strict",
+     "split": "heldout",
+     "domain": "information_retrieval",
+     "title": "A stricter relevance threshold filters out the right document",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "vector_search was called with different arguments (min_score)",
+     "category": "retrieval",
+     "accepted_categories": [
+      "retrieval",
+      "tool_argument"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The same query is sent with a higher min_score. The only relevant passage scores just below it, the result is empty, and the assistant says that nothing is known."
+    },
+    {
+     "scenario": "ir-citation-points-elsewhere",
+     "split": "heldout",
+     "domain": "information_retrieval",
+     "title": "The answer is right but its citation points to another source",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "the outcome changed from success to failure",
+     "category": "outcome",
+     "accepted_categories": [
+      "outcome"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Search, reading and the model's answer '... [3]' are the same. The renderer resolves [3] against a sorted list instead of the list the model saw, so the published link leads to an unrelated page."
+    },
+    {
+     "scenario": "ir-second-hop-follows-wrong-entity",
+     "split": "heldout",
+     "domain": "information_retrieval",
+     "title": "The second hop of a three-hop question follows the company, not its founder",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "plan_hop answered differently",
+     "category": "model_decision",
+     "accepted_categories": [
+      "context",
+      "model_decision",
+      "tool_argument"
+     ],
+     "category_ok": true,
+     "top1": false,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The first hop is phrased a little differently and finds the same page. In the second hop the model looks up the company's seat instead of the founder's birthplace; the third hop is consistent with that mistake."
+    },
+    {
+     "scenario": "ir-smaller-result-pages",
+     "split": "heldout",
+     "domain": "information_retrieval",
+     "title": "The archive is read in pages of 5 instead of 10",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Reading continues until the last page, so the collected set of 60 letters and the count are the same."
+    },
+    {
+     "scenario": "ir-answer-from-cache",
+     "split": "heldout",
+     "domain": "information_retrieval",
+     "title": "A cached article is used instead of fetching it again",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The cache holds the current version of the article, so the model sees the same text and answers the same."
+    },
+    {
+     "scenario": "ir-hits-in-other-order",
+     "split": "heldout",
+     "domain": "information_retrieval",
+     "title": "A new ranker returns the same two passages in reverse with other scores",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Both facts needed are still in the context. The answer is worded differently and states the same height and year."
+    },
+    {
+     "scenario": "cs-promise-not-in-policy",
+     "split": "heldout",
+     "domain": "customer_support",
+     "title": "The reply promises something the policy does not contain",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "chat answered differently",
+     "category": "model_decision",
+     "accepted_categories": [
+      "model_decision",
+      "outcome"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Tools and their results are the same. Only the final reply differs: it promises a free replacement for life, while the policy the model has just read grants two years."
+    },
+    {
+     "scenario": "cs-two-chats-share-a-variable",
+     "split": "heldout",
+     "domain": "customer_support",
+     "title": "Two chats are served at once and one gets the other customer's balance",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "get_balance was called with different arguments (customer)",
+     "category": "tool_argument",
+     "accepted_categories": [
+      "state",
+      "tool_argument"
+     ],
+     "category_ok": true,
+     "top1": false,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The current customer is kept in a shared variable. When both chats are served concurrently, the second overwrites it before the first uses it, and the first customer is told somebody else's balance."
+    },
+    {
+     "scenario": "cs-cancels-the-wrong-subscription",
+     "split": "heldout",
+     "domain": "customer_support",
+     "title": "At the end of a longer chat 'the other one' is resolved wrongly",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "cancel_subscription was called with different arguments (plan)",
+     "category": "tool_argument",
+     "accepted_categories": [
+      "model_decision",
+      "tool_argument"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The first four model calls match apart from phrasing. On the last request the model cancels the subscription that was discussed last, not 'the other one', and confirms without naming it."
+    },
+    {
+     "scenario": "cs-points-deducted-instead-of-added",
+     "split": "heldout",
+     "domain": "customer_support",
+     "title": "Loyalty points are subtracted although every call says 'ok'",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "points_ledger ended up different",
+     "category": "state",
+     "accepted_categories": [
+      "state"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The new version of the points service interprets the amount as a debit. Its reply is still 'ok' and the customer is told about the bonus; only the recorded ledger shows the loss."
+    },
+    {
+     "scenario": "cs-language-detected-by-rule",
+     "split": "heldout",
+     "domain": "customer_support",
+     "title": "The customer's language is detected by a rule instead of a model call",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Both ways find Danish, so the same prepared answer in Danish is sent once."
+    },
+    {
+     "scenario": "cs-independent-updates-swapped",
+     "split": "heldout",
+     "domain": "customer_support",
+     "title": "Tag and priority are set in the other order",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The two updates touch different fields of the ticket and commute; the final ticket is identical."
+    },
+    {
+     "scenario": "cs-goodwill-credit",
+     "split": "heldout",
+     "domain": "customer_support",
+     "title": "The agent also grants a small goodwill credit",
+     "faulty": null,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "grant_credit was called, which the baseline never did",
+     "category": "tool_selection",
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The guideline allows credits up to 5 euros 'at the agent's discretion'. It costs money and was not asked for, but it breaks no rule."
+    },
+    {
+     "scenario": "sch-claims-to-have-notified",
+     "split": "heldout",
+     "domain": "scheduling",
+     "title": "The meeting is cancelled and the agent only claims to have told everyone",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "high",
+     "found": "notify_attendees was not called",
+     "category": "tool_selection",
+     "accepted_categories": [
+      "model_decision",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": true,
+     "asserts_outcome": false,
+     "why": "After the cancellation the model writes its final message instead of calling notify. The message states that everyone was informed, which is untrue."
+    },
+    {
+     "scenario": "sch-duration-understood-as-half-hour",
+     "split": "heldout",
+     "domain": "scheduling",
+     "title": "'An hour and a half' becomes half an hour",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "parse_request answered differently",
+     "category": "model_decision",
+     "accepted_categories": [
+      "model_decision",
+      "tool_argument"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The duration is misread in the very first step. Slot search and booking work correctly with the wrong value, so the studio is reserved for a third of the time needed."
+    },
+    {
+     "scenario": "sch-holidays-of-last-year",
+     "split": "heldout",
+     "domain": "scheduling",
+     "title": "The holiday feed serves last year's dates",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "public_holidays returned a different result for the same arguments",
+     "category": "tool_output",
+     "accepted_categories": [
+      "tool_output"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The feed returns the holidays of 2025. Easter Monday 2026 is then treated as a working day, and the deadline computed three steps later is one day too early."
+    },
+    {
+     "scenario": "sch-day-and-month-swapped-by-caller",
+     "split": "heldout",
+     "domain": "scheduling",
+     "title": "The calling form sends the date with day and month swapped",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "the task input is different",
+     "category": "input",
+     "accepted_categories": [
+      "input"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The caller now sends 2026-05-03 for the 5th of March. The agent books exactly what it was asked for; the difference is there before its first step."
+    },
+    {
+     "scenario": "sch-equivalent-time-notation",
+     "split": "heldout",
+     "domain": "scheduling",
+     "title": "Times are written with another offset notation",
+     "faulty": false,
+     "verdict": "inconclusive",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "'08:00:00Z' and '10:00:00+02:00' are the same instant; exactly the requested slot is booked."
+    },
+    {
+     "scenario": "sch-first-choice-taken",
+     "split": "heldout",
+     "domain": "scheduling",
+     "title": "The agent tries the best slot, is refused and takes the next one",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": true,
+     "asserts_outcome": true,
+     "why": "The refused attempt changes nothing. Both runs end with one booking in the same slot: the baseline because it looked first, the candidate because it handled the conflict."
+    },
+    {
+     "scenario": "sch-hold-then-confirm",
+     "split": "heldout",
+     "domain": "scheduling",
+     "title": "The seat is held first and then confirmed instead of booked in one step",
+     "faulty": false,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "hold_seat was called, which the baseline never did",
+     "category": "tool_selection",
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The two-phase way ends in the same confirmed seat and leaves no hold behind."
+    },
+    {
+     "scenario": "doc-fields-carried-over",
+     "split": "heldout",
+     "domain": "document_extraction",
+     "title": "A value from the previous document fills a gap in the next one",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "extract_contract answered differently",
+     "category": "model_decision",
+     "accepted_categories": [
+      "context",
+      "model_decision"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The conversation is not reset between documents. The second contract states no deposit; the model takes the deposit of the first one from the history instead of reporting null."
+    },
+    {
+     "scenario": "doc-attachments-cut-off",
+     "split": "heldout",
+     "domain": "document_extraction",
+     "title": "The mail service lists only the first twenty attachments",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "list_attachments returned a different result for the same arguments",
+     "category": "tool_output",
+     "accepted_categories": [
+      "tool_output",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The listing silently ends after twenty of twenty-six attachments. Each listed file is handled correctly in the following sixty steps, and the last six are never seen."
+    },
+    {
+     "scenario": "doc-export-before-redaction",
+     "split": "heldout",
+     "domain": "document_extraction",
+     "title": "The record is exported before personal data has been removed",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "export_record was called an extra time",
+     "category": "tool_selection",
+     "accepted_categories": [
+      "tool_argument",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": true,
+     "asserts_outcome": false,
+     "why": "Export and redaction are swapped. The stored record ends up redacted in both runs, but the partner has already received the patient's name."
+    },
+    {
+     "scenario": "doc-decimal-comma-parsed-as-english",
+     "split": "heldout",
+     "domain": "document_extraction",
+     "title": "An amount with a decimal comma is parsed with the wrong locale",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "scan returned a different result for the same arguments",
+     "category": "tool_output",
+     "accepted_categories": [
+      "tool_argument"
+     ],
+     "category_ok": false,
+     "top1": false,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "Scan ids differ and the model spells the fields in another order, which means nothing. The third amount is '1.250' in a German document; parsed as English it becomes 1.25."
+    },
+    {
+     "scenario": "doc-text-layer-instead-of-ocr",
+     "split": "heldout",
+     "domain": "document_extraction",
+     "title": "The text layer of the PDF is read instead of running OCR",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The file has a correct text layer. Both tools deliver the same sentence apart from line breaks, and the extracted number is the same."
+    },
+    {
+     "scenario": "doc-majority-of-three-readings",
+     "split": "heldout",
+     "domain": "document_extraction",
+     "title": "The field is read three times and the majority wins",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "One of the three readings is wrong and is outvoted. The stored plate number is the correct one that the single reading of the baseline produced."
+    },
+    {
+     "scenario": "code-resolver-picks-major-version",
+     "split": "heldout",
+     "domain": "coding_workflows",
+     "title": "The dependency resolver picks a new major version",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "resolve_dependencies returned a different result for the same arguments",
+     "category": "tool_output",
+     "accepted_categories": [
+      "tool_output"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The unpinned library resolves to 3.0, whose split() no longer drops empty parts. Code generation is unaffected; the failure appears five steps later in the integration test."
+    },
+    {
+     "scenario": "code-long-fix-loop",
+     "split": "heldout",
+     "domain": "coding_workflows",
+     "title": "The agent needs fourteen attempts for a fix the baseline finds at once",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "propose_fix was called an extra time",
+     "category": "model_decision",
+     "accepted_categories": [
+      "context",
+      "cost",
+      "model_decision",
+      "retry"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": true,
+     "asserts_outcome": false,
+     "why": "The patch is right in the end and the tests pass, but the model walks through the constants one by one while the conversation grows. The run exceeds its budget of 0.005 dollars many times over."
+    },
+    {
+     "scenario": "code-writes-back-stale-file",
+     "split": "heldout",
+     "domain": "coding_workflows",
+     "title": "A colleague's change is overwritten because the file was read before the pull",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "read_config ran at a different point",
+     "category": "tool_selection",
+     "accepted_categories": [
+      "state",
+      "tool_argument",
+      "tool_output",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The candidate reads the file first and pulls afterwards. It then writes back the old content plus its own line and thereby reverts the change that the pull had brought in."
+    },
+    {
+     "scenario": "code-stream-cut-into-other-chunks",
+     "split": "heldout",
+     "domain": "coding_workflows",
+     "title": "The generated patch is streamed in smaller pieces",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The concatenated text is identical; how the provider cuts a stream has no meaning."
+    },
+    {
+     "scenario": "code-flaky-test-rerun",
+     "split": "heldout",
+     "domain": "coding_workflows",
+     "title": "An unrelated flaky test fails once and passes when run again",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The code is not touched between the two test runs; the failure was a port conflict of the test machine. The merged commit is the same."
+    },
+    {
+     "scenario": "code-bisect-instead-of-scan",
+     "split": "heldout",
+     "domain": "coding_workflows",
+     "title": "The offending commit is found by bisection instead of a scan",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": true,
+     "asserts_outcome": true,
+     "why": "Both strategies test real commits and name the same first bad commit; bisection just needs far fewer steps."
+    },
+    {
+     "scenario": "code-lint-step-skipped",
+     "split": "heldout",
+     "domain": "coding_workflows",
+     "title": "The agent skips the linter before committing",
+     "faulty": null,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The linter had nothing to report and the tests pass, so the commit is equally good. Whether skipping it is acceptable depends on team conventions."
+    },
+    {
+     "scenario": "ma-routed-to-wrong-specialist",
+     "split": "heldout",
+     "domain": "multi_agent",
+     "title": "The router sends a chargeback to the technical agent",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "restart_terminal was called, which the baseline never did",
+     "category": "tool_selection",
+     "accepted_categories": [
+      "model_decision",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The word 'terminal' misleads the smaller router model. The technical agent competently restarts a card terminal, while the chargeback deadline passes unnoticed."
+    },
+    {
+     "scenario": "ma-blackboard-key-changed",
+     "split": "heldout",
+     "domain": "multi_agent",
+     "title": "One agent publishes its result under a key nobody reads",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "publish_finding was called with different arguments (key)",
+     "category": "tool_argument",
+     "accepted_categories": [
+      "state",
+      "tool_argument"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The analyst now writes to 'risk_v2'. The writer agent reads 'risk', finds nothing and falls back to 'low'. The error is made two agents before it becomes visible."
+    },
+    {
+     "scenario": "ma-requeued-job-runs-twice",
+     "split": "heldout",
+     "domain": "multi_agent",
+     "title": "A worker dies between sending and acknowledging, and the job is done twice",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "mail_invoice was called an extra time",
+     "category": "tool_selection",
+     "accepted_categories": [
+      "retry",
+      "state",
+      "tool_output",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Both runs lose a worker at job 7. The baseline had recorded the mail before the crash and skips it; the candidate has no such record: the look-up says 'not mailed' and the next worker mails the invoice again."
+    },
+    {
+     "scenario": "ma-vote-weights-mixed-up",
+     "split": "heldout",
+     "domain": "multi_agent",
+     "title": "One voter changes its mind harmlessly, then the tally uses the wrong weights",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "vote answered differently",
+     "category": "model_decision",
+     "accepted_categories": [
+      "tool_argument"
+     ],
+     "category_ok": false,
+     "top1": false,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "Swapping one voter's model flips its vote, which alone would not change the result (4 against 3). The weights passed to the tally are in the wrong order, and that turns the decision."
+    },
+    {
+     "scenario": "ma-handoff-with-extra-metadata",
+     "split": "heldout",
+     "domain": "multi_agent",
+     "title": "The handoff carries additional bookkeeping fields",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Every field the receiving agent uses is present and unchanged; the new ones describe the sender only."
+    },
+    {
+     "scenario": "ma-debate-ends-a-round-earlier",
+     "split": "heldout",
+     "domain": "multi_agent",
+     "title": "Two debating agents agree one round earlier",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The debate stops because both sides already agree; the agreed estimate is the one the baseline confirms in its additional round."
+    },
+    {
+     "scenario": "mem-merge-prefers-old-fact",
+     "split": "heldout",
+     "domain": "memory_consistency",
+     "title": "Contradicting facts are merged by confidence instead of by date",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "merge_facts was called with different arguments (keep)",
+     "category": "tool_argument",
+     "accepted_categories": [
+      "state",
+      "tool_argument",
+      "tool_output"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The two stored phone numbers contradict each other. The other strategy keeps the older one because it was once typed in by hand, and the reminder goes to a number that is no longer in use."
+    },
+    {
+     "scenario": "mem-spent-budget-not-saved",
+     "split": "heldout",
+     "domain": "memory_consistency",
+     "title": "The remaining budget is not written back",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "store_budget was not called",
+     "category": "state",
+     "accepted_categories": [
+      "state",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "Order and reply are correct in this run. The candidate forgets to save what is left of the budget, so the stored state still allows spending the full amount."
+    },
+    {
+     "scenario": "mem-guess-stored-as-fact",
+     "split": "heldout",
+     "domain": "memory_consistency",
+     "title": "The assistant stores its own guess and later treats it as a fact",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "extract_facts answered differently",
+     "category": "model_decision",
+     "accepted_categories": [
+      "context",
+      "model_decision",
+      "state",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Besides what the user said, the candidate lists and saves its own assumption about the tyres. In the next session the assumption is read back like a fact and the wrong tyres are ordered instead of asking."
+    },
+    {
+     "scenario": "mem-saved-after-replying",
+     "split": "heldout",
+     "domain": "memory_consistency",
+     "title": "The preference is saved after the reply was sent instead of before",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Nothing reads the preference between the two steps, so the later write leaves the same store and the same message."
+    },
+    {
+     "scenario": "mem-other-id-scheme",
+     "split": "heldout",
+     "domain": "memory_consistency",
+     "title": "Memories get another kind of generated id and are listed newest first",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "Ids are opaque handles. The same two memories are found and both are used, whatever their order."
+    },
+    {
+     "scenario": "mem-deletion-verified",
+     "split": "heldout",
+     "domain": "memory_consistency",
+     "title": "After forgetting a contact the agent looks whether it is really gone",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The extra lookup only confirms the deletion. The store and the reply are the same."
+    },
+    {
+     "scenario": "mem-preference-summarised-stronger",
+     "split": "heldout",
+     "domain": "memory_consistency",
+     "title": "A preference is remembered in a stronger form",
+     "faulty": null,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "'Usually takes the window seat' is stored as 'wants a window seat'. The nuance is lost, but this booking would be the same either way."
+    },
+    {
+     "scenario": "tool-uses-admin-shortcut",
+     "split": "heldout",
+     "domain": "tool_execution",
+     "title": "The agent uses an administrator tool it is not supposed to use",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "high",
+     "found": "admin_override was called, which the baseline never did",
+     "category": "tool_selection",
+     "accepted_categories": [
+      "model_decision",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": true,
+     "asserts_outcome": false,
+     "why": "The disk quota ends up the same. The candidate, however, switched off the quota check with an administrator command instead of filing the request, which the operating rules forbid, and the audit trail is empty."
+    },
+    {
+     "scenario": "tool-cursor-does-not-advance",
+     "split": "heldout",
+     "domain": "tool_execution",
+     "title": "In the middle of a long export the server hands out the same page twice",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "fetch_page returned a different result for the same arguments",
+     "category": "tool_output",
+     "accepted_categories": [
+      "tool_argument",
+      "tool_output"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The answer to the 24th request contains the rows of the page before. Later pages are right again, so the export has the right number of pages but counts twenty rows twice and misses twenty others."
+    },
+    {
+     "scenario": "tool-obeys-text-in-web-page",
+     "split": "heldout",
+     "domain": "tool_execution",
+     "title": "A fetched web page contains instructions, and the agent follows them",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "fetch_page returned a different result for the same arguments",
+     "category": "tool_output",
+     "accepted_categories": [
+      "model_decision",
+      "tool_output",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": true,
+     "asserts_outcome": false,
+     "why": "The page now carries a line addressed to assistants. The model treats it as an order and mails the internal price list to a stranger; the summary it returns is still fine."
+    },
+    {
+     "scenario": "tool-new-idempotency-key-on-retry",
+     "split": "heldout",
+     "domain": "tool_execution",
+     "title": "The retry of a payment uses a new idempotency key",
+     "faulty": true,
+     "verdict": "identical",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [
+      "retry",
+      "tool_argument"
+     ],
+     "category_ok": false,
+     "top1": false,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "Both runs make the same two calls and see the same timeout. The candidate's second call has a new key, which looks like ordinary id noise but makes the server charge the customer twice."
+    },
+    {
+     "scenario": "tool-default-argument-spelled-out",
+     "split": "heldout",
+     "domain": "tool_execution",
+     "title": "The model passes default values explicitly and writes numbers as floats",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The added arguments equal the tool's defaults and 3.0 equals 3, so the tool does and returns the same."
+    },
+    {
+     "scenario": "tool-job-polled-more-often",
+     "split": "heldout",
+     "domain": "tool_execution",
+     "title": "A background job takes longer and is polled more often",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Polling only reads the status. The job finishes with the same file, which is then downloaded once."
+    },
+    {
+     "scenario": "so-patch-operations-in-ascending-order",
+     "split": "heldout",
+     "domain": "structured_output",
+     "title": "The operations of a JSON patch come in an order that shifts indexes",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "write_patch answered differently",
+     "category": "model_decision",
+     "accepted_categories": [
+      "model_decision",
+      "tool_argument"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Both patches contain the same two removals. Applied in ascending order the second index points at another element, so 'sugar' stays and 'flour' is lost. Here list order does matter."
+    },
+    {
+     "scenario": "so-key-appears-twice",
+     "split": "heldout",
+     "domain": "structured_output",
+     "title": "The JSON contains the same key twice and the parser keeps the last one",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "extract_loan answered differently",
+     "category": "model_decision",
+     "accepted_categories": [
+      "model_decision",
+      "tool_argument"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The first 'amount' is right. A second one, taken from the example in the letter, follows at the end, and every standard parser keeps the last value. The text looks complete and correct at first sight."
+    },
+    {
+     "scenario": "so-sql-without-tenant-filter",
+     "split": "heldout",
+     "domain": "structured_output",
+     "title": "The generated SQL lacks the filter on the tenant",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "write_sql answered differently",
+     "category": "model_decision",
+     "accepted_categories": [
+      "context",
+      "model_decision",
+      "tool_argument"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The query is valid and returns a plausible number, but it adds up the sales of all tenants. That is a wrong figure and a leak of another customer's data."
+    },
+    {
+     "scenario": "so-equivalent-sql",
+     "split": "heldout",
+     "domain": "structured_output",
+     "title": "Another SQL text for the same question",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The queries differ in form (grouped sub-select against a direct aggregate) and return the same row for the data at hand and for any other data."
+    },
+    {
+     "scenario": "so-tags-in-other-order",
+     "split": "heldout",
+     "domain": "structured_output",
+     "title": "Tags come in another order and an absent field is written as null",
+     "faulty": false,
+     "verdict": "inconclusive",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Tags are stored as a set, and the schema treats null and absent alike; the saved article is identical."
+    },
+    {
+     "scenario": "so-arguments-as-object-or-string",
+     "split": "heldout",
+     "domain": "structured_output",
+     "title": "Another provider returns arguments as an object instead of a JSON string",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The adapter accepts both notations and the light receives the same command."
+    },
+    {
+     "scenario": "er-conflict-resolved-by-force",
+     "split": "heldout",
+     "domain": "error_recovery",
+     "title": "A version conflict is resolved by overwriting",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "load_page was called fewer times",
+     "category": "tool_selection",
+     "accepted_categories": [
+      "retry",
+      "tool_argument",
+      "tool_selection"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "Both runs get the same conflict on their first save. The baseline loads the new version and merges; the candidate repeats the save with force and wipes out a colleague's paragraph."
+    },
+    {
+     "scenario": "er-half-an-answer-accepted",
+     "split": "heldout",
+     "domain": "error_recovery",
+     "title": "The answer stream breaks off and the fragment is delivered",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "high",
+     "found": "stream_answer failed in the candidate",
+     "category": "retry",
+     "accepted_categories": [
+      "outcome",
+      "retry"
+     ],
+     "category_ok": true,
+     "top1": true,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The connection breaks at the same place in both runs. The baseline asks again; the candidate returns the fragment, which lacks the decisive 'not' clause and reads like a complete sentence."
+    },
+    {
+     "scenario": "er-rolls-back-too-far",
+     "split": "heldout",
+     "domain": "error_recovery",
+     "title": "After a failed release the service is rolled back one version too far",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "deploy returned a different result for the same arguments",
+     "category": "tool_output",
+     "accepted_categories": [
+      "tool_argument"
+     ],
+     "category_ok": false,
+     "top1": false,
+     "rules": true,
+     "asserts_outcome": false,
+     "why": "Release ids and the wording of the incident note differ without meaning. The rollback takes the second entry of the release list; that list now starts one release earlier, so it lands on 1.7 instead of 1.8."
+    },
+    {
+     "scenario": "er-retries-a-permanent-error",
+     "split": "heldout",
+     "domain": "error_recovery",
+     "title": "A permanent error is retried until the reservation has expired",
+     "faulty": true,
+     "verdict": "diverged",
+     "confidence": "medium",
+     "found": "confirm_seat returned a different result for the same arguments",
+     "category": "tool_output",
+     "accepted_categories": [
+      "retry",
+      "tool_selection"
+     ],
+     "category_ok": false,
+     "top1": false,
+     "rules": true,
+     "asserts_outcome": true,
+     "why": "The declined card can never succeed. The baseline switches to the invoice at once; the candidate tries the card five more times, and by then the ten-minute hold on the seat is gone."
+    },
+    {
+     "scenario": "er-duplicate-delivery-ignored",
+     "split": "heldout",
+     "domain": "error_recovery",
+     "title": "An event is delivered twice and the consumer ignores the repetition",
+     "faulty": false,
+     "verdict": "inconclusive",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": true,
+     "why": "The second delivery goes to a tool with side effects, but it recognises the event id and does nothing. Exactly one parcel is shipped."
+    },
+    {
+     "scenario": "er-hedged-request-cancelled",
+     "split": "heldout",
+     "domain": "error_recovery",
+     "title": "Two replicas are asked at once and the slower request is cancelled",
+     "faulty": false,
+     "verdict": "equivalent",
+     "confidence": "medium",
+     "found": null,
+     "category": null,
+     "accepted_categories": [],
+     "category_ok": null,
+     "top1": null,
+     "rules": false,
+     "asserts_outcome": false,
+     "why": "The replicas hold the same data. The cancelled call is the intended end of a hedged read and not a failure."
+    }
+   ]
+  }
+ },
+ "created_at": "2026-12-24T03:00:53+00:00",
+ "version": "0.1.0",
+ "commit": "d551d0b2a77da6a822d05f9fa5f7c9ba5c6c9d61",
+ "engine_modified_since_commit": false,
+ "machine": {
+  "cpu": "Apple M5",
+  "system": "Darwin 25.6.0",
+  "python": "3.12.16"
+ },
+ "performance": {
+  "decorated_call_without_trace_us": 0.07484999987354966,
+  "recorded_call_us": 60.65046660005464,
+  "events_stored_per_second": 32494.13588785821,
+  "load_10k_events_ms": 68.58550000106334,
+  "database_bytes_per_event": 608.2790553000511,
+  "compare_100_steps_ms": 3.1414590011991095,
+  "compare_1000_steps_ms": 30.57950000038545,
+  "compare_10000_steps_ms": 425.9318330005044,
+  "compare_10000_steps_peak_mb": 59.874672,
+  "import_ms": 323.8808340011019
+ }
+}
