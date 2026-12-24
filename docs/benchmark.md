@@ -16,7 +16,7 @@ runs in about a minute, offline, and rewrites `results.json`, `results.csv` and 
 
 ## How the held-out split was used
 
-The engine was committed (`d551d0b`) before the held-out split was first scored, and its results have not been used to change it.
+The engine was committed (`51fe19f`) before the held-out split was first scored, and its results have not been used to change it.
 While fixing the harness, the author saw two held-out scenario ids, one shortened title and one input. The held-out mistakes in
 the report are therefore still there. If someone fixes them, the split stops being held out and needs new scenarios.
 
