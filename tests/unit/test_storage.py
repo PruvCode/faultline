@@ -342,3 +342,17 @@ def test_a_stored_file_is_masked_kept_and_exported(store, tmp_path):
     bare = io.StringIO()
     export_traces(live, [t.trace_id], bare, content=False)
     assert text not in bare.getvalue()
+
+
+def test_opening_a_new_database_waits_for_whoever_is_creating_it(tmp_path):
+    import threading
+
+    home = tmp_path / "new"
+    home.mkdir()
+    other = sqlite3.connect(home / "faultline.db", isolation_level=None, check_same_thread=False)
+    other.execute("BEGIN IMMEDIATE")
+    timer = threading.Timer(0.5, lambda: other.execute("COMMIT"))
+    timer.start()
+    assert Store(home).list_traces().items == []
+    timer.join()
+    other.close()

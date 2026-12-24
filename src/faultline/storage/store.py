@@ -7,6 +7,7 @@ import contextlib
 import json
 import os
 import random
+import sqlite3
 import time
 from collections.abc import Callable, Iterable, Iterator, Sequence
 from pathlib import Path
@@ -101,7 +102,7 @@ class Store:
         self.inline_limit = inline_limit
         self.hydrate_limit = hydrate_limit
         if not self.home.exists():
-            self.home.mkdir(parents=True, mode=0o700)
+            self.home.mkdir(parents=True, mode=0o700, exist_ok=True)
             (self.home / ".gitignore").write_text("*\n")
         self.url = (
             url or os.environ.get("FAULTLINE_DATABASE_URL") or f"sqlite:///{self.home / 'faultline.db'}"
@@ -719,8 +720,19 @@ def _engine(url: str) -> Engine:
     def _pragmas(dbapi: Any, _: Any) -> None:
         dbapi.isolation_level = None  # transactions are opened explicitly
         cur = dbapi.cursor()
-        for p in ("journal_mode=WAL", "synchronous=NORMAL", "foreign_keys=ON", "busy_timeout=10000"):
+        for p in ("busy_timeout=10000", "synchronous=NORMAL", "foreign_keys=ON"):
             cur.execute(f"PRAGMA {p}")
+        # SQLite does not apply the busy timeout to this switch, so processes that
+        # open a new database at the same moment would fail at once.
+        deadline = time.monotonic() + 10
+        while True:
+            try:
+                cur.execute("PRAGMA journal_mode=WAL")
+                break
+            except sqlite3.OperationalError as e:
+                if "locked" not in str(e) or time.monotonic() > deadline:
+                    raise
+                time.sleep(0.01 + 0.04 * random.SystemRandom().random())
         cur.close()
 
     return engine
