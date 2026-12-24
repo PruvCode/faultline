@@ -11,7 +11,6 @@ import sys
 from benchmarks.baselines import BASELINES
 from benchmarks.scenarios.base import PRICING, execute, load_scenarios, resolve_marker
 from benchmarks.scoring import Row, faultline_prediction, faultline_report, score, summarize
-
 from faultline import configure
 
 

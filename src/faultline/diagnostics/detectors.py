@@ -430,7 +430,9 @@ def _older(a: Any, b: Any) -> bool:
 
 # -- calls that failed ------------------------------------------------------------------------
 
-_ARGUMENT_WORDS = re.compile(r"argument|parameter|missing|required|invalid|expected|must|should be|valid ", re.I)
+_ARGUMENT_WORDS = re.compile(
+    r"argument|parameter|missing|required|invalid|expected|must|should be|valid ", re.I
+)
 
 
 @detector(
@@ -546,7 +548,9 @@ def unhandled_exception(ctx: Context) -> Iterator[Hit]:
     where = f" It came from {chain[-1].name}." if chain else " It was raised outside every recorded step."
     yield Hit(
         "low" if cancelled else "high",
-        "The run was cancelled" if cancelled else f"The run ended with an unhandled {detail.partition(':')[0]}",
+        "The run was cancelled"
+        if cancelled
+        else f"The run ended with an unhandled {detail.partition(':')[0]}",
         f"{detail}.{where}",
         [_error(s) for s in chain] or [detail],
         chain[::-1],
@@ -777,7 +781,9 @@ def _accomplished(s: Span) -> bool:
     return s.status is Status.OK and not refused
 
 
-_HEDGES = re.compile(r"\b(?:no|not|none|nothing|unable|cannot|unknown|unsure|sorry)\b|n['’]t\b", re.IGNORECASE)
+_HEDGES = re.compile(
+    r"\b(?:no|not|none|nothing|unable|cannot|unknown|unsure|sorry)\b|n['’]t\b", re.IGNORECASE
+)
 
 
 @detector(
@@ -823,7 +829,9 @@ def _citations(output: Any) -> list[str]:
     for key in ("citations", "sources", "references"):
         for item in output[key] if isinstance(output.get(key), list) else []:
             if isinstance(item, dict):
-                item = next((item[k] for k in ("id", "doc_id", "source", "url", "title") if item.get(k)), None)
+                item = next(
+                    (item[k] for k in ("id", "doc_id", "source", "url", "title") if item.get(k)), None
+                )
             if isinstance(item, str) and item:
                 found.append(item)
     return found[:200]

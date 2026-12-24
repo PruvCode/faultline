@@ -30,7 +30,9 @@ _WRITE_VERBS = frozenset(
 )
 _ADVERB = r"(?:(?:successfully|now|just|already|also)\s+)*"
 _FIRST_PERSON = re.compile(rf"\b(?:I|we)(?:['’]ve|\s+have)\s+{_ADVERB}(\w+)", re.IGNORECASE)
-_PASSIVE = re.compile(rf"\b(?:has been|have been|was|were|is|are)\s+{_ADVERB}(\w+)|\bsuccessfully\s+(\w+)", re.IGNORECASE)
+_PASSIVE = re.compile(
+    rf"\b(?:has been|have been|was|were|is|are)\s+{_ADVERB}(\w+)|\bsuccessfully\s+(\w+)", re.IGNORECASE
+)
 _HYPOTHETICAL = re.compile(r"\b(?:once|after|if|when|until|unless|before|whether)\b[^.!?]*$", re.IGNORECASE)
 
 

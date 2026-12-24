@@ -83,7 +83,7 @@ def create_app(
     async def _check(request: Request) -> Response | None:
         host = request.headers.get("host", "")
         name = host.rsplit(":", 1)[0] if not host.endswith("]") else host
-        if not remote and not is_loopback(name) and name != "testserver":
+        if not remote and not is_loopback(name):
             return _error(
                 403, "host_not_allowed", "This server only answers requests addressed to this machine."
             )

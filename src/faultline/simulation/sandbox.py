@@ -174,7 +174,9 @@ class Sandbox:
                 database = db.serialize()
             finally:
                 db.close()
-        return SandboxState(files, database, self.clock.now(), self.rng.getstate(), copy.deepcopy(self.config))
+        return SandboxState(
+            files, database, self.clock.now(), self.rng.getstate(), copy.deepcopy(self.config)
+        )
 
     def restore(self, state: SandboxState) -> None:
         """Go back to a snapshot. Open connections stay usable and see the old data."""

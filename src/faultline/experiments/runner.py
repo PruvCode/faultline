@@ -160,7 +160,9 @@ def _execute(agent: Agent, variant: Variant, item: DatasetItem, info: RunInfo, c
     metadata = {"variant": variant.name, "task": item.id, "trial": info.trial}
     _run_var.set(info)
     try:
-        with trace(item.id, input=item.input, experiment_id=info.experiment_id, metadata=metadata, sink=sink) as t:
+        with trace(
+            item.id, input=item.input, experiment_id=info.experiment_id, metadata=metadata, sink=sink
+        ) as t:
             adopted = adopt_var.set(True)
             try:
                 result = invoke(agent, copy.deepcopy(item.input), copy.deepcopy(variant.config))
@@ -231,7 +233,9 @@ class _Checks:
             try:
                 answer = self.evaluator(bundle, item)
                 if answer is not None and not isinstance(answer, bool | EvaluationResult):
-                    raise TypeError(f"it returned {type(answer).__name__}, not bool, EvaluationResult or None")
+                    raise TypeError(
+                        f"it returned {type(answer).__name__}, not bool, EvaluationResult or None"
+                    )
             except Exception as exc:  # the evaluator's fault, not the agent's
                 answer = None
                 problems.append(f"evaluator failed on {item.id}: {type(exc).__name__}: {exc}")
@@ -306,7 +310,12 @@ def run_experiment(
     checks = _Checks({i.id: load_rules(i.rules, allow_python=allow_python) for i in dataset.items}, evaluator)
 
     report = ExperimentReport(
-        id=new_span_id(), name=name, status="running", seed=seed, trials=trials, tasks=[i.id for i in dataset.items]
+        id=new_span_id(),
+        name=name,
+        status="running",
+        seed=seed,
+        trials=trials,
+        tasks=[i.id for i in dataset.items],
     )
     _save(store, report)
     jobs = [
@@ -403,7 +412,9 @@ def _metrics(trials: Trials, seed: int) -> dict[str, Metric]:
     rates = {t: fmean(v) for t, v in success.items()}
     out = {
         "success_rate": _rate(list(rates.values())),
-        "first_attempt_success": _rate([v for obs in trials.values() if (v := obs[0].values["success"]) is not None]),
+        "first_attempt_success": _rate(
+            [v for obs in trials.values() if (v := obs[0].values["success"]) is not None]
+        ),
         "pass_at_k": _rate([max(v) for v in success.values()]),
     }
     for name, (unit, source) in _TASK_MEANS.items():
@@ -544,12 +555,18 @@ def _notes(report: ExperimentReport, observed: list[_Observed]) -> list[str]:
     ]
     undecided = sum(o.run.success is None for o in observed)
     if undecided:
-        notes.append(f"Success could not be decided for {undecided} of {len(observed)} runs; they are left out of rates.")
+        notes.append(
+            f"Success could not be decided for {undecided} of {len(observed)} runs; they are left out of rates."
+        )
     if len(report.tasks) < 20:
-        notes.append(f"With {len(report.tasks)} tasks, bootstrap intervals are too narrow and p95/p99 are close to the maximum.")
+        notes.append(
+            f"With {len(report.tasks)} tasks, bootstrap intervals are too narrow and p95/p99 are close to the maximum."
+        )
     crashed = sum(o.run.error is not None for o in observed)
     if crashed:
-        notes.append(f"{crashed} runs ended with an error. They count as failures, and their cost and latency are partial.")
+        notes.append(
+            f"{crashed} runs ended with an error. They count as failures, and their cost and latency are partial."
+        )
     problems = Counter(p for o in observed for p in o.problems)
     notes += [f"{n} x {p}" for p, n in problems.most_common(10)]
     return notes

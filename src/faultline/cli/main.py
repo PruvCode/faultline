@@ -474,7 +474,9 @@ def replay(
     ] = None,
     allow_host: Annotated[list[str] | None, typer.Option(help="Live: host that may be contacted.")] = None,
     max_calls: Annotated[int | None, typer.Option(help="Live: call limit.")] = None,
-    max_cost_usd: Annotated[float | None, typer.Option(help="Live: estimated cost limit in US dollars.")] = None,
+    max_cost_usd: Annotated[
+        float | None, typer.Option(help="Live: estimated cost limit in US dollars.")
+    ] = None,
     max_seconds: Annotated[float | None, typer.Option(help="Live: time limit.")] = None,
     as_json: Json = False,
 ) -> None:
@@ -925,12 +927,14 @@ def report(
 def clean(
     older_than_days: Annotated[float | None, typer.Option(min=0)] = None,
     keep_last: Annotated[int | None, typer.Option(min=0)] = None,
-    everything: Annotated[bool, typer.Option("--all", help="Delete every trace in this project.")] = False,
+    everything: Annotated[
+        bool, typer.Option("--all", help="Delete every trace in this project, labelled ones included.")
+    ] = False,
     yes: Annotated[
         bool, typer.Option("--yes", help="Delete. Without this, only report what would go.")
     ] = False,
 ) -> None:
-    """Delete old traces (defaults to the `retention` settings)."""
+    """Delete old traces (defaults to the `retention` settings). Labelled traces are kept."""
     r = state.cfg.retention
     days = older_than_days if older_than_days is not None else None if everything else r.older_than_days
     keep = (
@@ -947,7 +951,7 @@ def clean(
             "Nothing to do.",
             hint="Use --older-than-days, --keep-last or --all, or set `retention` in faultline.yaml.",
         )
-    n = state.store.prune(older_than_days=days, keep_last=keep, dry_run=not yes)
+    n = state.store.prune(older_than_days=days, keep_last=keep, dry_run=not yes, labelled=everything)
     console.print(
         f"Deleted {n} trace(s)." if yes else f"Would delete {n} trace(s). Add --yes to delete them."
     )

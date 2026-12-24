@@ -23,7 +23,6 @@ from benchmarks.scenarios import (  # noqa: E402
     load_scenarios,
     resolve_marker,
 )
-
 from faultline.core.models import OutcomeStatus  # noqa: E402
 from faultline.core.reports import DivergenceCategory  # noqa: E402
 

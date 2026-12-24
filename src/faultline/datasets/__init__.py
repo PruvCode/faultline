@@ -145,7 +145,8 @@ def load_dataset(name_or_path: str | Path, store: Store | None = None) -> Datase
     stored = [r["name"] for r in store.list_documents("datasets")] if store else []
     known = sorted({*bundled, *stored})
     raise NotFoundError(
-        f"No dataset {name!r}", hint=f"Known: {', '.join(known)}" if known else "Give the path of a .jsonl file."
+        f"No dataset {name!r}",
+        hint=f"Known: {', '.join(known)}" if known else "Give the path of a .jsonl file.",
     )
 
 

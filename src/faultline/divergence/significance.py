@@ -7,6 +7,7 @@ a changed effect, which beats data flow, which beats mere position in time.
 
 from __future__ import annotations
 
+import math
 import re
 from collections import Counter
 from dataclasses import dataclass, field
@@ -140,7 +141,7 @@ def assess(
     confidence, reasons = _confidence(first, ctx.outcome_changed)
     return Assessment(
         diffs, ranked, first, verdict, ctx.outcome_changed, affected, basis, statement,
-        _alternatives(first, ranked, left, right), confidence, reasons, _remediation(first),
+        _alternatives(first, [d for d in ranked if not d.rows or not affected.issuperset(d.rows)], left, right), confidence, reasons, _remediation(first),
     )  # fmt: skip
 
 
@@ -175,6 +176,8 @@ class _Context:
         self.left, self.right, self.rows, self.output, self.opts = left, right, rows, output, opts
         self.output_equivalent = self._texts_agree(output)
         self.outcome_changed: bool | None = None
+        self.sums: set[int] = set()
+        """Rows whose numbers changed by as much as the numbers in the final output."""
 
     # -- collecting ------------------------------------------------------------------
 
@@ -357,6 +360,14 @@ class _Context:
                 if b.i < crossed[0].i else f"{b.name} ran after {crossed[0].name} in the baseline and before it in the candidate",
                 b, c, crossed[1],
             )  # fmt: skip
+        elif c.is_effect and (check := self._overtaken(b, c)) is not None:
+            # Which of the two moved is up to the alignment; the check is what matters.
+            before, after = check
+            d.title, d.b, d.c = f"{before.name} ran at a different point", before, after
+            d.signal(
+                "order", GUARD, "diff",
+                f"{before.name} ran before {b.name} in the baseline and after it in the candidate", before, after, c,
+            )  # fmt: skip
         elif crossed is not None:
             d.signal(
                 "effect order",
@@ -376,6 +387,14 @@ class _Context:
                 )
             )
         return d
+
+    def _overtaken(self, b: Op, c: Op) -> tuple[Op, Op] | None:
+        """The first read that preceded this effect in the baseline and no longer does."""
+        for r in self.rows:
+            if r.b and r.c and r.b.is_read and r.b.i < b.i and r.c.i > c.i:
+                if r.b.group is None or r.b.group != b.group:
+                    return r.b, r.c
+        return None
 
     def _crossed_effect(self, b: Op, c: Op) -> tuple[Op, Op] | None:
         for r in self.rows:
@@ -554,9 +573,14 @@ class _Context:
         for r, x, y in grew:
             if y >= self.opts.cost_ratio * x and (y - x) >= total / (2 * len(grew)):
                 d.b, d.c = r.b, r.c
-                text = f"{r.op.name} is the first call that grew: {x:,} to {y:,} tokens" if x else (
-                    f"{r.op.name} is the first extra call that adds to it: {y:,} tokens")
-                d.evidence.append(Evidence(kind="diff", text=text, span_ids=[r.c.span.span_id] if r.c else []))
+                text = (
+                    f"{r.op.name} is the first call that grew: {x:,} to {y:,} tokens"
+                    if x
+                    else (f"{r.op.name} is the first extra call that adds to it: {y:,} tokens")
+                )
+                d.evidence.append(
+                    Evidence(kind="diff", text=text, span_ids=[r.c.span.span_id] if r.c else [])
+                )
                 return
 
     # -- scoring -------------------------------------------------------------------------
@@ -572,6 +596,7 @@ class _Context:
             self.right.final_deps if self.output and not self.output_equivalent else set()
         )
         ends = {n for n, r in enumerate(self.rows) if (r.b and r.b.i in ends_b) or (r.c and r.c.i in ends_c)}
+        ends |= self.sums
         for d in diffs:
             if d.terminal and "effect" not in d.signals:
                 d.signal("effect", EFFECT, "outcome", f"This changes what the agent did: {d.title}", d.b, d.c)
@@ -597,7 +622,11 @@ class _Context:
                     d.b,
                     d.c,
                 )
-            elif not d.terminal and d.rows and _reach(flow, d.rows) & (ends - set(d.rows)):
+            elif (
+                not d.terminal
+                and d.rows
+                and (_reach(flow, d.rows) & (ends - set(d.rows)) or self.sums & set(d.rows))
+            ):
                 d.signal(
                     "dependency",
                     DEPENDENCY,
@@ -636,17 +665,44 @@ class _Context:
                 same_tool.append(r.n)
             for n in sources & differs - {r.n}:
                 users.setdefault(n, set()).add(r.n)
+        self._arithmetic(users)
         return users
+
+    def _arithmetic(self, users: dict[int, set[int]]) -> None:
+        """Link numbers that changed by the same factor or the same amount.
+
+        Code between two calls often multiplies or adds. The new value then
+        shares no text with its source, but the change keeps its size.
+        """
+        earlier: list[tuple[int, list[tuple[float, float]]]] = []
+        for r in [x for x in self.rows if x.b and x.c and x.differs and x.op.kind is not SpanKind.LLM][
+            :_MAX_NUMERIC
+        ]:
+            got = _changed_numbers(r.inputs)
+            for n, made in earlier:
+                if got and n not in users.get(r.n, ()) and _same_change(made, got):
+                    users.setdefault(n, set()).add(r.n)
+            if made := _changed_numbers(r.outputs):
+                earlier.append((r.n, made))
+        final = _changed_numbers(self.output)
+        self.sums = {n for n, made in earlier if final and _same_change(made, final)}
 
     def _origins(self, diffs: list[Difference], flow: dict[int, set[int]]) -> None:
         live = [d for d in diffs if not d.healed and d.rows and d.rows[0] < len(self.rows)]
         for d in live:
             if d.signals.keys().isdisjoint({"dependency", "value flow"}):
                 continue
-            if any(o is not d and o.position < d.position and _reach(flow, o.rows) & set(d.rows) for o in live):
+            if any(
+                o is not d and o.position < d.position and _reach(flow, o.rows) & set(d.rows) for o in live
+            ):
                 continue
             d.signal(
-                "origin", ORIGIN, "propagation", "It differs although nothing recorded that led to it did.", d.b, d.c
+                "origin",
+                ORIGIN,
+                "propagation",
+                "No earlier recorded step explains this difference.",
+                d.b,
+                d.c,
             )
 
     def _guard(self, d: Difference) -> None:
@@ -796,6 +852,33 @@ def _rule_target(r: RuleResult, diffs: list[Difference]) -> Difference | None:
             else next((d for d in diffs if d.category is Cat.OUTCOME), None)
         )
     return None
+
+
+_NUMBER = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(?![\w.]*\d)")
+_MAX_NUMERIC = 400
+
+
+def _changed_numbers(diffs: list[FieldDiff]) -> list[tuple[float, float]]:
+    out = []
+    for d in diffs[:20]:
+        a, b = d.baseline, d.candidate
+        if isinstance(a, str) and isinstance(b, str):
+            x, y = _NUMBER.findall(a[:2000]), _NUMBER.findall(b[:2000])
+            if len(x) == len(y) and _NUMBER.sub("#", a[:2000]) == _NUMBER.sub("#", b[:2000]):
+                out += [(float(p), float(q)) for p, q in zip(x, y, strict=True) if p != q]
+        elif all(isinstance(v, int | float) and not isinstance(v, bool) for v in (a, b)):
+            out.append((float(a), float(b)))
+    return out
+
+
+def _same_change(xs: list[tuple[float, float]], ys: list[tuple[float, float]]) -> bool:
+    for a, b in xs:
+        for c, d in ys:
+            if abs(b - a) >= 2 and math.isclose(b - a, d - c, rel_tol=1e-9):
+                return True
+            if a and b and c and d and math.isclose(b / a, d / c, rel_tol=1e-9):
+                return True
+    return False
 
 
 def _reach(users: dict[int, set[int]], start: list[int]) -> set[int]:

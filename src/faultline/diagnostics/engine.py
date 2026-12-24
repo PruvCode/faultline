@@ -190,7 +190,10 @@ def informative(span: Span) -> bool:
     what it does (wait, click, log), so repeating it may well be intended."""
     out = span.output
     return not (
-        out is None or out is True or isinstance(out, str) and out.strip().casefold() in ("", "ok", "done", "success")
+        out is None
+        or out is True
+        or isinstance(out, str)
+        and out.strip().casefold() in ("", "ok", "done", "success")
     )
 
 
@@ -311,7 +314,9 @@ def diagnose(
     evaluation = evaluate(bundle=bundle, rules=rules) if rules else None
     broken = [r for r in evaluation.results if r.status == "fail"] if evaluation else []
     outcome = bundle.trace.outcome
-    run_failed = bool(broken) or bundle.trace.status is Status.ERROR or outcome.status is OutcomeStatus.FAILURE
+    run_failed = (
+        bool(broken) or bundle.trace.status is Status.ERROR or outcome.status is OutcomeStatus.FAILURE
+    )
     process = [r for r in broken if r.rule not in _RESULT_RULES]
     causes = [f for f in findings if _SEVERITY[f.severity] <= _SEVERITY["medium"]]
     unknown = run_failed and not causes and not process

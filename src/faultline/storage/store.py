@@ -19,7 +19,7 @@ from sqlalchemy.engine import Connection, Engine
 from sqlalchemy.exc import OperationalError
 
 from ..core.canonical import fingerprint
-from ..core.errors import AmbiguousReferenceError, NotFoundError, StorageError
+from ..core.errors import AmbiguousReferenceError, LimitExceededError, NotFoundError, StorageError
 from ..core.fold import fold
 from ..core.models import (
     SCHEMA_VERSION,
@@ -436,11 +436,26 @@ class Store:
             v = e.data.get(key)
             if isinstance(v, dict) and v.get("media_type") == "application/json" and "$artifact" in v:
                 if v.get("size", 0) <= self.hydrate_limit:
-                    e.data[key] = json.loads(self.artifacts.get(v["$artifact"]))
+                    try:
+                        e.data[key] = json.loads(self.artifacts.get(v["$artifact"]))
+                    except (NotFoundError, StorageError, LimitExceededError) as err:
+                        # The rest of the trace is still worth reading.
+                        e.data[key] = {**v, "unreadable": err.message}
 
     def load(self, ref: str) -> TraceBundle:
         tid = self.resolve(ref)
-        bundle = fold(self.events(tid))
+        lost: list[str] = []
+
+        def noted() -> Iterator[Event]:
+            for e in self.events(tid):
+                for key in _BULKY:
+                    v = e.data.get(key)
+                    if isinstance(v, dict) and "$artifact" in v and "unreadable" in v:
+                        lost.append(f"{key} of {e.type.value} {e.seq} is unreadable: {v['unreadable']}")
+                yield e
+
+        bundle = fold(noted())
+        bundle.problems.extend(lost)
         bundle.trace.project = self.project
         return bundle
 
@@ -607,11 +622,18 @@ class Store:
         self.write(lambda c: c.execute(t.traces.delete().where(t.traces.c.trace_id == tid)))
 
     def prune(
-        self, *, older_than_days: float | None = None, keep_last: int | None = None, dry_run: bool = False
-    ) -> int:
-        """Delete traces outside the retention policy, then unreferenced artifacts."""
+        self, *, older_than_days: float | None = None, keep_last: int | None = None, dry_run: bool = False,
+        labelled: bool = False,
+    ) -> int:  # fmt: skip
+        """Delete traces outside the retention policy, then unreferenced artifacts.
+
+        Someone named the labelled ones, usually as baselines, so they stay
+        unless ``labelled`` is set.
+        """
         tc = t.traces.c
         q = sa.select(tc.trace_id).where(tc.project == self.project, tc.status != "running")
+        if not labelled:
+            q = q.where(tc.label.is_(None))
         conds = []
         if older_than_days is not None:
             conds.append(tc.started_at < time.time() - older_than_days * 86400)

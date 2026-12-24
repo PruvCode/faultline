@@ -94,6 +94,8 @@ class FixtureSet:
                 loose, how = dumps(self.norm(inputs)), "canonical"
                 # Equal after masking ids; now require the renaming to be consistent.
                 hits = [f for f in pool if f.loose == loose and self._consistent(f.span.input, inputs)]
+                # Ids inside longer text are not masked above.
+                hits = hits or [f for f in pool[:1000] if self._consistent(f.span.input, inputs)]
             if self.policy.order == "sequential":
                 hits = [f for f in hits if self._is_next(f)]
             if not hits:

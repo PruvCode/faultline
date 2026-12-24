@@ -49,7 +49,6 @@ def product_rules(rules: Sequence[Any]) -> list[Rule]:
     return load_rules(out)
 
 
-
 def exact_equality(a: TraceBundle, b: TraceBundle, rules: Sequence[Any]) -> Prediction:
     """Any difference at all is a fault. Locates nothing."""
     same = [_print(s) for s in _steps(a)] == [_print(s) for s in _steps(b)] and dumps(

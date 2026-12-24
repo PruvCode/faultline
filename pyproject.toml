@@ -55,6 +55,7 @@ artifacts = ["src/faultline/api/static/**"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+pythonpath = ["."]
 markers = ["performance: slower measurements", "browser: needs a built dashboard"]
 
 [tool.ruff]
