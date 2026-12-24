@@ -26,7 +26,8 @@ def issue_refund(order_id: str, amount: float) -> dict: ...
 
 def support_agent(task, config):
     ...
-    fl.outcome(ledger_is_correct(task))   # optional, and very useful
+    fl.outcome(ledger_is_correct(task))  # optional, and very useful
+
 
 config = {"prompt": "v1"}
 with fl.trace("refund", input=task, config=config, label="baseline") as t:

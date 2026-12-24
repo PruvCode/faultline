@@ -20,6 +20,9 @@ The engine was committed (`d551d0b`) before the held-out split was first scored,
 While fixing the harness, the author saw two held-out scenario ids, one shortened title and one input. The held-out mistakes in
 the report are therefore still there. If someone fixes them, the split stops being held out and needs new scenarios.
 
+An independent audit later found that `compare` could take one existing record's id for a renamed one. That was fixed in the engine. The
+fault was reported from an agent outside the benchmark, and re-scoring gave the same result for every scenario.
+
 One development scenario was edited after that commit because its token count varied between runs. Held-out scenarios are unchanged.
 
 `uv run python -m benchmarks.dev --misses` is for work on the algorithm and never loads held-out scenarios.

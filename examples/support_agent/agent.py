@@ -2,20 +2,22 @@
 
 import faultline as fl
 
+# local=True: these tools are free and touch nothing outside this process, so cause testing
+# may run them for real. Never say that of a tool that reaches a real system.
 ORDERS = {"A-1": {"total": 40, "refundable": 20}}
 
 
-@fl.tool
+@fl.tool(local=True)
 def find_order(order_id: str) -> dict:
     return ORDERS[order_id]
 
 
-@fl.tool
+@fl.tool(local=True)
 def check_policy(order_id: str) -> dict:
     return {"max_refund": ORDERS[order_id]["refundable"]}
 
 
-@fl.tool(side_effect=True)
+@fl.tool(side_effect=True, local=True)
 def issue_refund(order_id: str, amount: float) -> dict:
     return {"status": "refunded", "amount": amount}
 

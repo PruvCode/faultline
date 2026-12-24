@@ -4657,9 +4657,9 @@
    ]
   }
  },
- "created_at": "2026-12-24T03:19:45+00:00",
+ "created_at": "2026-12-24T03:29:35+00:00",
  "version": "0.1.0",
- "commit": "aeda8e7ff4a8ee8cb0fdbaa1a9b915a34f7a5beb",
+ "commit": "0a7b197eb89431a8122fbde1170238220161da55",
  "engine_modified_since_commit": false,
  "machine": {
   "cpu": "Apple M5",
@@ -4667,16 +4667,16 @@
   "python": "3.12.16"
  },
  "performance": {
-  "decorated_call_without_trace_us": 0.09209999989252537,
-  "recorded_call_us": 89.96979160001503,
-  "events_stored_per_second": 24080.752499444556,
-  "load_10k_events_ms": 93.13133300020127,
-  "database_bytes_per_event": 617.6514030527228,
-  "compare_100_steps_ms": 4.236333999870112,
-  "compare_1000_steps_ms": 43.89058400010981,
-  "compare_10000_steps_ms": 521.183207998547,
-  "evaluations_per_second": 25764.895362145267,
-  "compare_10000_steps_peak_mb": 59.874784,
-  "import_ms": 169.6453750009823
+  "decorated_call_without_trace_us": 0.07095840046531521,
+  "recorded_call_us": 61.61719180017827,
+  "events_stored_per_second": 32202.51654603108,
+  "load_10k_events_ms": 64.3683329999476,
+  "database_bytes_per_event": 607.2263769468328,
+  "compare_100_steps_ms": 3.8273749996733386,
+  "compare_1000_steps_ms": 37.56016599982104,
+  "compare_10000_steps_ms": 514.6132499994565,
+  "evaluations_per_second": 32064.64244557285,
+  "compare_10000_steps_peak_mb": 59.875232,
+  "import_ms": 147.0110830014164
  }
 }
