@@ -474,7 +474,7 @@ def replay(
     ] = None,
     allow_host: Annotated[list[str] | None, typer.Option(help="Live: host that may be contacted.")] = None,
     max_calls: Annotated[int | None, typer.Option(help="Live: call limit.")] = None,
-    max_cost: Annotated[float | None, typer.Option(help="Live: estimated cost limit in US dollars.")] = None,
+    max_cost_usd: Annotated[float | None, typer.Option(help="Live: estimated cost limit in US dollars.")] = None,
     max_seconds: Annotated[float | None, typer.Option(help="Live: time limit.")] = None,
     as_json: Json = False,
 ) -> None:
@@ -500,7 +500,7 @@ def replay(
         permissions = Permissions(
             tools=(*base.tools, *(allow_tool or ())), side_effects=(*base.side_effects, *(allow_side_effect or ())),
             models=base.models, hosts=(*base.hosts, *(allow_host or ())), max_calls=max_calls or base.max_calls,
-            max_cost_usd=max_cost if max_cost is not None else base.max_cost_usd, max_seconds=max_seconds or base.max_seconds,
+            max_cost_usd=max_cost_usd if max_cost_usd is not None else base.max_cost_usd, max_seconds=max_seconds or base.max_seconds,
         )  # fmt: skip
     mode = "live" if live else "counterfactual" if changes or answers else "fixture"
     result = run_replay(
@@ -729,7 +729,7 @@ def benchmark(
     as_json: Json = False,
 ) -> None:
     """Run every task in a dataset with several configurations and compare them."""
-    from ..datasets import load_dataset
+    from ..datasets import load_dataset, save_to_store
     from ..experiments import run_experiment
     from .experiments import DEMO_VARIANTS, demo_dataset, experiment_table, parse_variants
 
@@ -742,7 +742,7 @@ def benchmark(
     chosen = parse_variants(variant or (DEMO_VARIANTS if agent == "demo-refund" else []))
     if not chosen:
         raise ConfigError("Give at least one --variant, for example --variant v1:prompt=v1")
-    data.save_to_store(store)
+    save_to_store(data, store)
     with console.status("Running...") if not as_json else _nothing():
         report = run_experiment(
             f"{data.name}: {' vs '.join(v.name for v in chosen)}",
@@ -887,8 +887,8 @@ def import_(
             raise ImportFormatError(f"{file} is not valid JSON: {e}") from e
         ids = []
         for events in from_otlp(data):
-            for e in events:
-                e.data = runtime.policy.clean(e.data)
+            for event in events:
+                event.data = runtime.policy.clean(event.data)
             ids.append(store_events(store, events, label))
     elif format == "jsonl":
         ids = import_traces(store, file, allow_partial=partial, label=label)

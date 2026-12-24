@@ -30,6 +30,7 @@ NEW_FAILURE = 2.5
 LOOP = 2.5
 DEPENDENCY = 1.5
 DECISION = 1.0
+ORIGIN = 1.0
 MEANINGFUL = 2.5
 UNCERTAIN = 1.0
 
@@ -68,6 +69,8 @@ class Difference:
 
     @property
     def position(self) -> float:
+        if self.category is Cat.INPUT:
+            return -1
         return self.rows[0] if self.rows else float("inf")
 
     def signal(self, name: str, weight: float, kind: str, text: str, *ops: Op | None) -> None:
@@ -536,7 +539,24 @@ class _Context:
                     rows=[len(self.rows) + 1],
                 )
                 d.signal("cost", UNCERTAIN, "diff", d.explanation)
+                self._where_it_grew(d)
                 diffs.append(d)
+                return
+
+    def _where_it_grew(self, d: Difference) -> None:
+        """Point at the first model call that accounts for a real share of the increase."""
+        grew = []
+        for r in self.rows:
+            x, y = (o.span.usage.total or 0 if o and o.span.usage else 0 for o in (r.b, r.c))
+            if y > x and r.c is not None:
+                grew.append((r, x, y))
+        total = sum(y - x for _, x, y in grew)
+        for r, x, y in grew:
+            if y >= self.opts.cost_ratio * x and (y - x) >= total / (2 * len(grew)):
+                d.b, d.c = r.b, r.c
+                text = f"{r.op.name} is the first call that grew: {x:,} to {y:,} tokens" if x else (
+                    f"{r.op.name} is the first extra call that adds to it: {y:,} tokens")
+                d.evidence.append(Evidence(kind="diff", text=text, span_ids=[r.c.span.span_id] if r.c else []))
                 return
 
     # -- scoring -------------------------------------------------------------------------
@@ -544,12 +564,14 @@ class _Context:
     def score(self, diffs: list[Difference]) -> None:
         terminals = [d for d in diffs if d.terminal]
         lost, gained = self._changed_tokens(terminals)
+        flow = self._propagation()
         ends_b = {d.b.i for d in terminals if d.b} | (
             self.left.final_deps if self.output and not self.output_equivalent else set()
         )
         ends_c = {d.c.i for d in terminals if d.c} | (
             self.right.final_deps if self.output and not self.output_equivalent else set()
         )
+        ends = {n for n, r in enumerate(self.rows) if (r.b and r.b.i in ends_b) or (r.c and r.c.i in ends_c)}
         for d in diffs:
             if d.terminal and "effect" not in d.signals:
                 d.signal("effect", EFFECT, "outcome", f"This changes what the agent did: {d.title}", d.b, d.c)
@@ -575,7 +597,7 @@ class _Context:
                     d.b,
                     d.c,
                 )
-            elif not d.terminal and self._reaches(d, ends_b, ends_c):
+            elif not d.terminal and d.rows and _reach(flow, d.rows) & (ends - set(d.rows)):
                 d.signal(
                     "dependency",
                     DEPENDENCY,
@@ -584,6 +606,48 @@ class _Context:
                     d.b,
                     d.c,
                 )
+
+        self._origins(diffs, flow)
+
+    def _propagation(self) -> dict[int, set[int]]:
+        """Row -> later rows a change could have travelled to.
+
+        A change only travels through steps that themselves differ, so equal rows
+        end a path even when values from them are used later.
+        """
+        row_b = {r.b.i: r.n for r in self.rows if r.b}
+        row_c = {r.c.i: r.n for r in self.rows if r.c}
+        differs = {r.n for r in self.rows if r.differs}
+        users: dict[int, set[int]] = {}
+        earlier: dict[tuple[str, tuple[str, ...]], list[int]] = {}
+        for r in self.rows:
+            if r.n not in differs:
+                continue
+            sources = set()
+            if r.b:
+                sources |= {row_b[i] for i in self.left.deps[r.b.i]}
+            if r.c:
+                sources |= {row_c[i] for i in self.right.deps[r.c.i]}
+            same_tool = earlier.setdefault((r.op.name, r.op.scope), [])
+            if r.b and r.c and not r.inputs and r.outputs and r.op.kind is not SpanKind.LLM:
+                # Equal arguments, another answer: an earlier call that was given something else left other state.
+                sources |= set(same_tool)
+            if r.b is None or r.c is None or r.inputs:
+                same_tool.append(r.n)
+            for n in sources & differs - {r.n}:
+                users.setdefault(n, set()).add(r.n)
+        return users
+
+    def _origins(self, diffs: list[Difference], flow: dict[int, set[int]]) -> None:
+        live = [d for d in diffs if not d.healed and d.rows and d.rows[0] < len(self.rows)]
+        for d in live:
+            if d.signals.keys().isdisjoint({"dependency", "value flow"}):
+                continue
+            if any(o is not d and o.position < d.position and _reach(flow, o.rows) & set(d.rows) for o in live):
+                continue
+            d.signal(
+                "origin", ORIGIN, "propagation", "It differs although nothing recorded that led to it did.", d.b, d.c
+            )
 
     def _guard(self, d: Difference) -> None:
         op = d.b
@@ -643,13 +707,14 @@ class _Context:
         after = self.right.introduced[d.c.i] if d.c else set()
         if d.b and d.c:
             out_b, out_c = tokens_of(d.b.span.output), tokens_of(d.c.span.output)
+            if not d.diffs or self._same_question(d):
+                # It was asked the same thing, so whatever is new in the answer started here.
+                before, after = out_b, out_c
             before, after = before - out_c, after - out_b
         return (before & lost) | (after & gained)
 
-    def _reaches(self, d: Difference, ends_b: set[int], ends_c: set[int]) -> bool:
-        if d.c is not None and self.right.reach([d.c.i]) & (ends_c - {d.c.i}):
-            return True
-        return d.b is not None and bool(self.left.reach([d.b.i]) & (ends_b - {d.b.i}))
+    def _same_question(self, d: Difference) -> bool:
+        return len(d.rows) == 1 and d.rows[0] < len(self.rows) and not self.rows[d.rows[0]].inputs
 
     def affected(self, first: Difference) -> set[int]:
         start = max((n for n in first.rows if n < len(self.rows)), default=-1)
@@ -712,8 +777,12 @@ def _rule_target(r: RuleResult, diffs: list[Difference]) -> Difference | None:
     words = set(re.findall(r"[\w.-]+", f"{r.rule} {r.message} {dumps(r.expected)}"))
     spans = set(r.span_ids)
     live = [d for d in diffs if d.category not in (Cat.OUTCOME, Cat.INPUT, Cat.COST)]
+    moved = [
+        d for d in live if d.b and d.c and len(d.rows) == 2 and d.b.name == d.c.name and d.b.name in words
+    ]
     missing = [d for d in live if d.b and (d.c is None or d.c.name != d.b.name) and d.b.name in words]
     for group in (
+        moved if r.rule in ("before", "tool_order") else [],
         missing,
         [d for d in live if d.c and any(s.span_id in spans for s in d.c.attempts)],
         [d for d in live if d.c and d.c.name in words],
@@ -727,6 +796,16 @@ def _rule_target(r: RuleResult, diffs: list[Difference]) -> Difference | None:
             else next((d for d in diffs if d.category is Cat.OUTCOME), None)
         )
     return None
+
+
+def _reach(users: dict[int, set[int]], start: list[int]) -> set[int]:
+    seen, stack = set(start), list(start)
+    while stack:
+        for n in users.get(stack.pop(), ()):
+            if n not in seen:
+                seen.add(n)
+                stack.append(n)
+    return seen
 
 
 # -- wording ------------------------------------------------------------------------------------

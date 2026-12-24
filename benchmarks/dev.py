@@ -9,11 +9,14 @@ from __future__ import annotations
 import sys
 
 from benchmarks.baselines import BASELINES
-from benchmarks.scenarios.base import execute, load_scenarios, resolve_marker
+from benchmarks.scenarios.base import PRICING, execute, load_scenarios, resolve_marker
 from benchmarks.scoring import Row, faultline_prediction, faultline_report, score, summarize
+
+from faultline import configure
 
 
 def main() -> None:
+    configure(pricing=PRICING, project="benchmark")
     show = "--misses" in sys.argv
     rows: list[Row] = []
     for s in load_scenarios("dev"):

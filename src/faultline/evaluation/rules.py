@@ -378,7 +378,7 @@ def max_tokens(limit: Count, allow_unknown: bool = False) -> Check:
 
 
 @rule()
-def max_cost(usd: Amount, allow_unknown: bool = False) -> Check:
+def max_cost_usd(usd: Amount, allow_unknown: bool = False) -> Check:
     """Total model cost in US dollars, as billed or estimated from configured prices."""
 
     def check(b: TraceBundle) -> RuleResult:
@@ -558,7 +558,7 @@ def _import(reference: str) -> Callable[..., Any]:
 
 
 __all__ = [
-    "before", "file_contains", "file_exists", "forbid_tool", "max_cost", "max_latency_ms", "max_tokens",
+    "before", "file_contains", "file_exists", "forbid_tool", "max_cost_usd", "max_latency_ms", "max_tokens",
     "max_tool_calls", "no_duplicate_side_effects", "no_unhandled_errors", "outcome_success", "output_equals",
     "output_matches", "output_number", "output_schema", "python", "require_success", "require_tool", "sqlite_query",
     "state_equals", "tool_order",

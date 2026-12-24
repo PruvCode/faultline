@@ -122,7 +122,7 @@ def test_splits_do_not_share_workflows():
         (b, _), (c, _) = runs(s)
         shapes.setdefault((tuple(x.name for x in b.spans), tuple(x.name for x in c.spans)), []).append(s)
     for group in shapes.values():
-        assert len(group) == 1, [s.id for s in group]
+        assert len({s.split for s in group}) == 1, [s.id for s in group]
     titles = Counter(s.title for s in ALL)
     assert max(titles.values()) == 1
 

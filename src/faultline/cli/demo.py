@@ -105,10 +105,11 @@ def run_demo(store: Store, directory: Path | None, *, quick: bool = False) -> No
 
     if not quick:
         _step(7, "Compare versions", "All five demo tasks with each prompt.")
+        from ..datasets import save_to_store
         from ..experiments import run_experiment
 
         data = demo_dataset()
-        data.save_to_store(store)
+        save_to_store(data, store)
         result = run_experiment(
             "refund prompts", refund_agent, data, parse_variants(DEMO_VARIANTS), trials=1, seed=0, store=store
         )

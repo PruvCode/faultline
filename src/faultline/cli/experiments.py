@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from importlib import resources
-from typing import Any
+from typing import Any, cast
 
 from rich.console import Group
 from rich.table import Table
@@ -112,7 +112,7 @@ def simulate_faults(
     agent: AgentFn, task: Any, config: dict[str, Any], specs: list[str], seed: int, store: Store
 ) -> tuple[str, str, DivergenceReport, list[Finding]]:
     """Run once undisturbed and once with faults; compare the two."""
-    from ..simulation import FAULT_KINDS, Fault, inject_faults
+    from ..simulation import FAULT_KINDS, Fault, FaultKind, inject_faults
 
     faults = []
     for s in specs:
@@ -124,7 +124,7 @@ def simulate_faults(
             )
         if nth and not nth.isdigit():
             raise ConfigError(f"--fault {s!r}: the call number must be a positive integer.")
-        faults.append(Fault(kind=kind, target=target, on_calls=(int(nth or 1),)))
+        faults.append(Fault(kind=cast(FaultKind, kind), target=target, on_calls=(int(nth or 1),)))
     clean = run_agent(agent, task, config, tags=["simulation"])
     with inject_faults(*faults, seed=seed):
         faulty = run_agent(agent, task, config, tags=["simulation", "fault"], metadata={"faults": specs})

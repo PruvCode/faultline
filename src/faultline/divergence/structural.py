@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import math
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from datetime import datetime
 from typing import Any
 
 from ..core.canonical import _MISSING, HEX_RE, UUID_RE, Normalizer, dumps, parse_embedded_json
@@ -46,9 +48,36 @@ def strings_match(a: str, b: str, ids: IdMap) -> bool:
     return all(ids.same(x, y) for x, y in zip(_ID.findall(a), _ID.findall(b), strict=True))
 
 
+Window = tuple[float, float]
+
+
+def _instant(v: Any) -> float | None:
+    """Seconds since the epoch, for numbers in s or ms and for ISO times with an offset."""
+    if isinstance(v, int | float) and not isinstance(v, bool):
+        return v / 1000 if v > 1e11 else float(v)
+    if isinstance(v, str) and 19 < len(v) <= 40 and v[:2] == "20" and v[4] == "-":
+        try:
+            t = datetime.fromisoformat(v)
+        except ValueError:
+            return None
+        return t.timestamp() if t.tzinfo else None
+    return None
+
+
 class Differ:
-    def __init__(self, norm: Normalizer, ids: IdMap) -> None:
-        self.norm, self.ids = norm, ids
+    def __init__(self, norm: Normalizer, ids: IdMap, clocks: tuple[Window, Window] | None = None) -> None:
+        """``clocks`` holds when each run took place. A time inside its own run on
+        both sides means "now" and is not a difference."""
+        self.norm, self.ids, self.clocks = norm, ids, clocks
+
+    def _both_now(self, a: Any, b: Any) -> bool:
+        if self.clocks is None or type(a) is not type(b):
+            return False
+        x, y = _instant(a), _instant(b)
+        if x is None or y is None:
+            return False
+        (lo_a, hi_a), (lo_b, hi_b) = self.clocks
+        return lo_a <= x <= hi_a and lo_b <= y <= hi_b
 
     def diff(self, a: Any, b: Any, path: str = "") -> list[FieldDiff]:
         out: list[FieldDiff] = []
@@ -61,7 +90,7 @@ class Differ:
         if self.norm.parse_json_strings:
             a, b = _decode(a), _decode(b)
         if isinstance(a, str) and isinstance(b, str):
-            if not strings_match(a, b, self.ids):
+            if not strings_match(a, b, self.ids) and not self._both_now(a, b):
                 out.append(FieldDiff(path=path or "$", op="changed", baseline=a, candidate=b))
         elif isinstance(a, dict) and isinstance(b, dict):
             for k in (*a, *(k for k in b if k not in a)):
@@ -82,7 +111,7 @@ class Differ:
         elif type(a) is bool or type(b) is bool:
             if a is not b:
                 out.append(FieldDiff(path=path or "$", op="changed", baseline=a, candidate=b))
-        elif a != b:
+        elif a != b and not _rounding(a, b) and not self._both_now(a, b):
             out.append(FieldDiff(path=path or "$", op="changed", baseline=a, candidate=b))
 
     def _lists(self, a: list[Any], b: list[Any], path: str, out: list[FieldDiff]) -> None:
@@ -120,6 +149,11 @@ class Differ:
                 out.append(FieldDiff(path=p, op="added", candidate=mid_b[i]))
             else:
                 self._walk(mid_a[i], mid_b[i], p, out)
+
+
+def _rounding(a: Any, b: Any) -> bool:
+    """Floating point noise, such as 0.1 + 0.2 + 0.3 summed in another order."""
+    return isinstance(a, float) and isinstance(b, float) and math.isclose(a, b, rel_tol=1e-12, abs_tol=0.0)
 
 
 def _bag(items: list[Any], norm: Normalizer) -> list[str]:

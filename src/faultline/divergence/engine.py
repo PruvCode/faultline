@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from ..core.canonical import Normalizer
-from ..core.models import EvaluationResult, SpanKind, TraceBundle
+from ..core.models import EvaluationResult, SpanKind, Trace, TraceBundle
 from ..core.reports import (
     AlignedRow,
     AlignmentStats,
@@ -26,7 +26,7 @@ from ..core.reports import (
 from .align import DEFAULT_BUDGET, Alignment, align
 from .operations import Execution, Op, extract
 from .significance import Assessment, Difference, assess
-from .structural import Differ, IdMap, SemanticFn
+from .structural import Differ, IdMap, SemanticFn, Window
 
 if TYPE_CHECKING:
     from ..evaluation import Rule
@@ -60,6 +60,10 @@ class Row:
         return op
 
     @property
+    def differs(self) -> bool:
+        return self.b is None or self.c is None or bool(self.inputs or self.outputs) or not self.same_status
+
+    @property
     def same_status(self) -> bool:
         return self.b is not None and self.c is not None and self.b.failed == self.c.failed
 
@@ -88,7 +92,7 @@ def compare(
     left, right = extract(a, norm), extract(b, norm)
     alignment = align(left.ops, right.ops, opts.budget)
     rows = _rows(left, right, alignment)
-    differ = Differ(norm, IdMap())
+    differ = Differ(norm, IdMap(), clocks(a, b))
     trace_input = differ.diff(a.trace.input, b.trace.input)
     for r in rows:
         other = rows[r.moved_to] if r.moved_to is not None else None
@@ -108,6 +112,16 @@ def compare(
             kind="comparison", verdict=report.verdict,
         )  # fmt: skip
     return report
+
+
+def clocks(a: TraceBundle, b: TraceBundle) -> tuple[Window, Window] | None:
+    def window(t: Trace) -> Window | None:
+        if t.duration_ms is None:
+            return None
+        return t.started_at - 1, t.started_at + t.duration_ms / 1000 + 1
+
+    x, y = window(a.trace), window(b.trace)
+    return (x, y) if x and y else None
 
 
 def _evaluate(

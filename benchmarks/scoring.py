@@ -6,17 +6,16 @@ from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from typing import Any
 
-from benchmarks.baselines import Prediction
+from benchmarks.baselines import Prediction, product_rules
 from benchmarks.scenarios.base import Scenario, resolve_marker
 from faultline.core.models import TraceBundle
 from faultline.core.reports import DivergenceReport
 from faultline.divergence import compare
-from faultline.evaluation import load_rules
 from faultline.experiments.stats import wilson_interval
 
 
 def faultline_report(a: TraceBundle, b: TraceBundle, rules: Sequence[Any]) -> DivergenceReport:
-    return compare(a, b, rules=load_rules(list(rules)))
+    return compare(a, b, rules=product_rules(rules))
 
 
 def locations(r: DivergenceReport, i: str) -> list[str]:

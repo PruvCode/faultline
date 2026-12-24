@@ -25,6 +25,9 @@ FaultKind = Literal[
     "custom",
 ]  # fmt: skip
 
+#: Kinds that need no extra argument. "custom" takes a callable, so it is Python only.
+FAULT_KINDS: tuple[str, ...] = tuple(k for k in get_args(FaultKind) if k != "custom")
+
 
 class InjectedTimeout(TimeoutError):
     """The dependency did not answer in time."""

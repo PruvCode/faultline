@@ -237,6 +237,7 @@ def _infer_dependencies(ex: Execution) -> None:
     by_span = {s.span_id: op.i for op in ex.ops for s in op.attempts}
     last_llm: dict[tuple[str, ...], int] = {}
     writers: dict[str, int] = {}
+    handed_to: dict[str, int] = {}
     spent = 0
     for op in ex.ops:
         limit = _OP_TEXT_LIMIT if spent < _TOTAL_TEXT_BUDGET else 4_000
@@ -248,6 +249,11 @@ def _infer_dependencies(ex: Execution) -> None:
                 deps.add(by_span[d])
         if op.kind is not SpanKind.LLM and op.scope in last_llm:
             deps.add(last_llm[op.scope])  # the model chose this step
+        for agent in op.scope:
+            if agent in handed_to:
+                deps.add(handed_to[agent])  # it works on what it was handed
+        if op.kind is SpanKind.HANDOFF and (target := op.span.attributes.get("to")):
+            handed_to[str(target)] = op.i
         if op.kind is SpanKind.MEMORY_READ and op.name in writers:
             deps.add(writers[op.name])
         if op.kind is SpanKind.MEMORY_WRITE:

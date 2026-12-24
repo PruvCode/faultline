@@ -156,7 +156,7 @@ def build_router(cfg: FaultlineConfig, base: Store, server: dict[str, Any]) -> A
         reports = [
             x
             for side in ("baseline_id", "candidate_id")
-            for x in store.list_documents("regression_reports", **{side: tid})
+            for x in store.list_documents("regression_reports", limit=100, offset=0, **{side: tid})
         ]
         reports.sort(key=lambda x: -x["created_at"])
         return {

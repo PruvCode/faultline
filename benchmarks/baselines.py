@@ -13,7 +13,7 @@ from typing import Any
 
 from faultline.core.canonical import Normalizer, dumps
 from faultline.core.models import CONTAINER_KINDS, OutcomeStatus, Span, Status, TraceBundle
-from faultline.evaluation import evaluate, load_rules
+from faultline.evaluation import Rule, evaluate, load_rules
 
 Prediction = tuple[bool, list[str]]
 _norm = Normalizer()
@@ -30,6 +30,24 @@ def _print(s: Span) -> str:
 def _outcomes_differ(a: TraceBundle, b: TraceBundle) -> bool:
     x, y = a.trace.outcome.status, b.trace.outcome.status
     return OutcomeStatus.UNKNOWN not in (x, y) and x is not y
+
+
+def product_rules(rules: Sequence[Any]) -> list[Rule]:
+    """The scenarios' rules in the product's spelling. Every method gets the same rules."""
+    out: list[Any] = []
+    for r in rules:
+        ((name, value),) = r.items()
+        if name == "max_calls":
+            tool, n = value
+            out.append({"max_tool_calls": {"n": n, "tool": tool}})
+        elif name == "required":
+            out += [{"require_tool": tool} for tool in value]
+        elif name == "forbid":
+            out.append({"forbid_tool": value})
+        else:
+            out.append(r)
+    return load_rules(out)
+
 
 
 def exact_equality(a: TraceBundle, b: TraceBundle, rules: Sequence[Any]) -> Prediction:
@@ -75,7 +93,7 @@ def basic_alignment(a: TraceBundle, b: TraceBundle, rules: Sequence[Any]) -> Pre
 def rules_only(a: TraceBundle, b: TraceBundle, rules: Sequence[Any]) -> Prediction:
     """The configured rules plus: the run crashed, or the outcome was asserted as failed."""
     failed = (
-        [r for r in evaluate(bundle=b, rules=load_rules(list(rules))).results if r.status == "fail"]
+        [r for r in evaluate(bundle=b, rules=product_rules(rules)).results if r.status == "fail"]
         if rules
         else []
     )
